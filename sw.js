@@ -1,5 +1,5 @@
-// v9: Black Cloud, старт с любой части. Страница берётся из сети (если есть), иначе из кэша.
-const CACHE = 'kosynka-v9';
+// v11: настройки как в органайзере. Страница берётся из сети (если есть), иначе из кэша.
+const CACHE = 'kosynka-v11';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
