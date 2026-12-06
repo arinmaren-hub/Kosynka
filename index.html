@@ -97,6 +97,13 @@ main{max-width:480px;margin:0 auto;padding:20px 18px calc(110px + env(safe-area-
 .chk small{display:block;color:var(--mute);font-size:13px}
 #checks .chk input:checked+span{color:var(--mute);text-decoration:line-through}
 .stl{display:grid}
+.stl li.gh{font:700 13px Unbounded,sans-serif;color:var(--mute);padding:16px 0 4px;border-bottom:1px solid #333}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #2a2a2a;background:#141414;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+.chips button.pri{background:var(--inc);border-color:var(--inc);color:#000}
+.chips button small{color:var(--mute);font-weight:400;font-size:13px;margin-left:4px}
+.schema{margin:14px 0 4px;padding:10px;border-radius:12px;background:#0a0a0a;border:1px solid var(--line)}
+.schema svg{display:block;width:100%;height:auto}
 .stl button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:15px/1.35 Manrope,sans-serif;cursor:pointer;min-height:44px}
 .stl i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid #333;font-size:13px;color:var(--mute)}
 .stl small{display:block;color:var(--mute);font-size:13px}
@@ -210,6 +217,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     <div class="lbl">В планах</div>
     <div id="planAbout"></div>
     <button class="btn pri" id="startBtn">Начать вязать</button>
+    <div id="startParts" hidden><h2 style="margin-top:22px">С чего начнёшь вязать?</h2><p class="note">Можно с любой части — потом в любой момент перейдёшь к другой.</p><div class="chips" id="startChips"></div></div>
     <p class="note" id="startNote" hidden>Сначала выбери размер.</p>
     <h2 style="margin-top:22px">Этапы</h2>
     <ol class="stl" id="planStages"></ol>
@@ -474,6 +482,47 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
    yarn:[{n:'DROPS Kid-Silk', c:'цвет 08, серо-голубой', g:'100', ball:25}],
    tools:['Крючок 3,5 мм'], extra:[], gauge:'1 квадрат = 11 × 11 см'},
 
+  {key:'black-cloud', name:'Black Cloud Cardigan', drops:'Своя схема · по мотивам LIMÉ 7889-454', craft:'Спицы',
+   what:'Чёрный пушистый кардиган с запахом, мягким воротником с драпировкой и съёмным поясом. Без карманов и пуговиц, спущенное плечо. Вяжется в 2 нити: меринос + мохер с шёлком.',
+   measures:'Длина 66 см · спинка 56 см · полочки по 34 см · рукав 46 см · пояс ≈190 см. Расчёт на рост ≈165 см, грудь ≈82, бёдра ≈97 см.',
+   yarn:[{n:'Sublime Extra Fine Merino Worsted', c:'чёрный · вместе с мохером', g:'{700|800}', ball:50},
+         {n:'Lana Gatto Silk Mohair', c:'чёрный · вместе с мериносом', g:'{175|200}', ball:25}],
+   tools:['Круговые спицы 5,5 мм, леска 80–100 см', 'Круговые или прямые спицы 4–4,5 мм', 'Круговые спицы 5 мм, леска 100–120 см'],
+   extra:['Иголка для трикотажа, маркеры, сантиметр, кухонные весы'],
+   gauge:'16 п. × 22 р. гладью в 2 нити на 5,5 мм = 10 × 10 см после стирки', rp:22,
+   note:'Сначала образец: если плотность не 16 × 22, числа петель нужно пересчитать. Купить сначала 2 мотка мериноса + 1 мохер на образцы, остальное — одной партией.',
+   svg:'<svg viewBox="0 0 320 150" role="img" aria-label="Детали: спинка 56 × 66 см, полочка 34 см с V-вырезом от 38 см, рукав 46 × 42,5 см"><g fill="#151515" stroke="#8c8c8c" stroke-width="1.5"><rect x="12" y="14" width="84" height="100" rx="2"/><polygon points="122,114 173,114 173,62 149,14 122,14"/><polygon points="204,30 268,30 251,104 221,104"/></g><g fill="#f2f2f2" font-family="Manrope,sans-serif" font-size="10" font-weight="700" text-anchor="middle"><text x="54" y="68">Спинка</text><text x="147" y="130">Полочка ×2</text><text x="236" y="122">Рукав ×2</text></g><g fill="#8c8c8c" font-family="Manrope,sans-serif" font-size="9" text-anchor="middle"><text x="54" y="130">56 × 66 см</text><text x="147" y="142">34 см, V от 38 см</text><text x="236" y="134">46 × 42,5 см</text></g></svg>',
+   rem:[{stage:'7', every:10, at:9, until:59, t:'Пропусти убавку в этом лицевом ряду'},
+        {stage:'10', every:10, at:9, until:59, t:'Пропусти убавку в этом лицевом ряду'},
+        {stage:'16', every:10, at:4, until:84, t:'Прибавка: по 1 п. с каждого края'},
+        {stage:'16', every:10, at:10, until:90, t:'Прибавка: по 1 п. с каждого края'},
+        {stage:'18', every:10, at:4, until:84, t:'Прибавка: по 1 п. с каждого края'},
+        {stage:'18', every:10, at:10, until:90, t:'Прибавка: по 1 п. с каждого края'}],
+   stages:[
+    {g:'Образец', t:'Образцы 5,0 и 5,5 мм', d:'Минимум 18 × 18 см обеими нитями, лицевой гладью. Намочи, высуши горизонтально, повесь на сутки с небольшим грузом. Мерь центральные 10 × 10 см: нужно 16 п. и 22 р. Петель больше — спицы толще, меньше — тоньше. Взвесь образец.'},
+    {g:'Спинка', t:'Спинка: резинка', d:'Набор 90 п. на 4,5 мм, резинка 1×1 (1 ЛП, 1 ИП).', cm:'4'},
+    {g:'Спинка', t:'Спинка: гладь', d:'Спицы 5,5 мм, лицевая гладь до 63 см общей длины от набора.', cm:'63'},
+    {g:'Спинка', t:'Спинка: горловина и плечи', d:'ЛР: 31 п., закрыть 28 п., 31 п.; стороны отдельно. У горловины один раз закрыть по 2 п. → по 29 п. плеча. Ровно до 66 см, закрыть свободно или оставить открытыми.', cm:'66'},
+    {g:'Полочка 1', t:'Полочка 1: резинка', d:'Набор 54 п. на 4,5 мм, резинка 1×1.', cm:'4'},
+    {g:'Полочка 1', t:'Полочка 1: до выреза', d:'5,5 мм, лицевая гладь до 38 см общей высоты. Вырез раньше не начинать; на 38 см приложи деталь к себе.', cm:'38'},
+    {g:'Полочка 1', t:'Полочка 1: проверка выреза', d:'Приложи полочку к себе. Хочешь более закрытое декольте — начни скос чуть выше и пересчитай убавки (так же на второй полочке).'},
+    {g:'Полочка 1', t:'Полочка 1: V-вырез', d:'Начни с лицевого ряда. В каждом ЛР убавка у горловины, кроме 5, 10, 15, 20, 25, 30-го ЛР (ряды этапа 9, 19, 29… — приложение напомнит). Горловина в начале ЛР: 2 ЛП, SSK; в конце ЛР: до последних 4 п., 2ЛВ, 2 ЛП. Итог 54 → 29 п. плеча, ≈62 ряда.', cm:'66', rep:10},
+    {g:'Полочка 2', t:'Полочка 2: резинка', d:'Зеркально первой: набор 54 п. на 4,5 мм, резинка 1×1.', cm:'4'},
+    {g:'Полочка 2', t:'Полочка 2: до выреза', d:'5,5 мм, лицевая гладь до 38 см.', cm:'38'},
+    {g:'Полочка 2', t:'Полочка 2: V-вырез', d:'Зеркально первой: убавка в каждом ЛР, кроме 5, 10, 15, 20, 25, 30-го (приложение напомнит). 54 → 29 п. плеча.', cm:'66', rep:10},
+    {g:'Сборка', t:'Обработка и плечевые швы', d:'Слегка увлажни детали и высуши по размерам, не растягивая. Соедини плечи по 29 п., чтобы скосы полочек продолжали горловину спинки.'},
+    {g:'Воротник', t:'Воротник: кант', d:'Круговые 5 мм. С лицевой стороны подними петли: низ одной полочки → скос V → задняя горловина → скос → край второй полочки. На краях 3 п. на каждые 4 ряда, на спинке ≈1 п. на 1 закрытую. Платочная вязка.', cm:'2'},
+    {g:'Воротник', t:'Воротник: укороченные ряды', d:'Маркеры на 10 см ниже плеча на каждом скосе. От края первой полочки до дальнего маркера — поворот, назад до ближнего — поворот. Ещё 5 пар, каждый раз на 4 п. дальше. Всего 6 пар = 12 рядов (удобно немецкими укороченными).', rows:'12'},
+    {g:'Воротник', t:'Воротник: завершение', d:'Ряд по всей длине (двойные петли поворотов — как одну), ещё 2,5 см платочной, свободно закрыть. Кант спереди ≈4,5 см, сзади ≈10 см.', cm:'2,5'},
+    {g:'Рукав 1', t:'Рукав 1: манжета', d:'Набор 32 п. на 4,5 мм, резинка 1×1.', cm:'5'},
+    {g:'Рукав 1', t:'Рукав 1: прибавки', d:'5,5 мм, гладь. Прибавки по 1 п. с каждого края попеременно в каждом 4-м и 6-м ряду: (4, 6) × 9 = 18 прибавочных рядов, 32 → 68 п. Потом ровно до 46 см вместе с манжетой, проверь 68 п., закрой свободно.', cm:'46', rep:10},
+    {g:'Рукав 2', t:'Рукав 2: манжета', d:'Набор 32 п. на 4,5 мм, резинка 1×1.', cm:'5'},
+    {g:'Рукав 2', t:'Рукав 2: прибавки', d:'Так же, как первый: (4, 6) × 9 прибавочных рядов, 32 → 68 п., до 46 см.', cm:'46', rep:10},
+    {g:'Сборка', t:'Рукава и боковые швы', d:'На каждом боку отметь 21 см вниз от плечевого шва — это пройма. Середину верха рукава совмести с плечевым швом, вшей рукав (≈21 см по переду и по спинке). Сшей рукава от манжеты до подмышки и бока до низа.'},
+    {g:'Пояс', t:'Пояс', d:'Одна нить мериноса, спицы 4 мм. Набор 7–9 п., жемчужный узор: 1 ЛП, 1 ИП, в следующем ряду над лицевой — изнаночная, над изнаночной — лицевая. Длина 180–190 см.', cm:'185'},
+    {g:'Пояс', t:'Шлёвки', d:'Из мериноса 2 шнура i-cord по 4 п., длиной 6–7 см. Пришей в боковых швах ≈30 см от низа.'},
+    {g:'Финиш', t:'Стирка, сушка, примерка', d:'Заправь пояс в шлёвки, завяжи на талии, проверь посадку на толстый и тонкий слой одежды.'}
+   ]},
   {key:'drops91-8', name:'Жакет-болеро из Karisma', drops:'DROPS 91-8', craft:'Спицы',
    what:'Короткий жакет-болеро лицевой гладью с широкой обвязкой резинкой по всему краю: горловина, полочки и низ спинки. Кайма коричневым.',
    sizes:['S','M','L','XL','XXL'],
@@ -803,6 +852,10 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   const part = () => S.parts.find(p => p.key === S.part) || S.parts[0];
   const second = pt => S.parts.indexOf(pt) % 2 === 1;
   const stages = () => (pat() || {stages:[]}).stages;
+  const grp = s => s.g || String(s.t).split(':')[0].trim();
+  const groupsOf = list => { const out = []; for (const s of list) { const g = grp(s); if (!out.includes(g)) out.push(g); } return out; };
+  const firstOf = (p, list, g) => { let j = list.findIndex((s, k) => grp(s) === g && !p.sdone[k]); if (j < 0) j = list.findIndex(s => grp(s) === g); return j; };
+  const groupLeft = (p, list, g) => list.filter((s, k) => grp(s) === g && !p.sdone[k]).length;
   const C = 2 * Math.PI * 46;
 
   // ---------- фото выкроек (localStorage) ----------
@@ -916,13 +969,16 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     const pt = pat(p); if (!pt || !pt.rem || p.remSeeded) return;
     if (pt.sizes && p.size == null) return;
     for (const r of pt.rem) {
-      const at = toNum(Rz(r.cm, p)), sg = parseInt(Rz(r.stage, p), 10);
-      if (at != null && isFinite(sg)) p.rem.push({id:uid(), text:r.t, kind:'cm', at, stage:sg, done:false, auto:true});
+      const sg = parseInt(Rz(r.stage, p), 10);
+      if (!isFinite(sg)) continue;
+      if (r.every) { p.rem.push({id:uid(), text:r.t, kind:'every', at:r.at, every:r.every, until:r.until || null, stage:sg, done:false, auto:true}); continue; }
+      const at = toNum(Rz(r.cm, p));
+      if (at != null) p.rem.push({id:uid(), text:r.t, kind:'cm', at, stage:sg, done:false, auto:true});
     }
     p.remSeeded = true;
   }
   P.projects.forEach(p => { if (p.type === 'stages' && p.status === 'active') seedRem(p); });
-  const relevantRem = () => S.rem.filter(x => !x.done && (isSt() ? x.stage === S.st : x.stage == null));
+  const relevantRem = () => S.rem.filter(x => !x.done && (isSt() ? x.stage === S.st : x.stage == null) && !(x.kind === 'every' && x.until && workRow() > x.until));
   function remInfo(x) {
     const cur = workRow();
     if (x.kind === 'row') {
@@ -971,6 +1027,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
         <div class="ph">${ph ? `<img src="${ph}" alt="${esc(pt.name)}">` : '<div class="noph">нет фото</div>'}<label class="phbtn">${ph ? 'Заменить фото' : 'Добавить фото'}<input type="file" accept="image/*" class="vh" data-photo="${esc(p.pkey || p.id)}"></label></div>
         <div><div class="lbl">${esc(pt.drops)} · ${esc(pt.craft)}</div><p class="what">${esc(pt.what)}</p>${pt.measures ? `<p class="note">${esc(Rz(pt.measures, p))}</p>` : ''}</div>
       </div>
+      ${pt.svg ? `<div class="schema">${pt.svg}</div>` : ''}
       ${sizes}
       <h3>Пряжа</h3><ul class="mat">${yarnHTML(p, pt)}</ul>
       <h3>Инструменты</h3><ul class="mat">${pt.tools.map(t => `<li>${esc(Rz(t, p))}</li>`).join('')}</ul>
@@ -981,10 +1038,14 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   const tgtTxt = (sg, p = S) => sg.rows ? `${Rz(sg.rows, p)} ${pl(num1(sg.rows, p) || 5, ['ряд', 'ряда', 'рядов'])}` : sg.cm ? `до ${Rz(sg.cm, p)} см${sg.from ? ' ' + sg.from : ''}` : '';
   function stagesHTML(p, clickable) {
     const list = pat(p).stages;
+    const many = groupsOf(list).length < list.length;
+    let prevG = null;
     return list.map((s, j) => {
       const cls = [p.sdone[j] ? 'ok' : '', clickable && j === p.st && p.status === 'active' ? 'cur' : ''].join(' ').trim();
-      const t = tgtTxt(s, p);
-      return `<li><button type="button" data-j="${j}" class="${cls}"${clickable ? '' : ' tabindex="-1"'}><i>${p.sdone[j] ? '✓' : j + 1}</i><span>${esc(s.t)}${t ? `<small>${esc(t)}</small>` : ''}</span></button></li>`;
+      const t = tgtTxt(s, p), g = grp(s);
+      const head = many && g !== prevG ? `<li class="gh">${esc(g)}</li>` : '';
+      prevG = g;
+      return `${head}<li><button type="button" data-j="${j}" class="${cls}"${clickable ? '' : ' tabindex="-1"'}><i>${p.sdone[j] ? '✓' : j + 1}</i><span>${esc(s.t)}${t ? `<small>${esc(t)}</small>` : ''}</span></button></li>`;
     }).join('');
   }
 
@@ -1070,9 +1131,13 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     const frac = target ? rows / target : sg.rep ? (rows % sg.rep) / sg.rep : (e && e.tgt ? e.cmNow / e.tgt : 0);
     $('ring').style.strokeDashoffset = C * (1 - Math.min(Math.max(frac, 0), 1));
     const nxt = list.findIndex((s, j) => j > i && !S.sdone[j]);
+    const g = grp(sg), atStart = !rows && firstOf(S, list, g) === i;
+    const others = groupsOf(list).filter(x => x !== g && groupLeft(S, list, x) > 0);
+    const chips = atStart && others.length && !allDone
+      ? `<small style="margin-top:10px">Или начать другую часть:</small><div class="chips">${others.map(x => `<button type="button" data-go-group="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '';
     $('next').innerHTML = allDone ? '<small>Дальше</small>Все этапы готовы!<button class="btn pri" type="button" data-act="finishProj">Отметить «Связано»</button>'
-      : nxt >= 0 ? `<small>Дальше</small>${esc(list[nxt].t)}${tgtTxt(list[nxt]) ? ' · ' + esc(tgtTxt(list[nxt])) : ''}`
-      : '<small>Дальше</small>Это последний этап';
+      : (nxt >= 0 ? `<small>Дальше</small>${esc(list[nxt].t)}${tgtTxt(list[nxt]) ? ' · ' + esc(tgtTxt(list[nxt])) : ''}`
+      : '<small>Дальше</small>Это последний этап') + chips;
     $('undo').disabled = !rows && !S.done.length;
     $('stl').innerHTML = stagesHTML(S, true);
   }
@@ -1184,6 +1249,9 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
       $('planAbout').innerHTML = aboutHTML(S);
       $('planStages').innerHTML = sgT ? stagesHTML(S, false) : '';
       const need = pt && pt.sizes && S.size == null;
+      const parts = sgT ? groupsOf(pt.stages) : [];
+      $('startBtn').hidden = parts.length > 1; $('startParts').hidden = parts.length <= 1;
+      $('startChips').innerHTML = parts.map((x, k) => `<button type="button" data-start-group="${esc(x)}"${k === 0 ? ' class="pri"' : ''}${need ? ' disabled' : ''}>${esc(x)}</button>`).join('');
       $('startBtn').disabled = !!need; $('startNote').hidden = !need;
       return;
     }
@@ -1250,7 +1318,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
       if (!pt || pt.custom || !pt.yarn.length || p.status === 'done' || !shopOn(p) || (pt.sizes && p.size == null)) continue;
       for (const y of pt.yarn) {
         if (y.alt) continue;
-        const vals = String(y.g).replace(/[{}]/g, '').split('|').map(Number), g = vals.length === 1 ? vals[0] : vals[p.size];
+        const vals = String(y.g).replace(/[{}]/g, '').split('|').map(Number), g = vals.length === 1 ? vals[0] : (pt.sizes ? vals[p.size] : Math.max(...vals));
         const k = yKey(y.n, y.c), o = Y.get(k) || {n:y.n, c:y.c.split(' · ')[0], ball:y.ball, g:0, by:[]};
         o.g += g; o.by.push(`${p.name} — ${g} г`); Y.set(k, o);
       }
@@ -1390,7 +1458,9 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     S.done.push({stage:i, title:list[i].t, rows:S.srows[i] || 0, t:now, ms:Math.max(act - S.rowStart, 0)});
     S.rowStart = act;
     flash(`${list[i].t} — готово`); buzz([30, 50, 30]);
-    let nx = list.findIndex((s, j) => j > i && !S.sdone[j]);
+    const g = grp(list[i]);
+    let nx = list.findIndex((s, j) => j > i && !S.sdone[j] && grp(s) === g);
+    if (nx < 0) nx = list.findIndex((s, j) => j > i && !S.sdone[j]);
     if (nx < 0) nx = list.findIndex((s, j) => !S.sdone[j]);
     if (nx >= 0) S.st = nx;
   }
@@ -1477,6 +1547,13 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     if (sz) { S.size = +sz.dataset.size; if (S.status === 'active') seedRem(S); save(); render(); return; }
     const fa = e.target.closest('[data-act="finishProj"]');
     if (fa) { finishProject(); return; }
+    const sgb = e.target.closest('button[data-start-group]');
+    if (sgb && !sgb.disabled) {
+      const j = firstOf(S, stages(), sgb.dataset.startGroup); if (j < 0) return;
+      S.status = 'active'; S.st = j; seedRem(S); save(); render(); window.scrollTo(0, 0); flash(`Начинаем: ${sgb.dataset.startGroup}`); return;
+    }
+    const gg = e.target.closest('button[data-go-group]');
+    if (gg) { const j = firstOf(S, stages(), gg.dataset.goGroup); if (j >= 0) { S.st = j; save(); render(); window.scrollTo({top:0, behavior:'smooth'}); } return; }
   });
   document.addEventListener('change', async e => {
     const el = e.target; if (!el.matches || !el.matches('input[data-photo]') || !el.files[0]) return;
