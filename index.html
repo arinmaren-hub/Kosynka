@@ -219,6 +219,56 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 .card .chk:last-of-type{border-bottom:0}
 @media (max-width:360px){.about{grid-template-columns:110px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v13: завершение проекта */
+.donebox ul.calc{margin-top:4px}
+.fnote{white-space:pre-wrap;font-size:15px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+#finForm textarea{font:16px Manrope,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);width:100%;resize:vertical}
+#finForm input[type=date]{text-align:left}
+/* v12: плотность и шапка */
+body.calm{--inc:#8fb3d9}
+:root[data-theme=light] body.calm{--inc:#2f5d8a}
+.banner2{margin:0 0 12px;padding:10px 12px;border-radius:12px;font-size:14px;border:1px solid var(--line2);color:var(--mute)}
+.banner2.g0,.banner2.g1{border-color:var(--warnb);color:var(--warn)}
+.banner2.g2{border-color:var(--none);color:var(--none)}
+ul.calc{list-style:none;margin:6px 0 10px;padding:0}
+ul.calc li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+ul.calc li span{color:var(--mute)}
+ul.calc li b{text-align:right;font-variant-numeric:tabular-nums;flex:0 0 auto;max-width:58%}
+#calcWrap .schema,#moreIn .schema{background:var(--panel)}
+.hs-b{fill:var(--track);stroke:var(--ink);stroke-width:1.4}
+.hs-c{fill:var(--chip);stroke:var(--ink);stroke-width:1.4}
+.hs-z{fill:var(--inc);fill-opacity:.25;stroke:var(--ink);stroke-width:1.4}
+.hs-r{stroke:var(--mute);stroke-width:1}
+.hs-d{stroke:var(--inc);stroke-width:1.4;stroke-dasharray:4 3}
+.hs-a{stroke:var(--mute);stroke-width:1}
+.hs-l{fill:var(--ink);font:11px Manrope,sans-serif}
+.hs-t{fill:var(--mute);font:600 11px Manrope,sans-serif}
+.ml-c{fill:none;stroke:var(--mute);stroke-width:2}
+.ml-n{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.ml-s{fill:var(--inc)}.ml-s2{fill:var(--none)}.ml-a{fill:var(--ink)}
+.ml-y{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:3 2}
+.ml-l{fill:var(--ink);font:11px Manrope,sans-serif}
+.mlstep p{margin:4px 0 14px;font-size:14px}
+ol.crw{padding-left:0;list-style:none;margin:8px 0}
+ol.crw li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+ol.crw small,ol.steps small{display:block;color:var(--mute)}
+ol.steps{padding-left:20px;font-size:14px}ol.steps li{margin:6px 0}
+.swb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.swb em{color:var(--none);font-style:normal;font-size:13px;align-self:center}
+.rem li.used{border-left:3px solid var(--none);padding-left:8px}
+.ok{display:block;color:var(--none)}.warnt{display:block;color:var(--warn);margin-top:4px}
+.big2{font:700 24px/1.15 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.big2 .ofg{font-size:14px}
+.opts.row{grid-auto-flow:column;grid-auto-columns:1fr}
+.opts.row button{text-align:center;justify-content:center;min-height:44px;padding:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swf{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.gwarn{margin:0 0 18px;flex-direction:column;align-items:stretch}
+.gwarn .btn{width:100%;white-space:normal;text-align:left;padding:10px 14px}
+details.more{margin:12px 0 0;text-align:left}
+#bnBox .chk{border-bottom:0}
+@media (min-width:700px){#calcWrap .card{padding:18px 22px}}
 </style>
 </head>
 <body>
@@ -232,6 +282,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   <section class="plan" id="planBox" hidden>
     <div class="lbl">В планах</div>
     <div id="planAbout"></div>
+    <div id="planCalc"><div id="calcWrap" hidden></div></div>
     <button class="btn pri" id="startBtn">Начать вязать</button>
     <div id="startParts" hidden><h2 style="margin-top:22px">С чего начнёшь вязать?</h2><p class="note">Можно с любой части — потом в любой момент перейдёшь к другой.</p><div class="chips" id="startChips"></div></div>
     <p class="note" id="startNote" hidden>Сначала выбери размер.</p>
@@ -240,9 +291,12 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   </section>
 
   <section class="donebox" id="doneBox" hidden>
-    <div class="lbl">Связано</div>
+    <div class="lbl">Проект завершён</div>
     <div class="big" id="doneDate"></div>
-    <p id="doneInfo"></p>
+    <ul class="calc" id="doneInfo"></ul>
+    <p class="fnote" id="doneNote" hidden></p>
+    <p class="note">Добавь фото готовой вещи в «Мои фото» ниже.</p>
+    <button class="btn" type="button" id="doneReopen" style="width:100%;margin-top:8px">Вернуть в работу</button>
   </section>
 
   <div id="counterBox">
@@ -253,6 +307,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     <div class="rownum"><span id="rowLbl">Ряд</span> <span id="rowNum">20</span><span class="ofg" id="ofGoal"></span></div>
     <button class="badge" id="badge" type="button" aria-label="Поменять тип этого ряда">+2 прибавки</button>
     <p class="desc" id="desc" hidden></p>
+    <details class="ab2 more" id="moreDet" hidden><summary>Как это делать</summary><div id="moreIn"></div></details>
   </section>
 
   <div class="tapwrap">
@@ -270,6 +325,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   </div>
 
   <div class="next" id="next"></div>
+  <section class="card" id="bnBox" hidden></section>
 
   <section class="card" id="remBox">
     <h2>Напоминания</h2>
@@ -297,6 +353,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     </form>
   </section>
 
+  <div id="actCalc"></div>
   <section class="prog" id="prog" hidden>
     <div id="motifProg">
       <h2>Прогресс</h2>
@@ -318,6 +375,18 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     <summary>О проекте: пряжа, инструменты, размер</summary>
     <div id="aboutIn"></div>
   </details>
+
+  <section class="card" id="finBox">
+    <button class="btn" type="button" id="finOpen" style="width:100%">Проект завершён ✓</button>
+    <form class="set" id="finForm" hidden>
+      <h2>Завершить проект</h2>
+      <label>Дата окончания <input type="date" id="fDate" class="wide" style="max-width:11em"></label>
+      <label>Ушло пряжи, г <input id="fYarn" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></label>
+      <label style="display:grid;gap:6px">Как получилось <textarea id="fNote" rows="3" placeholder="Размер, что поменяла бы в следующий раз…"></textarea></label>
+      <p id="fInfo"></p>
+      <div class="row2"><button class="btn" type="button" id="finCancel">Отмена</button><button class="btn pri" type="submit">Завершить ✓</button></div>
+    </form>
+  </section>
   </div>
 
   <section class="mine" id="mineBox">
@@ -376,7 +445,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
         <button class="btn danger" id="resetStages">Начать этапы заново</button>
       </div>
       <h3>Проект</h3>
-      <button class="btn" id="finishProj">Отметить «Связано»</button>
+      <button class="btn" id="finishProj">Проект завершён ✓</button>
       <button class="btn" id="reopen" hidden>Вернуть в работу</button>
       <button class="btn danger" id="resetTime">Обнулить время</button>
       <button class="btn danger" id="delProj">Удалить проект</button>
@@ -394,7 +463,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   <ol class="plist" id="plist"></ol>
   <h2 id="planH">В планах</h2>
   <ol class="plist" id="planList"></ol>
-  <h2 id="doneH">Связано</h2>
+  <h2 id="doneH">Завершённые</h2>
   <ol class="plist" id="doneList"></ol>
   <button class="btn add" id="addBtn">+ Новый проект</button>
   <form class="newp set" id="addForm" hidden>
@@ -422,7 +491,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 11 · 6 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 13 · 16 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -485,7 +554,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 11 · 6 декабря 2026</p>
+    <p class="mtxt">Версия 13 · 16 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -794,6 +863,18 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     {t:'Рукав 1: дальше', d:'Конец описания рукава не попал в PDF — пришли остаток выкройки.'},
     {t:'Рукав 2', d:'Так же, как первый.'},
     {t:'Пояс', d:'Описание пояса не попало в PDF.'}
+   ]},
+
+  {key:'beanie', name:'Midnight Cashmere Beanie', drops:'Своя модель', craft:'Спицы', calc:'beanie',
+   what:'Мужская бесшовная шапка из кашемира: двойной отворот резинкой 2×2, гладь, округлая макушка. Полуприлегающая, без помпона. Все числа считаются по твоей плотности.',
+   yarn:[{n:'Loro Piana Cash, 100% кашемир', c:'тёмно-синий / деним, 800 м / 100 г', g:'110', ball:50}],
+   tools:['Круговые спицы 2,5 мм, 40 см — отворот', 'Круговые спицы 2,75 мм, 100 см — основная часть и макушка (Magic Loop)'],
+   extra:['Маркеры', 'Игла с тупым концом', 'Сантиметровая лента'],
+   gauge:'по твоим образцам — «Моя плотность вязания»', rp:40,
+   note:'Вяжется в 2 сложения: рабочая толщина ≈ 400 м / 100 г, в 150 г ≈ 600 м. Расход ≈ 80–110 г — это оценка.',
+   stages:[
+    {g:'Шапка', t:'Набор петель'}, {g:'Шапка', t:'Отворот: резинка 2×2'}, {g:'Шапка', t:'Переходный ряд'},
+    {g:'Шапка', t:'Основная часть'}, {g:'Шапка', t:'Макушка'}, {g:'Шапка', t:'Закрытие макушки'}, {g:'Шапка', t:'ВТО: первая стирка'}
    ]}
   ];
 
@@ -834,7 +915,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 11;
+  const PREFS = 'vyazanie-prefs', APPV = 13;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -896,6 +977,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   const toNum = v => { const x = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) ? x : null; };
   const pat = (p = S) => {
     if (p.custom) return {custom:true, name:p.name, stages:p.custom.stages, rp:p.custom.rp || null, yarn:[], tools:[], extra:[]};
+    if (p.pkey && PAT[p.pkey] && PAT[p.pkey].calc === 'beanie') return beaniePat(p);
     return p.pkey ? PAT[p.pkey] : null;
   };
   // {a|b|c} → значение для выбранного размера
@@ -922,6 +1004,484 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   const firstOf = (p, list, g) => { let j = list.findIndex((s, k) => grp(s) === g && !p.sdone[k]); if (j < 0) j = list.findIndex(s => grp(s) === g); return j; };
   const groupLeft = (p, list, g) => list.filter((s, k) => grp(s) === g && !p.sdone[k]).length;
   const C = 2 * Math.PI * 46;
+  // ===================== Моя плотность вязания (для любого проекта) =====================
+  const GST = {est:'предполагаемая', pre:'измерена до ВТО', post:'подтверждена после ВТО'};
+  const GRANK = {est:0, pre:1, post:2};
+  const isBeanieP = p => !!(p && p.pkey && PAT[p.pkey] && PAT[p.pkey].calc === 'beanie');
+  const isBeanie = () => isBeanieP(S);
+  const gOf = p => (p.gauge = p.gauge || {sw:[], use:{}});
+  const swCalc = s => ({st:s.sts > 0 && s.w > 0 ? s.sts / s.w * 10 : null, r:s.rows > 0 && s.h > 0 ? s.rows / s.h * 10 : null});
+  function rolesOf(p) {
+    if (isBeanieP(p)) return [
+      {k:'rib', n:'Резинка 2×2', needle:'2,5', how:'по кругу резинкой 2×2 на спицах 2,5 мм'},
+      {k:'st', n:'Лицевая гладь', needle:'2,75', how:'по кругу лицевой гладью на спицах 2,75 мм'}];
+    const pt = p.pkey ? PAT[p.pkey] : null;
+    const m = pt && pt.gauge ? String(pt.gauge).match(/(\d+(?:,\d+)?)\s*п\.\s*×\s*(\d+(?:,\d+)?)\s*р\./) : null;
+    return [{k:'main', n:'Основной узор', needle:'', how:'тем узором и на тех спицах, что в выкройке', tgt:m ? {st:toNum(m[1]), r:toNum(m[2])} : null}];
+  }
+  function roleGauge(p, k) {
+    const g = gOf(p), s = g.sw.find(x => x.id === g.use[k]);
+    if (!s) return null;
+    const c = swCalc(s);
+    return {st:c.st, r:c.r, state:s.state || 'est', sw:s};
+  }
+  function gaugeRows(p) {
+    const k = isBeanieP(p) ? (p.st === 1 ? 'rib' : 'st') : 'main';
+    const g = roleGauge(p, k);
+    if (!g || !g.r || (!isBeanieP(p) && g.state === 'est')) return null;
+    return {r:g.r, src:'образец: ' + GST[g.state]};
+  }
+  function initBeanie(p) {
+    if (!isBeanieP(p)) return;
+    p.bp = Object.assign(bDef(), p.bp || {});
+    p.fixed = p.fixed || {};
+    p.yarnLog = p.yarnLog || [];
+    const g = gOf(p);
+    if (!g.sw.length) {
+      g.sw.push({id:'ex-rib', name:'Пример — ещё не измерено', role:'rib', needle:'2,5', strands:2, state:'est', sts:30, w:10, rows:40, h:10});
+      g.sw.push({id:'ex-st', name:'Пример — ещё не измерено', role:'st', needle:'2,75', strands:2, state:'est', sts:29, w:10, rows:40, h:10});
+      g.use = {rib:'ex-rib', st:'ex-st'};
+    }
+  }
+
+  // ===================== Расчёт шапки (единый модуль: все числа отсюда) =====================
+  function bDef() { return {head:60, cuff:52, body:55.5, hatH:20.5, cuffH:7, crownD:null, keepSts:false, vto:{}}; }
+  // gaps: сначала чередуем, к концу убавляем чаще; лишние ряды без убавок — в начало
+  function crownPlan(N, wantRows) {
+    const K = Math.max(0, (N - 8) / 8), rowsN = Math.max(wantRows, K), seq = [];
+    const plain = rowsN - K, base = K ? Math.floor(plain / K) : 0, rem = K ? plain % K : 0;
+    for (let i = 0; i < K; i++) { seq.push(true); for (let j = 0; j < base + (i < rem ? 1 : 0); j++) seq.push(false); }
+    let tail = 0; while (seq.length && seq[seq.length - 1] === false) { seq.pop(); tail++; }
+    for (let j = 0; j < tail; j++) seq.unshift(false);
+    if (!K) for (let j = 0; j < rowsN; j++) seq.push(false);
+    let sts = N; const out = [];
+    seq.forEach((dec, j) => {
+      const before = sts, after = dec ? sts - 8 : sts, x = before / 8 - 2;
+      const instr = !dec ? `Все ${before} ${pl(before, ['петлю', 'петли', 'петель'])} лицевыми, без убавок.`
+        : x > 0 ? `*${x} ${pl(x, ['лицевая', 'лицевые', 'лицевых'])}, 2 петли вместе лицевой* — повтори 8 раз (убавка после каждых ${x} ${pl(x, ['петли', 'петель', 'петель'])}).`
+        : '*2 петли вместе лицевой* — 8 раз подряд.';
+      out.push({n:j + 1, dec, before, after, instr, left:seq.length - j - 1});
+      sts = after;
+    });
+    return {rows:out, K, short:wantRows < K};
+  }
+  function spread(total, k, what) {
+    const base = Math.floor(total / k), rem = total % k;
+    const rz = n => n + ' ' + pl(n, ['раз', 'раза', 'раз']), lc = n => n + ' ' + pl(n, ['лицевая', 'лицевые', 'лицевых']);
+    if (!rem) return `*${lc(base)}, ${what}* — повтори ${rz(k)}.`;
+    return `*${lc(base + 1)}, ${what}* — ${rz(rem)}, затем *${lc(base)}, ${what}* — ${rz(k - rem)}.`;
+  }
+  function beanieCalc(p, ignoreFixed) {
+    const bp = Object.assign(bDef(), p.bp || {}), fx = ignoreFixed ? {} : (p.fixed || {});
+    const rg = roleGauge(p, 'rib') || {st:30, r:40, state:'est'}, sg = roleGauge(p, 'st') || {st:29, r:40, state:'est'};
+    const ribSt = rg.st || 30, ribR = rg.r || 40, stSt = sg.st || 29, stR = sg.r || 40, warn = [];
+    const castRaw = Math.max(16, Math.round(bp.cuff * ribSt / 10 / 4) * 4);
+    const sd = p.sdone || [], castOn = (sd[0] && fx.castOn) || castRaw;
+    const bodyExact = bp.body * stSt / 10;
+    let bodyRaw = Math.max(16, Math.round(bodyExact / 8) * 8);
+    if (bp.keepSts) bodyRaw = castOn % 8 === 0 ? castOn : (Math.abs(castOn + 4 - bodyExact) <= Math.abs(castOn - 4 - bodyExact) ? castOn + 4 : castOn - 4);
+    const body = (sd[2] && fx.body) || bodyRaw, diff = body - castOn;
+    const cuffCirc = castOn / ribSt * 10, bodyCirc = body / stSt * 10;
+    let trans;
+    if (!diff) trans = {k:0, txt:`Все ${castOn} петель провяжи лицевыми — количество не меняется.`};
+    else if (diff > 0) trans = {k:diff, txt:`Равномерно прибавь ${diff} ${pl(diff, ['петлю', 'петли', 'петель'])}: ${spread(castOn, diff, '1 прибавка')} Будет ${body} петель.`};
+    else trans = {k:diff, txt:`Равномерно убавь ${-diff} ${pl(-diff, ['петлю', 'петли', 'петель'])}: ${spread(castOn - 2 * -diff, -diff, '2 петли вместе лицевой')} Будет ${body} петель.`};
+    const ribH = 2 * bp.cuffH, fullH = bp.hatH + bp.cuffH, r = bodyCirc / (2 * Math.PI);
+    const crownAuto = Math.round(0.9 * r * 2) / 2, crownD = bp.crownD > 0 ? bp.crownD : crownAuto;
+    const decStart = fullH - crownD;
+    let straightH = decStart - ribH;
+    if (straightH < 0) { warn.push('Макушка начинается раньше, чем кончается резинка: уменьши глубину макушки или увеличь высоту шапки.'); straightH = 0; }
+    const ribRows = Math.max(1, Math.round(ribH * ribR / 10)), straightRows = Math.max(1, Math.round(straightH * stR / 10));
+    const want = Math.max(1, Math.round(crownD * stR / 10)), cp = crownPlan(body, want);
+    if (cp.short) warn.push(`Для округлой макушки глубиной ${fmtCm(crownD)} см рядов мало (${want}), а убавок нужно ${cp.K}: макушка будет на ${cp.rows.length - want} ${pl(cp.rows.length - want, ['ряд', 'ряда', 'рядов'])} выше, убавки — в каждом ряду.`);
+    const totalRows = ribRows + straightRows + cp.rows.length;
+    const totalSts = castOn * ribRows + castOn + body * (straightRows - 1) + cp.rows.reduce((a, x) => a + x.before, 0);
+    const worst = Math.min(GRANK[rg.state] || 0, GRANK[sg.state] || 0);
+    const status = ['Предварительный расчёт: плотность предполагаемая. Свяжи образцы и впиши измерения — всё пересчитается.',
+      'Расчёт по образцу до ВТО: после стирки размеры могут измениться. Лучше постирать образец и отметить «после ВТО».',
+      'Расчёт подтверждён: плотность после ВТО.'][worst];
+    const sw = rg.sw, stretch = sw && sw.sw2 > 0 && sw.w > 0 ? cuffCirc * sw.sw2 / sw.w : null;
+    let yarn = null;
+    const ys = [sg.sw, rg.sw].find(s => s && s.g > 0 && s.fw > 0 && s.fh > 0);
+    if (ys) {
+      const area = cuffCirc * ribH + bodyCirc * straightH + bodyCirc * crownD * 0.64;
+      yarn = Math.round(area * ys.g / (ys.fw * ys.fh) * 1.05);
+    }
+    const conflicts = [];
+    if (sd[0] && fx.castOn && fx.castOn !== castRaw) conflicts.push({stage:0, txt:`Набор уже сделан на ${fx.castOn} петель, а новый расчёт даёт ${castRaw}.`});
+    if (sd[2] && fx.body && fx.body !== bodyRaw) conflicts.push({stage:2, txt:`Переходный ряд уже связан: на спицах ${fx.body} петель, новый расчёт — ${bodyRaw}.`});
+    return {bp, ribSt, ribR, stSt, stR, states:[rg.state, sg.state], worst, status, castOn, castRaw, body, bodyRaw, diff, trans, cuffCirc, bodyCirc,
+      flatW:bodyCirc / 2, ribH, fullH, r, crownAuto, crownD, decStart, straightH, ribRows, straightRows, crown:cp.rows, K:cp.K,
+      totalRows, totalSts, stretch, yarn, warn, conflicts};
+  }
+  function beanieStages(p, c) {
+    const last = c.crown.length ? c.crown[c.crown.length - 1].after : 8;
+    return [
+      {g:'Шапка', t:'Набор петель', d:`Набери ${c.castOn} петель на спицы 2,5 мм (40 см) двумя нитями как одной, свободным краем. Соедини в круг без перекрута и поставь маркер начала ряда.`, more:'cast'},
+      {g:'Шапка', t:'Отворот: резинка 2×2', d:`По кругу: 2 лицевые, 2 изнаночные — до конца ряда (${c.castOn / 4} повторов). Вязать до ${fmtCm(c.ribH)} см от наборного края, не растягивая; ≈ ${c.ribRows} ${pl(c.ribRows, ['ряд', 'ряда', 'рядов'])}. После складывания отворот будет ≈ ${fmtCm(c.bp.cuffH)} см.`, rows:String(c.ribRows), approx:true, cm:fmtCm(c.ribH), from:'от наборного края', more:'cuff'},
+      {g:'Шапка', t:'Переходный ряд', d:`Возьми спицы 2,75 мм (100 см) и вяжи дальше способом Magic Loop. ${c.trans.txt}`, rows:'1', more:'trans'},
+      {g:'Шапка', t:'Основная часть', d:`Лицевая гладь по кругу: все ${c.body} петель во всех рядах лицевые, без убавок. Вязать до ${fmtCm(c.decStart)} см от наборного края — это ${fmtCm(c.straightH)} см гладью от конца резинки, ≈ ${Math.max(0, c.straightRows - 1)} ${pl(Math.max(0, c.straightRows - 1), ['ряд', 'ряда', 'рядов'])} после переходного.`, rows:String(Math.max(0, c.straightRows - 1)), approx:true, cm:fmtCm(c.decStart), from:'от наборного края', more:'ml'},
+      {g:'Шапка', t:'Макушка', d:`${c.crown.length} ${pl(c.crown.length, ['ряд', 'ряда', 'рядов'])}, 8 точек убавок, от ${c.body} до ${last} петель.`, rows:String(c.crown.length), crown:true, more:'crown'},
+      {g:'Шапка', t:'Закрытие макушки', d:`Осталось ${last} петель. Обрежь нити, оставив хвостик 20–25 см, продень обе нити в иглу, проведи через все петли, стяни отверстие и закрепи с изнанки.`, more:'close'},
+      {g:'Шапка', t:'ВТО: первая стирка', d:'Аккуратно постирай, промокни полотенцем и высуши горизонтально, не растягивая резинку. Впиши размеры до и после стирки в «Моя плотность вязания».', more:'vto'}
+    ];
+  }
+  function beaniePat(p) {
+    const base = PAT[p.pkey], c = beanieCalc(p);
+    return Object.assign({}, base, {stages:beanieStages(p, c), rp:c.stR, svg:null,
+      measures:`Обхват головы ${fmtCm(c.bp.head)} см · отворот ${fmtCm(c.cuffCirc)} см · основная часть ${fmtCm(c.bodyCirc)} см (в разложенном виде ${fmtCm(c.flatW)} см) · высота с отворотом ${fmtCm(c.bp.hatH)} см`});
+  }
+  // общий счёт рядов от наборного края
+  const bnTargets = c => [0, c.ribRows, 1, Math.max(0, c.straightRows - 1), c.crown.length];
+  function bnRowsDone(p, c) {
+    const t = bnTargets(c); let s = 0;
+    for (let i = 1; i <= 4; i++) { const r = (p.srows || {})[i] || 0; s += p.sdone[i] ? (r || t[i]) : r; }
+    return s;
+  }
+  const bnCounted = p => [1, 2, 3, 4].reduce((a, i) => a + ((p.srows || {})[i] || 0), 0);
+  function bnStsNow(p, c) {
+    const i = p.st, r = (p.srows || {})[4] || 0;
+    if (i <= 1) return {n:c.castOn, t:`${c.castOn}`};
+    if (i === 2) return p.sdone[2] ? {n:c.body, t:`${c.body}`} : {n:c.castOn, t:`${c.castOn} → ${c.body} в этом ряду`};
+    if (i === 3) return {n:c.body, t:`${c.body}`};
+    if (i === 4 && c.crown[r]) return {n:c.crown[r].before, t:`${c.crown[r].before}${c.crown[r].dec ? ` → ${c.crown[r].after} в этом ряду` : ''}`};
+    const last = c.crown.length ? c.crown[c.crown.length - 1].after : 8;
+    return {n:last, t:`${last}`};
+  }
+  function bnPlannedAt(p, c) { return bnStsNow(p, c).n; }
+
+  // ===================== Рисунки =====================
+  function hatSvg(c) {
+    const top = 26, bot = 192, tot = c.fullH || 1, y = cm => bot - (bot - top) * cm / tot;
+    const yR = y(c.ribH), yD = y(c.decStart), X = 200;
+    return `<svg viewBox="0 0 360 238" role="img" aria-label="Технический рисунок шапки">
+      <text class="hs-t" x="6" y="14">Готовая шапка</text>
+      <path class="hs-b" d="M14,196 L14,100 Q14,40 74,38 Q134,40 134,100 L134,196 Z"/>
+      <rect class="hs-c" x="14" y="160" width="120" height="36"/>
+      ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => `<line class="hs-r" x1="${22 + k * 10.4}" y1="163" x2="${22 + k * 10.4}" y2="193"/>`).join('')}
+      <line class="hs-d" x1="14" y1="100" x2="134" y2="100"/>
+      <text class="hs-l" x="74" y="92" text-anchor="middle">макушка · 8 убавок</text>
+      <text class="hs-l" x="74" y="134" text-anchor="middle">гладь</text>
+      <text class="hs-l" x="74" y="182" text-anchor="middle">отворот</text>
+      <line class="hs-a" x1="14" y1="210" x2="134" y2="210"/>
+      <text class="hs-l" x="74" y="226" text-anchor="middle">${fmtCm(c.flatW)} см в ширину</text>
+      <line class="hs-a" x1="142" y1="38" x2="142" y2="196"/>
+      <text class="hs-l" x="146" y="120">${fmtCm(c.bp.hatH)}</text><text class="hs-l" x="146" y="133">см</text>
+      <text class="hs-l" x="146" y="176">${fmtCm(c.bp.cuffH)}</text><text class="hs-l" x="146" y="189">см</text>
+      <text class="hs-t" x="${X}" y="14">До складывания, от края</text>
+      <rect class="hs-c" x="${X}" y="${yR}" width="14" height="${bot - yR}"/>
+      <rect class="hs-b" x="${X}" y="${yD}" width="14" height="${yR - yD}"/>
+      <rect class="hs-z" x="${X}" y="${top}" width="14" height="${yD - top}"/>
+      ${[[bot, '0 · наборный край'], [yR, fmtCm(c.ribH) + ' · конец резинки'], [yD, fmtCm(c.decStart) + ' · начало убавок'], [top, fmtCm(c.fullH) + ' · верх']]
+        .map(([yy, t]) => `<line class="hs-a" x1="${X + 14}" y1="${yy}" x2="${X + 20}" y2="${yy}"/><text class="hs-l" x="${X + 23}" y="${yy + 4}">${t}</text>`).join('')}
+      <text class="hs-t" x="${X}" y="226">в сантиметрах</text>
+    </svg>`;
+  }
+  // Magic Loop: две половины петель на тросике, концы спиц справа
+  function mlSvg(st) {
+    const dots = (x0, yy, cls) => [0, 1, 2, 3, 4, 5].map(k => `<circle class="${cls}" cx="${x0 + k * 14}" cy="${yy}" r="4.5"/>`).join('');
+    const nd = (yy, on) => on ? `<line class="ml-n" x1="150" y1="${yy}" x2="262" y2="${yy}"/><path class="ml-n" d="M262,${yy} l10,0"/>` : `<line class="ml-c" x1="150" y1="${yy}" x2="262" y2="${yy}"/>`;
+    const cab = '<path class="ml-c" d="M150,30 L80,30 Q36,30 36,55 Q36,80 80,80 L150,80"/>';
+    if (st === 1) return `<svg viewBox="0 0 300 110" role="img" aria-label="Разделение петель на две половины"><line class="ml-c" x1="20" y1="55" x2="280" y2="55"/>${dots(40, 55, 'ml-s')}${dots(172, 55, 'ml-s2')}<path class="ml-y" d="M150,58 Q150,92 136,96"/><text class="ml-l" x="150" y="20" text-anchor="middle">середина: здесь вытянешь петлю тросика</text><text class="ml-l" x="80" y="82">половина 1</text><text class="ml-l" x="200" y="82">половина 2</text></svg>`;
+    const front = st >= 2, back = st === 2 || st === 3 || st === 6;
+    const act = st === 4 ? 'f' : st === 5 ? 'b' : '';
+    return `<svg viewBox="0 0 300 110" role="img" aria-label="Magic Loop, шаг ${st}">${cab}${nd(30, back || st === 5)}${nd(80, front && st !== 5 || st === 6)}
+      ${dots(176, 30, act === 'b' ? 'ml-a' : 'ml-s2')}${dots(176, 80, act === 'f' ? 'ml-a' : 'ml-s')}
+      ${st >= 3 ? `<path class="ml-y" d="M246,${st === 5 ? 80 : 30} q22,-2 30,${st === 5 ? 14 : -12}"/>` : ''}
+      ${st === 4 ? '<path class="ml-c" d="M150,30 L120,30"/><text class="ml-l" x="150" y="104" text-anchor="middle">половину 1 вяжешь свободной спицей</text>' : ''}
+      ${st === 5 ? '<text class="ml-l" x="150" y="104" text-anchor="middle">повернула работу: половина 2 спереди</text>' : ''}
+      ${st === 6 ? '<text class="ml-l" x="150" y="104" text-anchor="middle">обе половины = 1 круговой ряд ✓</text>' : ''}
+      ${st === 2 ? '<text class="ml-l" x="44" y="104">петля тросика слева</text>' : ''}${st === 3 ? '<text class="ml-l" x="150" y="104" text-anchor="middle">рабочая нить — от задней половины</text>' : ''}</svg>`;
+  }
+  const ML = [
+    [1, 'Раздели петли пополам', 'Сдвинь все петли на тросик (леску). Найди середину и вытяни между петлями петлю тросика — получится две половины.'],
+    [2, 'Вытяни тросик', 'Подтяни петли на концы спиц: половина 1 — на передней спице, половина 2 — на задней. Слева торчит петля тросика.'],
+    [3, 'Где рабочая нить', 'Рабочая нить всегда идёт от последней провязанной петли — от задней половины, справа. Держи концы спиц справа.'],
+    [4, 'Провяжи первую половину', 'Вытяни заднюю спицу, чтобы её петли сползли на тросик. Свободным концом провяжи все петли передней спицы.'],
+    [5, 'Переход ко второй половине', 'Поверни работу. Подтяни вторую половину на спицу, а только что провязанные петли сдвинь на тросик. Снова вытяни свободную спицу и вяжи.'],
+    [6, 'Продолжай по кругу', 'Ряд считается полным только после обеих половин. Нажимай счётчик один раз на целый круговой ряд — или включи «Отмечать половины».']
+  ];
+  function helpHTML(key, c) {
+    const ml = `<h3>Magic Loop — пошагово</h3>${ML.map(([n, t, d]) => `<div class="mlstep"><div class="schema">${mlSvg(n)}</div><p><b>${n}. ${t}.</b> ${d}</p></div>`).join('')}`;
+    const H = {
+      cast:`<p><b>Две нити как одна.</b> Сложи вместе концы двух клубков (или оба конца одного) и работай ими как одной нитью.</p>
+        <p><b>Классический (длиннохвостый) набор.</b> Отмерь хвост ≈ ${fmtCm(c.castOn * 3 / 100)} м (по 3 см на петлю). Сделай скользящий узелок — это первая петля. Нить-хвост — на большом пальце, рабочая — на указательном; спицей подхвати нить с большого пальца, затем с указательного и протяни в петлю на пальце. Затяни не туго.</p>
+        <p><b>Свободный край.</b> Набирай на две спицы, сложенные вместе (или на спицу 3–3,5 мм), потом одну вынь. Край должен растягиваться так же, как резинка.</p>
+        <p><b>Соединение в круг.</b> Разложи петли по леске: наборный край весь смотрит внутрь, к центру, и нигде не обвивается вокруг лески. Если перекрутить — получится лента Мёбиуса, и это видно только через несколько рядов.</p>
+        <p><b>Маркер и без дырки.</b> Надень маркер на правую спицу. Чтобы не было дырки, поменяй местами первую и последнюю петли (перекинь первую петлю левой спицы на правую, а крайнюю правую — через неё на левую), потом начинай 2 лицевые, 2 изнаночные.</p>`,
+      cuff:`<p><b>Лицевая:</b> нить за работой, спицу вводишь в петлю спереди назад. <b>Изнаночная:</b> нить перед работой, спицу вводишь справа налево перед петлёй.</p>
+        <p><b>Как мерить:</b> от наборного края до спиц, полотно лежит свободно, резинку не растягивай.</p>
+        <p><b>Примерка:</b> на ≈ 10 см сдвинь петли на длинную леску (или запасную нить), сложи отворот пополам и приложи к голове. Впиши фактическую высоту в «Замер» — приложение пересчитает, сколько рядов осталось.</p>`,
+      trans:`<p><b>Прибавка без дырки:</b> левой спицей подхвати нить между петлями спереди назад и провяжи её лицевой за заднюю стенку.</p>
+        <p><b>2 петли вместе лицевой:</b> введи спицу сразу в две петли и провяжи их как одну лицевую.</p>
+        <p>Этот ряд вяжешь уже спицей 2,75 мм: просто провязывай петли со спиц 2,5 мм на новую. Дальше — Magic Loop.</p>${ml}`,
+      ml:`<p>Все петли в каждом ряду — лицевые. Мерь от наборного края, отворот не подгибай.</p>${ml}`,
+      crown:`<p>Нажимай счётчик один раз после целого кругового ряда (обе половины Magic Loop). Восемь точек убавок совпадают в каждом ряду и образуют ровные «лучи».</p>
+        <details class="ab2"><summary>Все ряды макушки</summary><ol class="crw">${c.crown.map(x => `<li><b>Ряд ${x.n}</b> · ${x.before} → ${x.after}${x.dec ? '' : ' · без убавок'} · осталось ${x.left}<small>${x.instr}</small></li>`).join('')}</ol><p class="note">Проверка: ${c.body} − ${c.K} × 8 = ${c.body - c.K * 8} петель.</p></details>${ml}`,
+      close:`<ol class="steps"><li>Обрежь обе нити, оставив хвостик 20–25 см.</li><li>Продень обе нити в иглу с тупым концом.</li><li>Проведи иглу через все оставшиеся петли, снимая их со спиц.</li><li>Аккуратно стяни отверстие, выведи нити на изнанку.</li><li>Закрепи нити с изнанки: проведи их в разных направлениях по петлям и обрежь.</li></ol>`,
+      vto:`<ol class="steps"><li>Сначала проверь рекомендации продавца на этикетке.</li><li>Прохладная вода и средство для шерсти и кашемира, без резких перепадов температуры.</li><li>Не три и не выкручивай — только мягко отожми ладонями.</li><li>Промокни, скатав в полотенце.</li><li>Суши горизонтально, расправив по размерам; резинку не растягивай.</li></ol><p>Размеры до и после — в «Моя плотность вязания» → «ВТО».</p>`
+    };
+    return H[key] || '';
+  }
+
+  // ===================== Карточки =====================
+  function swForm(p, s) {
+    const roles = rolesOf(p), r0 = s ? s.role : roles[0].k;
+    const role = roles.find(x => x.k === r0) || roles[0];
+    const v = (k, d = '') => s && s[k] != null ? esc(String(s[k]).replace('.', ',')) : d;
+    return `<form class="set swf" data-swid="${s ? esc(s.id) : ''}">
+      <h3>${s ? 'Изменить образец' : 'Новый образец'}</h3>
+      ${roles.length > 1 ? `<div class="opts row" data-swrole>${roles.map(x => `<button type="button" data-r="${x.k}" aria-pressed="${x.k === role.k}">${esc(x.n)}</button>`).join('')}</div>` : ''}
+      <label>Название <input class="wide" name="name" value="${v('name')}" placeholder="например, образец на 2,75"></label>
+      <label>Спицы, мм <input name="needle" inputmode="decimal" value="${v('needle', role.needle)}"></label>
+      <label>Сложений нити <input name="strands" type="number" inputmode="numeric" min="1" value="${v('strands', isBeanieP(p) ? '2' : '1')}"></label>
+      <div class="opts row" data-swstate>${['est', 'pre', 'post'].map(k => `<button type="button" data-st="${k}" aria-pressed="${(s ? s.state : 'pre') === k}">${['примерно', 'до ВТО', 'после ВТО'][GRANK[k]]}</button>`).join('')}</div>
+      <label>Насчитала петель <input name="sts" inputmode="decimal" value="${v('sts')}"></label>
+      <label>на ширине, см <input name="w" inputmode="decimal" value="${v('w')}"></label>
+      <label>Насчитала рядов <input name="rows" inputmode="decimal" value="${v('rows')}"></label>
+      <label>на высоте, см <input name="h" inputmode="decimal" value="${v('h')}"></label>
+      <label data-rib${role.k === 'rib' ? '' : ' hidden'}>Те же петли, растянутые комфортно, см <input name="sw2" inputmode="decimal" value="${v('sw2')}"></label>
+      <details><summary>Вес образца — для расчёта пряжи</summary><div class="set">
+        <label>Вес всего образца, г <input name="g" inputmode="decimal" value="${v('g')}"></label>
+        <label>Ширина всего образца, см <input name="fw" inputmode="decimal" value="${v('fw')}"></label>
+        <label>Высота всего образца, см <input name="fh" inputmode="decimal" value="${v('fh')}"></label></div></details>
+      <p class="note" data-swprev></p>
+      <div class="row2"><button class="btn" type="button" data-swcancel>Отмена</button><button class="btn pri" type="submit">Сохранить</button></div>
+    </form>`;
+  }
+  function gaugeHTML(p) {
+    const g = gOf(p), roles = rolesOf(p);
+    const rows = roles.map(r => {
+      const u = roleGauge(p, r.k);
+      let cmp = '';
+      if (u && r.tgt && u.st) {
+        const ratio = r.tgt.st / u.st, pc = Math.round((ratio - 1) * 100);
+        cmp = Math.abs(pc) < 3 ? '<small class="ok">совпадает с выкройкой ✓</small>'
+          : `<small class="warnt">В выкройке ${fmtCm(r.tgt.st)} п. на 10 см, у тебя ${fmtCm(u.st)} — вещь выйдет на ${Math.abs(pc)}% ${pc > 0 ? 'шире' : 'уже'}. Варианты: спицы на 0,5 мм ${pc > 0 ? 'тоньше' : 'толще'} и новый образец, или умножай числа петель выкройки на ${String(Math.round(u.st / r.tgt.st * 100) / 100).replace('.', ',')}. Длину мерь сантиметрами — счётчик учтёт твои ряды.</small>`;
+      }
+      return `<li><span><b>${esc(r.n)}</b>${u ? `<small>${u.st ? fmtCm(u.st) + ' п.' : '— п.'} и ${u.r ? fmtCm(u.r) + ' р.' : '— р.'} на 10 см · ${GST[u.state]}${u.sw.needle ? ' · спицы ' + esc(u.sw.needle) : ''}</small>` : '<small>образец не выбран</small>'}${cmp}</span></li>`;
+    }).join('');
+    const list = g.sw.map(s => {
+      const c = swCalc(s), role = roles.find(r => r.k === s.role) || roles[0];
+      const used = g.use[role.k] === s.id;
+      return `<li class="${used ? 'used' : ''}"><span>${esc(s.name || 'Образец')}<small>${esc(role.n)}${s.needle ? ' · ' + esc(s.needle) + ' мм' : ''}${s.strands ? ' · ' + s.strands + ' сл.' : ''} · ${c.st ? fmtCm(c.st) : '—'} п. × ${c.r ? fmtCm(c.r) : '—'} р. · ${GST[s.state || 'est']}</small></span>
+        <span class="swb">${used ? '<em>в работе</em>' : `<button class="btn sm" type="button" data-swuse="${esc(s.id)}">Использовать</button>`}<button class="btn sm" type="button" data-swedit="${esc(s.id)}">Изменить</button>${used ? '' : `<button class="btn sm" type="button" data-swdel="${esc(s.id)}" aria-label="Удалить">✕</button>`}</span></li>`;
+    }).join('');
+    return `<h2>Моя плотность вязания</h2>
+      <ul class="rem">${rows}</ul>
+      <details class="ab2" data-keep="gl"><summary>Образцы (${g.sw.length}) · добавить и сравнить</summary>
+        <ul class="rem">${list || '<li class="note">Пока нет образцов.</li>'}</ul>
+        <button class="btn" type="button" data-swnew style="width:100%;margin-top:10px">+ Образец</button>
+        <div data-swslot></div>
+        <details data-keep="gh"><summary>Как измерять образец</summary>
+          <p class="note">Свяжи образец не меньше 15 × 15 см ${isBeanieP(p) ? '(для шапки — ' + rolesOf(p).map(r => r.how).join('; ') + ')' : 'тем же узором, той же пряжей и на тех же спицах'}. По кругу лучше: плотность кругового и поворотного вязания отличается. Положи без растяжения, измерь центральную часть — без кромочных петель и без края. Не обязательно ровно 10 см: впиши сколько насчитала петель и рядов и на скольких сантиметрах, приложение само переведёт на 10 см. После стирки и сушки измерь ещё раз и отметь «после ВТО».</p></details>
+      </details>`;
+  }
+  function beanieCardHTML(p) {
+    const c = beanieCalc(p), bp = c.bp;
+    const fld = (k, l, ph = '') => `<label>${l} <input data-bp="${k}" inputmode="decimal" value="${bp[k] != null && bp[k] !== '' ? fmtCm(bp[k]) : ''}" placeholder="${ph}"></label>`;
+    const tr = (a, b) => `<li><span>${a}</span><b>${b}</b></li>`;
+    const vt = bp.vto || {}, dv = (a, b) => a > 0 && b > 0 ? `${b >= a ? '+' : '−'}${fmtCm(Math.abs((b / a - 1) * 100))}%` : '—';
+    const stretchTxt = c.stretch ? `Отворот растянется до ≈ ${fmtCm(c.stretch)} см при обхвате головы ${fmtCm(bp.head)} — ${c.stretch >= bp.head * 1.03 ? 'хватит ✓' : 'будет тесно: увеличь обхват отворота'}` : `Отворот ${fmtCm(c.cuffCirc)} см тянется до головы ${fmtCm(bp.head)} см: +${Math.round((bp.head / c.cuffCirc - 1) * 100)}%. Проверь на образце: впиши ширину растянутой резинки.`;
+    return `<p class="banner2 g${c.worst}">${c.status}</p>
+      ${c.warn.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
+      <div class="schema">${hatSvg(c)}</div>
+      <h2 style="margin-top:14px">Расчёт</h2>
+      <ul class="calc">
+        ${tr('Набор (отворот), кратно 4', `${c.castOn} п. → ${fmtCm(c.cuffCirc)} см`)}
+        ${tr('Основная часть, кратно 8', `${c.body} п. → ${fmtCm(c.bodyCirc)} см`)}
+        ${tr('Ширина основной части в разложенном виде', `${fmtCm(c.flatW)} см`)}
+        ${tr('Переход', c.diff ? `${c.diff > 0 ? '+' : '−'}${Math.abs(c.diff)} п. равномерно` : 'без изменений')}
+        ${tr('Резинка до складывания (от наборного края)', `${fmtCm(c.ribH)} см ≈ ${c.ribRows} р.`)}
+        ${tr('Прямая гладь (от конца резинки)', `${fmtCm(c.straightH)} см ≈ ${c.straightRows} р.`)}
+        ${tr('Начало макушки (от наборного края)', `${fmtCm(c.decStart)} см`)}
+        ${tr(`Макушка (радиус ≈ ${fmtCm(c.r)} см)`, `${fmtCm(c.crownD)} см = ${c.crown.length} р.`)}
+        ${tr('Полное полотно (от наборного края)', `${fmtCm(c.fullH)} см`)}
+        ${tr('Всего', `${c.totalRows} рядов · ${c.totalSts.toLocaleString('ru-RU')} петель`)}
+        ${tr('Пряжа', c.yarn ? `≈ ${c.yarn} г по весу образца` : '≈ 80–110 г (оценка; впиши вес образца)')}
+      </ul>
+      <p class="note">${stretchTxt}</p>
+      <details class="ab2" data-keep="bp"><summary>Параметры шапки</summary>
+        <div class="set">${fld('head', 'Обхват головы, см')}${fld('cuff', 'Обхват отворота в спокойном виде, см')}${fld('body', 'Обхват основной части, см')}${fld('hatH', 'Высота готовой шапки с отворотом, см')}${fld('cuffH', 'Высота отворота, см')}${fld('crownD', 'Глубина макушки, см', 'авто ' + fmtCm(c.crownAuto))}
+          <label class="chk"><input type="checkbox" data-bp="keepSts"${bp.keepSts ? ' checked' : ''}><span>Не менять число петель при переходе<small>расширение даст смена спиц и узора; число станет кратным 8 с минимальной поправкой</small></span></label>
+          <p class="note">Обхват — по кругу, ширина — шапка, сложенная плоско (половина обхвата).</p>
+          <button class="btn pri" type="button" data-bpsave>Пересчитать</button></div></details>
+      <details class="ab2" data-keep="chk"><summary>Сверка с планом</summary>
+        <div class="set">
+          <label>Петель на спицах <input data-ck="sts" inputmode="numeric" placeholder="${bnPlannedAt(p, c)}"></label>
+          <label>Рядов от наборного края <input data-ck="rows" inputmode="numeric" placeholder="${bnRowsDone(p, c)}"></label>
+          <label>Ширина полотна в разложенном виде, см <input data-ck="w" inputmode="decimal"></label>
+          <label>Высота от наборного края, см <input data-ck="h" inputmode="decimal"></label>
+          <label>Израсходовано пряжи, г <input data-ck="g" inputmode="decimal"></label>
+          <button class="btn pri" type="button" data-cksave>Сравнить</button>
+          <div data-ckout></div></div></details>
+      <details class="ab2" data-keep="vto"><summary>ВТО: размеры до и после</summary>
+        <div class="set">
+          <label>До: ширина в разложенном виде, см <input data-vto="bw" inputmode="decimal" value="${vt.bw ? fmtCm(vt.bw) : ''}"></label>
+          <label>До: высота с отворотом, см <input data-vto="bh" inputmode="decimal" value="${vt.bh ? fmtCm(vt.bh) : ''}"></label>
+          <label>После: ширина, см <input data-vto="aw" inputmode="decimal" value="${vt.aw ? fmtCm(vt.aw) : ''}"></label>
+          <label>После: высота, см <input data-vto="ah" inputmode="decimal" value="${vt.ah ? fmtCm(vt.ah) : ''}"></label>
+          <p class="note">Ширина ${dv(vt.bw, vt.aw)}, высота ${dv(vt.bh, vt.ah)}. Если изменилось больше чем на 3–5%, свяжи следующие вещи по плотности «после ВТО».</p></div></details>`;
+  }
+  function renderCalc() {
+    initBeanie(S);
+    const wrap = $('calcWrap'), on = S.status !== 'done';
+    wrap.hidden = !on; if (!on) return;
+    const open = {}; wrap.querySelectorAll('details[data-keep]').forEach(d => { open[d.dataset.keep] = d.open; });
+    $(S.status === 'plan' ? 'planCalc' : 'actCalc').appendChild(wrap);
+    const bc = !isBeanie() ? '' : S.status === 'plan' ? `<section class="card">${beanieCardHTML(S)}</section>`
+      : `<details class="ab2" data-keep="bc"><summary>Расчёт шапки, чертёж, сверка с планом</summary>${beanieCardHTML(S)}</details>`;
+    wrap.innerHTML = `<section class="card">${gaugeHTML(S)}</section>${bc}<div class="confirm gwarn" id="gWarn" hidden></div>`;
+    wrap.querySelectorAll('details[data-keep]').forEach(d => { if (open[d.dataset.keep]) d.open = true; });
+  }
+  function renderBn() {
+    const box = $('bnBox'), on = isBeanie() && S.status === 'active';
+    box.hidden = !on; if (!on) return;
+    const c = beanieCalc(S), done = bnRowsDone(S, c), T = c.totalRows, pct = Math.min(100, Math.round(done / T * 100));
+    const counted = bnCounted(S), ms = active(S, Date.now());
+    const fc = counted >= 5 && ms > 3 * 60000 ? `≈ ${fmtDur(ms / counted * Math.max(0, T - done))} до конца · ${fmtCm(ms / counted / 60000)} мин на ряд по твоей скорости` : 'Прогноз времени появится после 5 рядов со счётчиком.';
+    const yl = S.yarnLog[S.yarnLog.length - 1];
+    const yt = yl ? `израсходовано ${fmtCm(yl.g)} г на ${rw(yl.rows)}${yl.rows > 0 ? ` → всего ≈ ${Math.round(yl.g / yl.rows * T)} г из 150 г` : ''}` : 'впиши вес израсходованной пряжи, чтобы видеть прогноз';
+    const ml = S.st >= 2 && S.st <= 4;
+    box.innerHTML = `<div class="mrow"><div><div class="lbl">Ряд изделия</div><div class="big2">${done} <span class="ofg">из ${T}</span></div></div><div style="text-align:right"><div class="lbl">Петель на спицах</div><div class="big2">${bnStsNow(S, c).t}</div></div></div>
+      <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div><p class="note">Общий прогресс ${pct}% · ${fc}</p>
+      <form class="mform" data-yarn><label>Пряжа: ${yt}<input inputmode="decimal" placeholder="граммы сейчас" name="g"></label><button class="btn sm" type="submit">Записать</button></form>
+      ${ml ? `<label class="chk"><input type="checkbox" data-mlhalf${S.mlHalf ? ' checked' : ''}><span>Отмечать половины Magic Loop<small>первое нажатие — половина, второе — целый ряд</small></span></label>` : ''}`;
+  }
+
+  // ===================== Действия =====================
+  let swEditing = null;
+  function commitCalc(mut) {
+    const T = JSON.parse(JSON.stringify({gauge:gOf(S), bp:S.bp || null}));
+    mut(T);
+    const apply = () => { S.gauge = T.gauge; if (T.bp) S.bp = T.bp; save(); render(); };
+    if (!isBeanie()) { apply(); return; }
+    const tmp = Object.assign({}, S, {gauge:T.gauge, bp:T.bp}), nc = beanieCalc(tmp), oc = beanieCalc(S);
+    const msgs = nc.conflicts.map(x => x.txt), first = nc.conflicts.length ? Math.min(...nc.conflicts.map(x => x.stage)) : null;
+    if (S.status === 'active' && (S.srows[4] || 0) > 0 && !S.sdone[4] && nc.crown.map(x => +x.dec).join('') !== oc.crown.map(x => +x.dec).join('')) msgs.push(`Макушка уже начата (${S.srows[4]} р.) — оставшиеся ряды макушки пересчитаются, связанные останутся.`);
+    if (!msgs.length) { apply(); flash('Пересчитано'); return; }
+    const w = $('gWarn'), list = stages();
+    w.innerHTML = `<p class="warn" style="width:100%">${msgs.map(esc).join('<br>')}</p>
+      <button class="btn" type="button" data-gw="go">Продолжить: связанное оставить, следующие этапы — от фактических петель</button>
+      ${first != null ? `<button class="btn danger" type="button" data-gw="redo">Перевязать с этапа «${esc(list[first].t)}»</button>` : ''}
+      <button class="btn" type="button" data-gw="no">Отмена</button>`;
+    w.hidden = false; w.scrollIntoView({behavior:'smooth', block:'center'});
+    w.onclick = e => {
+      const b = e.target.closest('button[data-gw]'); if (!b) return;
+      if (b.dataset.gw === 'no') { w.hidden = true; return; }
+      if (b.dataset.gw === 'redo') {
+        for (let i = first; i < list.length; i++) { S.sdone[i] = false; S.srows[i] = 0; }
+        if (first <= 0) delete S.fixed.castOn;
+        if (first <= 2) delete S.fixed.body;
+        S.st = first; S.half = false;
+      }
+      apply(); flash('Пересчитано');
+    };
+  }
+  function readSw(form) {
+    const f = n => form.querySelector(`[name="${n}"]`), num = n => toNum(f(n) && f(n).value);
+    const role = (form.querySelector('[data-swrole] [aria-pressed=true]') || {dataset:{r:rolesOf(S)[0].k}}).dataset.r;
+    const state = (form.querySelector('[data-swstate] [aria-pressed=true]') || {dataset:{st:'pre'}}).dataset.st;
+    return {name:f('name').value.trim(), role, state, needle:f('needle').value.trim(), strands:num('strands') || 1,
+      sts:num('sts'), w:num('w'), rows:num('rows'), h:num('h'), sw2:num('sw2'), g:num('g'), fw:num('fw'), fh:num('fh')};
+  }
+  function swPreview(form) {
+    const s = readSw(form), c = swCalc(s);
+    const out = form.querySelector('[data-swprev]');
+    out.textContent = c.st || c.r ? `= ${c.st ? fmtCm(c.st) : '—'} петель и ${c.r ? fmtCm(c.r) : '—'} рядов на 10 см` : '';
+    const rib = form.querySelector('[data-rib]'); if (rib) rib.hidden = s.role !== 'rib';
+  }
+  $('calcWrap').addEventListener('click', e => {
+    const t = e.target, slot = $('calcWrap').querySelector('[data-swslot]');
+    const b = t.closest('button'); if (!b) return;
+    if (b.matches('[data-swnew]')) { slot.innerHTML = swForm(S, null); swEditing = null; slot.querySelector('input').focus(); return; }
+    if (b.dataset.swedit) { swEditing = b.dataset.swedit; slot.innerHTML = swForm(S, gOf(S).sw.find(s => s.id === swEditing)); return; }
+    if (b.matches('[data-swcancel]')) { slot.innerHTML = ''; swEditing = null; return; }
+    if (b.closest('[data-swrole]') || b.closest('[data-swstate]')) {
+      b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      swPreview(b.closest('form')); return;
+    }
+    if (b.dataset.swuse) { const s = gOf(S).sw.find(x => x.id === b.dataset.swuse); if (!s) return; commitCalc(T => { T.gauge.use[s.role] = s.id; }); return; }
+    if (b.dataset.swdel) { const id = b.dataset.swdel; commitCalc(T => { T.gauge.sw = T.gauge.sw.filter(x => x.id !== id); }); return; }
+    if (b.matches('[data-bpsave]')) {
+      const box = b.closest('.set');
+      commitCalc(T => {
+        T.bp = T.bp || bDef();
+        box.querySelectorAll('input[data-bp]').forEach(i => {
+          const k = i.dataset.bp;
+          if (k === 'keepSts') T.bp.keepSts = i.checked;
+          else { const v = toNum(i.value); if (k === 'crownD') T.bp.crownD = v > 0 ? v : null; else if (v > 0) T.bp[k] = v; }
+        });
+      });
+      return;
+    }
+    if (b.matches('[data-cksave]')) { checkPlan(b.closest('.set')); return; }
+    if (b.dataset.ckuse) {
+      const d = JSON.parse(b.dataset.ckuse);
+      commitCalc(T => { const id = uid(); T.gauge.sw.push(Object.assign({id, name:'По полотну шапки', role:'st', needle:'2,75', strands:2, state:'pre'}, d)); T.gauge.use.st = id; });
+      return;
+    }
+    if (b.dataset.ckfix) { S.fixed.body = +b.dataset.ckfix; save(); render(); flash('Дальше считаю от фактических петель'); }
+  });
+  $('calcWrap').addEventListener('input', e => { const f = e.target.closest('form.swf'); if (f) swPreview(f); });
+  $('calcWrap').addEventListener('change', e => {
+    const i = e.target;
+    if (i.dataset.vto) { S.bp.vto = S.bp.vto || {}; const v = toNum(i.value); S.bp.vto[i.dataset.vto] = v > 0 ? v : null; save(); render(); }
+  });
+  $('calcWrap').addEventListener('submit', e => {
+    const f = e.target.closest('form.swf'); if (!f) return;
+    e.preventDefault();
+    const s = readSw(f);
+    if (!(s.sts > 0 && s.w > 0) && !(s.rows > 0 && s.h > 0)) { f.querySelector('[data-swprev]').textContent = 'Впиши хотя бы петли и ширину или ряды и высоту.'; return; }
+    const id = swEditing || uid();
+    commitCalc(T => {
+      const list = T.gauge.sw, old = list.find(x => x.id === id);
+      const rec = Object.assign({id, t:Date.now()}, s, {name:s.name || `Образец ${s.needle ? s.needle + ' мм' : ''}`.trim()});
+      if (old) Object.assign(old, rec); else list.push(rec);
+      if (!T.gauge.use[s.role] || !old) T.gauge.use[s.role] = id;
+    });
+    swEditing = null;
+  });
+  function checkPlan(box) {
+    const g = k => toNum(box.querySelector(`[data-ck="${k}"]`).value), c = beanieCalc(S), out = [];
+    const sts = g('sts'), rows = g('rows'), w = g('w'), h = g('h'), gr = g('g'), plan = bnPlannedAt(S, c);
+    if (sts > 0) {
+      if (sts === plan) out.push('✓ Петель столько, сколько по плану.');
+      else {
+        let t = `На спицах ${sts}, по плану ${plan} (разница ${sts - plan > 0 ? '+' : ''}${sts - plan}). Проверь последний ряд с прибавками или убавками.`;
+        if (S.st === 3 && sts % 8 === 0 && sts >= 16) t += ` Если связано верно, макушку можно считать от ${sts} петель: <button class="btn sm" type="button" data-ckfix="${sts}">Считать от ${sts}</button>`;
+        else if (S.st >= 3) t += ' Для 8 точек убавок нужно число, кратное 8: подправь в ближайшем ряду, равномерно.';
+        out.push(t);
+      }
+    }
+    if (w > 0) {
+      const n = sts > 0 ? sts : plan, circ = 2 * w, st10 = n / circ * 10, tgt = S.st <= 1 ? c.cuffCirc : c.bodyCirc;
+      out.push(`Обхват по полотну ${fmtCm(circ)} см (план ${fmtCm(tgt)}), это ${fmtCm(st10)} п. на 10 см.${Math.abs(circ - tgt) > 1 ? ' Расходится больше чем на 1 см.' : ' ✓'}`);
+      if (S.st >= 3 && h > 0 && rows > 0) {
+        const rs = rows - c.ribRows, hs = h - c.ribH;
+        if (rs > 4 && hs > 1) {
+          const r10 = rs / hs * 10;
+          out.push(`По высоте гладь даёт ${fmtCm(r10)} р. на 10 см (в расчёте ${fmtCm(c.stR)}). До начала макушки осталось ≈ ${Math.max(0, Math.round((c.decStart - h) * r10 / 10))} р.
+            <button class="btn sm" type="button" data-ckuse='${JSON.stringify({sts:n, w:circ, rows:rs, h:hs})}'>Взять эту плотность для расчёта</button>`);
+        }
+      } else if (S.st >= 2) out.push(`<button class="btn sm" type="button" data-ckuse='${JSON.stringify({sts:n, w:circ})}'>Взять эту плотность петель для расчёта</button>`);
+    }
+    if (gr > 0) {
+      const done = rows > 0 ? rows : bnRowsDone(S, c);
+      S.yarnLog.push({t:Date.now(), g:gr, rows:done}); save();
+      out.push(done > 0 ? `Пряжа: ${fmtCm(gr)} г на ${rw(done)} → на всю шапку ≈ ${Math.round(gr / done * c.totalRows)} г (у тебя 150 г).` : 'Пряжа записана.');
+    }
+    box.querySelector('[data-ckout]').innerHTML = out.length ? out.map(x => `<p class="note">${x}</p>`).join('') + '<p class="note">Связанные ряды не меняются: всё, что выше, касается только следующих этапов.</p>' : '<p class="note">Впиши хотя бы одно значение.</p>';
+  }
+  $('bnBox').addEventListener('submit', e => {
+    const f = e.target.closest('form[data-yarn]'); if (!f) return; e.preventDefault();
+    const v = toNum(f.querySelector('input').value); if (!(v > 0)) return;
+    S.yarnLog.push({t:Date.now(), g:v, rows:bnRowsDone(S, beanieCalc(S))}); save(); render();
+  });
+  $('bnBox').addEventListener('change', e => { if (e.target.matches('[data-mlhalf]')) { S.mlHalf = e.target.checked; S.half = false; save(); render(); } });
+
+  P.projects.forEach(initBeanie);
+
 
   // ---------- фото выкроек (localStorage) ----------
   const phKey = p => PH + (p.pkey || p.id);
@@ -1022,6 +1582,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
       const a = ms[0], b = ms[ms.length - 1], dr = b.rows - a.rows, dc = b.cm - a.cm;
       if (dr > 0 && dc >= 1) return {v:dr / dc, src:'по твоим замерам'};
     }
+    const gr = gaugeRows(S); if (gr) return {v:gr.r / 10, src:gr.src};
     if (S.myRp) return {v:S.myRp / 10, src:'твоя плотность'};
     const pt = pat(); if (pt && pt.rp) return {v:pt.rp / 10, src:'плотность выкройки'};
     return null;
@@ -1167,7 +1728,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     else nx = `${one} ${n + 1}, ${esc(pt.rounds[0].n.toLowerCase())}${n + 1 > pt.goal ? ' · сверх плана' : ''}`;
     const allMade = S.parts.every(p => (S.made[p.key] || 0) >= p.goal);
     if (made >= pt.goal) nx = `Все ${pt.goal} ${pl(pt.goal, pt.forms)} готовы.` + (S.parts.length > 1 && !allMade ? ' Можно переключиться наверху' : '');
-    $('next').innerHTML = `<small>Дальше</small>${nx}` + (allMade && S.check.every(c => c.ok) ? '<button class="btn pri" type="button" data-act="finishProj">Отметить «Связано»</button>' : '');
+    $('next').innerHTML = `<small>Дальше</small>${nx}` + (allMade && S.check.every(c => c.ok) ? '<button class="btn pri" type="button" data-act="finishProj">Проект завершён ✓</button>' : '');
     $('undo').disabled = !(S.rnd[pt.key] || 0) && !made;
     $('bars').innerHTML = S.parts.map(p => {
       const m = S.made[p.key] || 0, pct = Math.min(100, Math.round(m / (p.goal || 1) * 100));
@@ -1192,7 +1753,9 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     $('desc').innerHTML = esc(Rz(sg.d));
     $('cur').textContent = rows;
     const target = sg.rows ? num1(sg.rows) : null;
-    const sub = [target ? `из ${target} ${pl(target, ['ряда', 'рядов', 'рядов'])}` : pl(rows, ['ряд', 'ряда', 'рядов'])];
+    const sub = [target ? `из ${sg.approx ? '≈ ' : ''}${target} ${pl(target, ['ряда', 'рядов', 'рядов'])}` : pl(rows, ['ряд', 'ряда', 'рядов'])];
+    if (sg.approx && target && rows >= target) sub.push('пора мерить');
+    if (S.half) sub.push('половина 1 провязана');
     if (sg.cm) sub.push(`до ${Rz(sg.cm)} см${sg.from ? ' ' + sg.from : ''}`);
     if (sg.rep) sub.push(`ряд узора ${(rows % sg.rep) + 1} из ${sg.rep}`);
     $('curSub').textContent = sub.join(' · ');
@@ -1204,11 +1767,27 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     const others = groupsOf(list).filter(x => x !== g && groupLeft(S, list, x) > 0);
     const chips = atStart && others.length && !allDone
       ? `<small style="margin-top:10px">Или начать другую часть:</small><div class="chips">${others.map(x => `<button type="button" data-go-group="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '';
-    $('next').innerHTML = allDone ? '<small>Дальше</small>Все этапы готовы!<button class="btn pri" type="button" data-act="finishProj">Отметить «Связано»</button>'
+    $('next').innerHTML = allDone ? '<small>Дальше</small>Все этапы готовы!<button class="btn pri" type="button" data-act="finishProj">Проект завершён ✓</button>'
       : (nxt >= 0 ? `<small>Дальше</small>${esc(list[nxt].t)}${tgtTxt(list[nxt]) ? ' · ' + esc(tgtTxt(list[nxt])) : ''}`
       : '<small>Дальше</small>Это последний этап') + chips;
     $('undo').disabled = !rows && !S.done.length;
     $('stl').innerHTML = stagesHTML(S, true);
+    bnStageExtras(sg, rows, allDone);
+  }
+  function bnStageExtras(sg, rows, allDone) {
+    const md = $('moreDet'), on = isBeanie() && !!sg.more;
+    md.hidden = !on;
+    if (!on) { $('moreIn').innerHTML = ''; return; }
+    const c = beanieCalc(S), key = sg.more + ':' + c.castOn + ':' + c.body + ':' + c.crown.length;
+    if (md.dataset.key !== key) { $('moreIn').innerHTML = helpHTML(sg.more, c); md.dataset.key = key; }
+    if (sg.crown && !allDone) {
+      const x = c.crown[Math.min(rows, c.crown.length - 1)], nx = c.crown[rows + 1];
+      if (x && rows < c.crown.length) {
+        $('desc').hidden = false;
+        $('desc').innerHTML = `<b>Ряд макушки ${x.n} из ${c.crown.length}</b> · ${x.dec ? 'с убавками' : 'без убавок'}<br>${esc(x.instr)}<br><small>Было ${x.before} → станет ${x.after} петель · после него осталось ${rw(x.left)}</small>`;
+        if (nx) $('next').innerHTML = `<small>Следующий ряд</small>${nx.dec ? 'С убавками: ' + nx.before + ' → ' + nx.after : 'Без убавок, ' + nx.before + ' петель'}`;
+      }
+    }
   }
 
   function renderRem() {
@@ -1314,6 +1893,8 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     $('clock').hidden = plan || done;
     $('delProj').disabled = P.projects.length < 2;
     renderMine();
+    document.body.classList.toggle('calm', isBeanie());
+    renderCalc(); renderBn();
     if (plan) {
       document.body.classList.remove('no');
       $('planAbout').innerHTML = aboutHTML(S);
@@ -1329,8 +1910,9 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
       document.body.classList.remove('no');
       const fin = S.finished || Date.now(), d0 = S.began || S.created || fin;
       const days = Math.max(1, Math.round((fin - d0) / 864e5));
-      $('doneDate').textContent = dateFull(fin);
-      $('doneInfo').textContent = `Начала ${dateFull(d0)} · ${days} ${pl(days, ['день', 'дня', 'дней'])} · всего ${fmtDur(active(S, Date.now()))} вязания`;
+      $('doneDate').textContent = dateFull(fin) + ' ' + new Date(fin).getFullYear();
+      $('doneInfo').innerHTML = doneSummary(S, fin, d0, days).map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
+      $('doneNote').hidden = !S.finNote; $('doneNote').textContent = S.finNote || '';
       renderStatsHist();
       return;
     }
@@ -1352,8 +1934,8 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
       line = pt && !pt.custom ? `${pt.drops} · ${pt.craft}` : 'Своя выкройка';
       sub = pt && pt.sizes ? (p.size != null ? `размер ${pt.sizes[p.size]}` : 'размер не выбран') : '';
     } else if (p.status === 'done') {
-      line = `Связано ${dateFull(p.finished || now)}`;
-      sub = tm ? `всего ${fmtDur(tm)}` : '';
+      line = `Завершён ${dateFull(p.finished || now)}`;
+      sub = [tm ? `всего ${fmtDur(tm)}` : '', p.yarnUsed ? `${fmtCm(p.yarnUsed)} г пряжи` : ''].filter(Boolean).join(' · ');
       tag = '<em class="d">готово</em>';
     } else {
       const lastT = p.done.length ? p.done[p.done.length - 1].t : p.last;
@@ -1526,6 +2108,8 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   }
   function completeStage(now) {
     const list = stages(), i = S.st, act = active(S, now);
+    if (isBeanie() && (i === 0 || i === 2)) { const c = beanieCalc(S); S.fixed = S.fixed || {}; if (i === 0) S.fixed.castOn = c.castOn; else S.fixed.body = c.body; }
+    S.half = false;
     S.sdone[i] = true;
     S.done.push({stage:i, title:list[i].t, rows:S.srows[i] || 0, t:now, ms:Math.max(act - S.rowStart, 0)});
     S.rowStart = act;
@@ -1545,10 +2129,40 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     S.cur = 0;
     S.rowStart = active(S, now);
   }
-  function finishProject() {
+  function finishProject(o = {}) {
     const now = Date.now();
-    stop(S, now); S.status = 'done'; S.finished = now;
-    $('settings').open = false; save(); render(); window.scrollTo(0, 0);
+    stop(S, now); S.status = 'done';
+    S.finished = o.t && o.t < now ? Math.max(o.t, S.began || S.created || 0) : now;
+    if (o.yarn !== undefined) S.yarnUsed = o.yarn > 0 ? o.yarn : null;
+    if (o.note !== undefined) S.finNote = o.note;
+    $('settings').open = false; $('finForm').hidden = true; $('finOpen').hidden = false;
+    save(); render(); window.scrollTo(0, 0);
+    flash('Проект завершён!', 1800); buzz([30, 60, 30, 60, 60]);
+  }
+  const dayISO = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function doneSummary(p, fin, d0, days) {
+    const out = [['Начала', dateFull(d0)], ['Длилось', `${days} ${pl(days, ['день', 'дня', 'дней'])}`], ['Время вязания', fmtDur(active(p, Date.now()))]];
+    const kd = new Set(p.done.filter(d => d.t).map(d => dayKey(d.t))).size;
+    if (kd) out.push(['Вязала', `${kd} ${pl(kd, ['день', 'дня', 'дней'])}`]);
+    if (p.type === 'rows' && nRows(p.done)) out.push(['Связано', `${rw(nRows(p.done))} · ${st(prevOf(p))} в последнем`]);
+    else if (p.type === 'stages') { const L = pat(p).stages, k = L.filter((s, j) => p.sdone[j]).length; out.push(['Этапы', `${k} из ${L.length}`]); }
+    else if (p.type === 'motifs') out.push(['Связано', p.parts.map(x => `${x.name.toLowerCase()} ${(p.made || {})[x.key] || 0}`).join(', ')]);
+    if (p.yarnUsed) out.push(['Пряжа', `${fmtCm(p.yarnUsed)} г`]);
+    return out;
+  }
+  function openFinish() {
+    $('settings').open = false;
+    $('finOpen').hidden = true; $('finForm').hidden = false;
+    $('fDate').value = dayISO(Date.now()); $('fDate').max = dayISO(Date.now()); $('fDate').min = dayISO(S.began || S.created || Date.now());
+    let y = S.yarnUsed;
+    if (!y && S.yarnLog && S.yarnLog.length) y = S.yarnLog[S.yarnLog.length - 1].g;
+    $('fYarn').value = y ? fmtCm(y) : '';
+    $('fNote').value = S.finNote || '';
+    const info = [`Время вязания: ${fmtDur(active(S, Date.now()))}.`];
+    if (isSt()) { const left = stages().filter((s, j) => !S.sdone[j]).length; if (left) info.push(`Не отмечено этапов: ${left} — они останутся как есть.`); }
+    info.push('Проект переедет в «Завершённые», время остановится. Вернуть в работу можно в любой момент.');
+    $('fInfo').textContent = info.join(' ');
+    $('finForm').scrollIntoView({behavior:'smooth', block:'center'});
   }
 
   $('tap').addEventListener('click', () => {
@@ -1561,8 +2175,10 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
       else { flash(`${pt.rounds[S.rnd[pt.key] - 1].n} готов`); buzz(15); }
     } else if (isSt()) {
       const sg = stages()[S.st], target = sg.rows ? num1(sg.rows) : null;
+      if (isBeanie() && S.mlHalf && S.st >= 2 && S.st <= 4 && !S.half) { S.half = true; flash('Половина 1 ✓'); buzz(8); save(); render(); return; }
+      S.half = false;
       S.srows[S.st] = (S.srows[S.st] || 0) + 1;
-      if (target && S.srows[S.st] >= target) completeStage(now); else buzz(8);
+      if (target && !sg.approx && S.srows[S.st] >= target) completeStage(now); else buzz(8);
     } else {
       const t = prev() + add(row());
       S.cur++;
@@ -1590,7 +2206,8 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
         S.made[k]--; S.rnd[k] = pt.rounds.length - 1;
       }
     } else if (isSt()) {
-      if ((S.srows[S.st] || 0) > 0) S.srows[S.st]--;
+      if (S.half) S.half = false;
+      else if ((S.srows[S.st] || 0) > 0) S.srows[S.st]--;
       else if (S.done.length) {
         const d = S.done.pop();
         if (d.stage >= 0) { S.sdone[d.stage] = false; S.st = d.stage; S.srows[d.stage] = d.rows; }
@@ -1618,7 +2235,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
     const sz = e.target.closest('button[data-size]');
     if (sz) { S.size = +sz.dataset.size; if (S.status === 'active') seedRem(S); save(); render(); return; }
     const fa = e.target.closest('[data-act="finishProj"]');
-    if (fa) { finishProject(); return; }
+    if (fa) { openFinish(); return; }
     const sgb = e.target.closest('button[data-start-group]');
     if (sgb && !sgb.disabled) {
       const j = firstOf(S, stages(), sgb.dataset.startGroup); if (j < 0) return;
@@ -1821,7 +2438,17 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
   $('sName').addEventListener('change', () => { const v = $('sName').value.trim(); if (v) { S.name = v; save(); render(); } else $('sName').value = S.name; });
   $('settings').addEventListener('toggle', () => { if ($('settings').open) fillSettings(); });
   $('toPlan').addEventListener('click', () => { stop(S, Date.now()); S.status = 'plan'; $('settings').open = false; save(); render(); window.scrollTo(0, 0); });
-  $('finishProj').addEventListener('click', finishProject);
+  $('finishProj').addEventListener('click', openFinish);
+  $('finOpen').addEventListener('click', openFinish);
+  $('finCancel').addEventListener('click', () => { $('finForm').hidden = true; $('finOpen').hidden = false; });
+  $('finForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('fDate').value, now = Date.now();
+    let t = now;
+    if (v && v !== dayISO(now)) { const [y, m, d] = v.split('-').map(Number); t = new Date(y, m - 1, d, 20, 0).getTime(); }
+    finishProject({t, yarn:toNum($('fYarn').value), note:$('fNote').value.trim()});
+  });
+  $('doneReopen').addEventListener('click', () => $('reopen').click());
   $('reopen').addEventListener('click', () => { S.status = 'active'; S.finished = 0; $('settings').open = false; save(); render(); window.scrollTo(0, 0); });
 
   let pending = null;
