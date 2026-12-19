@@ -220,6 +220,10 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 @media (max-width:360px){.about{grid-template-columns:110px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* v18: два нажатия на ряд */
+.tap.half .track{stroke:var(--inc);stroke-opacity:.4}
+.tap.half .count small{color:var(--inc);font-weight:600}
+.bo-on{color:var(--inc)!important}
 /* v17: болеро «Жемчужина» */
 .borow{text-align:left;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin:12px 0 0}
 .bo-h{font-size:14px;color:var(--mute)}.bo-h b{color:var(--ink)}
@@ -513,7 +517,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 17 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 18 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -533,6 +537,7 @@ details.more{margin:12px 0 0;text-align:left}
   <section class="card">
     <h2>Счётчик</h2>
     <label class="chk"><input type="checkbox" id="optWake"><span>Не гасить экран, пока вяжу<small>после нажатия на счётчик экран не уснёт, пока приложение открыто</small></span></label>
+    <label class="chk"><input type="checkbox" id="optHalf"><span>Два нажатия на ряд<small>первое — «начала ряд», второе — «довязала»; видно, если бросила ряд на середине. Для выкроек с этапами; счёт петель в косынке не меняется</small></span></label>
     <label class="chk"><input type="checkbox" id="optHelp"><span>Подсказка под кнопкой<small>«Нажимай на каждую петлю — ряд закроется сам»</small></span></label>
     <h3>Ставить время на паузу, если ничего не нажимаю</h3>
     <div class="opts row" id="optIdle"><button type="button" data-idle="10">10 мин</button><button type="button" data-idle="20">20 мин</button><button type="button" data-idle="30">30 мин</button><button type="button" data-idle="60">1 час</button><button type="button" data-idle="0">никогда</button></div>
@@ -576,7 +581,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 17 · 19 декабря 2026</p>
+    <p class="mtxt">Версия 18 · 19 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -956,8 +961,8 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 17;
-  const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30}, readJSON(PREFS) || {});
+  const PREFS = 'vyazanie-prefs', APPV = 18;
+  const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
   const autoList = () => { const a = readJSON(AUTO); return Array.isArray(a) ? a.filter(x => x && valid(x.data)) : []; };
@@ -1396,7 +1401,7 @@ details.more{margin:12px 0 0;text-align:left}
     box.innerHTML = `<div class="mrow"><div><div class="lbl">Ряд изделия</div><div class="big2">${done} <span class="ofg">из ${T}</span></div></div><div style="text-align:right"><div class="lbl">Петель на спицах</div><div class="big2">${bnStsNow(S, c).t}</div></div></div>
       <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div><p class="note">Общий прогресс ${pct}% · ${fc}</p>
       <form class="mform" data-yarn><label>Пряжа: ${yt}<input inputmode="decimal" placeholder="граммы сейчас" name="g"></label><button class="btn sm" type="submit">Записать</button></form>
-      ${ml ? `<label class="chk"><input type="checkbox" data-mlhalf${S.mlHalf ? ' checked' : ''}><span>Отмечать половины Magic Loop<small>первое нажатие — половина, второе — целый ряд</small></span></label>` : ''}`;
+      ${ml && !prefs.half ? `<label class="chk"><input type="checkbox" data-mlhalf${S.mlHalf ? ' checked' : ''}><span>Отмечать половины Magic Loop<small>первое нажатие — половина, второе — целый ряд</small></span></label>` : ''}`;
   }
 
   // ===================== Действия =====================
@@ -2064,7 +2069,7 @@ details.more{margin:12px 0 0;text-align:left}
         <span class="row2"><button class="btn sm" type="button" data-boflex="ok" data-k="${row.chk}">Да, ${f1(row.chkCm)} см</button><button class="btn sm" type="button" data-boflex="more" data-k="${row.chk}" data-n="${row.chkN}">Нет — ещё 2 ряда</button></span></div>`;
     }
     const nx = list[rows + 1];
-    box.innerHTML = `<div class="bo-h"><b>Ряд ${row.n} из ${list.length}</b> · ${row.side === 'RS' ? 'лицевая сторона' : 'изнаночная сторона'} · спицы ${esc(row.needle)} мм</div>
+    box.innerHTML = `<div class="bo-h"><b>Ряд ${row.n} из ${list.length}</b>${prefs.half ? (S.half ? ' · <b class="bo-on">в процессе</b>' : ' · не начат') : ''} · ${row.side === 'RS' ? 'лицевая сторона' : 'изнаночная сторона'} · спицы ${esc(row.needle)} мм</div>
       <div class="bo-ph">${esc(row.ph)}</div>
       ${row.warn ? `<p class="bo-warn">${esc(row.warn)}</p>` : ''}
       <p class="bo-txt">${esc(row.txt)}</p>
@@ -2194,7 +2199,7 @@ details.more{margin:12px 0 0;text-align:left}
     const pct = Math.min(100, Math.round(done / tot * 100));
     const fc = counted >= 10 && ms > 5 * 60000 ? `≈ ${fmtDur(ms / counted * Math.max(0, tot - done))} вязания до конца по твоей скорости` : 'Прогноз времени появится после 10 рядов со счётчиком.';
     const row = P ? P.rows[S.srows[i] || 0] : null;
-    box.innerHTML = `<div class="mrow"><div><div class="lbl">${esc(BO_ST[i][1])}</div><div class="big2">${P ? `${Math.min(S.srows[i] || 0, P.rows.length)} <span class="ofg">из ${P.rows.length} р.</span>` : '—'}</div></div>
+    box.innerHTML = `<div class="mrow"><div><div class="lbl">${esc(BO_ST[i][1])}</div><div class="big2">${P ? `${Math.min(S.srows[i] || 0, P.rows.length)} <span class="ofg">из ${P.rows.length} р. готово</span>` : '—'}</div>${S.half && P ? `<div class="lbl" style="color:var(--inc)">ряд ${(S.srows[i] || 0) + 1} в процессе</div>` : ''}</div>
         <div style="text-align:right"><div class="lbl">Петель на спицах</div><div class="big2">${row ? row.before : '—'}</div></div></div>
       <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div><p class="note">Весь проект: ${pct}% рядов · ${fc}</p>
       ${P ? `<details class="ab2"><summary>Исправить вручную</summary><div class="set">
@@ -2498,9 +2503,17 @@ details.more{margin:12px 0 0;text-align:left}
     $('desc').innerHTML = esc(Rz(sg.d));
     $('cur').textContent = rows;
     const target = sg.rows ? num1(sg.rows) : null;
-    const sub = [target ? `из ${sg.approx ? '≈ ' : ''}${target} ${pl(target, ['ряда', 'рядов', 'рядов'])}` : pl(rows, ['ряд', 'ряда', 'рядов'])];
+    let sub = [target ? `из ${sg.approx ? '≈ ' : ''}${target} ${pl(target, ['ряда', 'рядов', 'рядов'])}` : pl(rows, ['ряд', 'ряда', 'рядов'])];
     if (sg.approx && target && rows >= target) sub.push('пора мерить');
-    if (S.half) sub.push('половина 1 провязана');
+    const two = prefs.half && !S.sdone[i];
+    $('tap').classList.toggle('half', !!S.half);
+    if (two) {
+      $('cur').textContent = rows + 1;
+      sub = [`ряд ${S.half ? 'в процессе' : 'не начат'}`, `готово ${rows}${target ? ' из ' + (sg.approx ? '≈ ' : '') + target : ''}`];
+      if (sg.approx && target && rows >= target) sub.push('пора мерить');
+      $('help').textContent = S.half ? `Довязала ряд ${rows + 1} — нажми` : `Начинаешь ряд ${rows + 1} — нажми`;
+      $('undo').textContent = S.half ? 'Ещё не начала' : '−1 ряд';
+    } else if (S.half) sub.push('половина 1 провязана');
     if (sg.cm) sub.push(`до ${Rz(sg.cm)} см${sg.from ? ' ' + sg.from : ''}`);
     if (sg.rep) sub.push(`ряд узора ${(rows % sg.rep) + 1} из ${sg.rep}`);
     $('curSub').textContent = sub.join(' · ');
@@ -2515,7 +2528,7 @@ details.more{margin:12px 0 0;text-align:left}
     $('next').innerHTML = allDone ? '<small>Дальше</small>Все этапы готовы!<button class="btn pri" type="button" data-act="finishProj">Проект завершён ✓</button>'
       : (nxt >= 0 ? `<small>Дальше</small>${esc(list[nxt].t)}${tgtTxt(list[nxt]) ? ' · ' + esc(tgtTxt(list[nxt])) : ''}`
       : '<small>Дальше</small>Это последний этап') + chips;
-    $('undo').disabled = !rows && !S.done.length;
+    $('undo').disabled = !rows && !S.done.length && !S.half;
     $('stl').innerHTML = stagesHTML(S, true);
     bnStageExtras(sg, rows, allDone);
   }
@@ -2923,7 +2936,8 @@ details.more{margin:12px 0 0;text-align:left}
       else { flash(`${pt.rounds[S.rnd[pt.key] - 1].n} готов`); buzz(15); }
     } else if (isSt()) {
       const sg = stages()[S.st], target = sg.rows ? num1(sg.rows) : null;
-      if (isBeanie() && S.mlHalf && S.st >= 2 && S.st <= 4 && !S.half) { S.half = true; flash('Половина 1 ✓'); buzz(8); save(); render(); return; }
+      const ml = isBeanie() && S.mlHalf && S.st >= 2 && S.st <= 4;
+      if ((prefs.half || ml) && !S.half) { S.half = true; flash(prefs.half ? `Начала ряд ${(S.srows[S.st] || 0) + 1}` : 'Половина 1 ✓'); buzz(8); save(); render(); return; }
       S.half = false;
       S.srows[S.st] = (S.srows[S.st] || 0) + 1;
       if (target && !sg.approx && S.srows[S.st] >= target) completeStage(now); else buzz(8);
@@ -3367,7 +3381,7 @@ details.more{margin:12px 0 0;text-align:left}
   function renderSettings() {
     $('optTheme').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeOpt === prefs.theme));
     $('optIdle').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.idle === +prefs.idle));
-    $('optWake').checked = !!prefs.wake; $('optHelp').checked = !!prefs.help;
+    $('optWake').checked = !!prefs.wake; $('optHelp').checked = !!prefs.help; $('optHalf').checked = !!prefs.half;
     renderTrash(); storeInfo();
     if ($('backup').open) renderAuto();
     const sw = 'serviceWorker' in navigator && navigator.serviceWorker.controller;
@@ -3381,6 +3395,7 @@ details.more{margin:12px 0 0;text-align:left}
   $('optIdle').addEventListener('click', e => { const b = e.target.closest('button[data-idle]'); if (!b) return; prefs.idle = +b.dataset.idle; savePrefs(); renderSettings(); });
   $('optWake').addEventListener('change', e => { prefs.wake = e.target.checked; savePrefs(); if (!prefs.wake && wl) { try { wl.release(); } catch (err) {} wl = null; } });
   $('optHelp').addEventListener('change', e => { prefs.help = e.target.checked; savePrefs(); });
+  $('optHalf').addEventListener('change', e => { prefs.half = e.target.checked; savePrefs(); P.projects.forEach(p => { if (!prefs.half && !p.mlHalf) p.half = false; }); save(); });
   $('trashList').addEventListener('click', e => {
     const b = e.target.closest('button[data-untrash]'); if (!b) return;
     const x = P.trash.splice(+b.dataset.untrash, 1)[0]; if (!x) return;
