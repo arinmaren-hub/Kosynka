@@ -200,7 +200,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 .stash li{display:grid;grid-template-columns:minmax(0,1fr) 5.5em auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .stash li small{display:block;color:var(--mute);font-size:13px}
 .stash input{font:16px Manrope,sans-serif;padding:8px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);text-align:right;width:100%}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
 .tabs button{min-height:52px;background:none;border:0;color:var(--mute);font:600 13px Manrope,sans-serif;display:grid;justify-items:center;align-content:center;gap:2px;cursor:pointer;touch-action:manipulation}
 .tabs button[aria-current=page]{color:var(--ink)}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -220,6 +220,10 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 @media (max-width:360px){.about{grid-template-columns:110px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* v14: вкладка «Образец» */
+.swmeta{color:var(--mute);font-size:14px;margin:0 0 4px;text-align:center}
+#vSwatch .rownum{text-align:center}
+#vSwatch select{font:16px Manrope,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);max-width:62%}
 /* v13: завершение проекта */
 .donebox ul.calc{margin-top:4px}
 .fnote{white-space:pre-wrap;font-size:15px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
@@ -491,7 +495,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 13 · 16 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 14 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -554,12 +558,17 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 13 · 16 декабря 2026</p>
+    <p class="mtxt">Версия 14 · 19 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
     <button class="btn pri" type="button" id="doUpd" hidden style="width:100%">Обновить</button>
   </section>
+ </section>
+
+ <section id="vSwatch" hidden>
+  <h1>Тестовый образец</h1>
+  <div id="swBody"></div>
  </section>
 
  <section id="vShop" hidden>
@@ -597,6 +606,7 @@ details.more{margin:12px 0 0;text-align:left}
 <nav class="tabs" aria-label="Вкладки">
   <button data-v="counter" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/></svg>Счётчик</button>
   <button data-v="projects"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>Проекты</button>
+  <button data-v="swatch"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg>Образец</button>
   <button data-v="shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Покупки</button>
 </nav>
 
@@ -915,7 +925,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 13;
+  const PREFS = 'vyazanie-prefs', APPV = 14;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -1271,7 +1281,8 @@ details.more{margin:12px 0 0;text-align:left}
       <ul class="rem">${rows}</ul>
       <details class="ab2" data-keep="gl"><summary>Образцы (${g.sw.length}) · добавить и сравнить</summary>
         <ul class="rem">${list || '<li class="note">Пока нет образцов.</li>'}</ul>
-        <button class="btn" type="button" data-swnew style="width:100%;margin-top:10px">+ Образец</button>
+        <button class="btn pri" type="button" data-swcount style="width:100%;margin-top:10px">Вязать образец со счётчиком рядов</button>
+        <button class="btn" type="button" data-swnew style="width:100%;margin-top:10px">+ Вписать готовый образец</button>
         <div data-swslot></div>
         <details data-keep="gh"><summary>Как измерять образец</summary>
           <p class="note">Свяжи образец не меньше 15 × 15 см ${isBeanieP(p) ? '(для шапки — ' + rolesOf(p).map(r => r.how).join('; ') + ')' : 'тем же узором, той же пряжей и на тех же спицах'}. По кругу лучше: плотность кругового и поворотного вязания отличается. Положи без растяжения, измерь центральную часть — без кромочных петель и без края. Не обязательно ровно 10 см: впиши сколько насчитала петель и рядов и на скольких сантиметрах, приложение само переведёт на 10 см. После стирки и сушки измерь ещё раз и отметь «после ВТО».</p></details>
@@ -1394,6 +1405,7 @@ details.more{margin:12px 0 0;text-align:left}
   $('calcWrap').addEventListener('click', e => {
     const t = e.target, slot = $('calcWrap').querySelector('[data-swslot]');
     const b = t.closest('button'); if (!b) return;
+    if (b.matches('[data-swcount]')) { $('swBody').dataset.pid = S.id; $('swBody').dataset.role = ''; show('swatch'); return; }
     if (b.matches('[data-swnew]')) { slot.innerHTML = swForm(S, null); swEditing = null; slot.querySelector('input').focus(); return; }
     if (b.dataset.swedit) { swEditing = b.dataset.swedit; slot.innerHTML = swForm(S, gOf(S).sw.find(s => s.id === swEditing)); return; }
     if (b.matches('[data-swcancel]')) { slot.innerHTML = ''; swEditing = null; return; }
@@ -1481,6 +1493,140 @@ details.more{margin:12px 0 0;text-align:left}
   $('bnBox').addEventListener('change', e => { if (e.target.matches('[data-mlhalf]')) { S.mlHalf = e.target.checked; S.half = false; save(); render(); } });
 
   P.projects.forEach(initBeanie);
+
+  // ===================== Вкладка «Образец» — счётчик тестового квадратика =====================
+  let swRes = null;
+  const swProjects = () => P.projects.filter(p => p.status !== 'done');
+  const swProj = () => P.swatch && P.projects.find(p => p.id === P.swatch.pid);
+  function swSuggest(p, role) {
+    const g = p ? roleGauge(p, role) : null, st = g && g.st ? g.st : null;
+    if (!st) return null;
+    let n = Math.round(st * 1.5);
+    if (role === 'rib') n = Math.round(n / 4) * 4;
+    return n;
+  }
+  function swTargetRows(p, role) {
+    const g = p ? roleGauge(p, role) : null;
+    return g && g.r ? Math.round(g.r * 1.5) : null;
+  }
+  function renderSwatch() {
+    const box = $('swBody'), sw = P.swatch;
+    if (swRes) {
+      const p = P.projects.find(x => x.id === swRes.pid);
+      box.innerHTML = `<section class="card"><h2>Образец сохранён</h2>
+        <p class="big2" style="margin:6px 0 4px">${swRes.st ? fmtCm(swRes.st) : '—'} п. · ${swRes.r ? fmtCm(swRes.r) : '—'} р.</p>
+        <p class="note">на 10 см · ${esc(GST[swRes.state])}${p ? ` · в проекте «${esc(p.name)}»` : ''}. Расчёт проекта уже пересчитан по этому образцу.</p>
+        ${p ? `<button class="btn pri" type="button" data-swgo="${p.id}" style="width:100%;margin-top:10px">Открыть проект и расчёт</button>` : ''}
+        <button class="btn" type="button" data-swagain style="width:100%;margin-top:10px">Вязать ещё образец</button></section>`;
+      return;
+    }
+    if (!sw) {
+      const list = swProjects(), def = list.find(p => p.id === S.id) || list[0];
+      const pid = $('swBody').dataset.pid && list.some(p => p.id === $('swBody').dataset.pid) ? $('swBody').dataset.pid : def ? def.id : '';
+      const p = list.find(x => x.id === pid), roles = p ? rolesOf(p) : [{k:'main', n:'Основной узор', needle:''}];
+      const rk = roles.some(r => r.k === $('swBody').dataset.role) ? $('swBody').dataset.role : roles[roles.length - 1].k;
+      const role = roles.find(r => r.k === rk), sug = swSuggest(p, rk);
+      box.innerHTML = `<section class="card"><form class="set" id="swStart">
+        <label>Для проекта <select id="swPid" class="wide">${[['active', 'Вяжу сейчас'], ['plan', 'В планах']].map(([k, t]) => { const xs = list.filter(x => (x.status || 'active') === k); return xs.length ? `<optgroup label="${t}">${xs.map(x => `<option value="${x.id}"${x.id === pid ? ' selected' : ''}>${esc(x.name || 'Проект')}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+        ${roles.length > 1 ? `<div class="opts row" id="swRole">${roles.map(r => `<button type="button" data-r="${r.k}" aria-pressed="${r.k === rk}">${esc(r.n)}</button>`).join('')}</div>` : ''}
+        <label>Спицы, мм <input id="swNeedle" inputmode="decimal" value="${esc(role.needle || '')}"></label>
+        <label>Сложений нити <input id="swStr" type="number" inputmode="numeric" min="1" value="${p && isBeanieP(p) ? 2 : 1}"></label>
+        <label>Набрала петель <input id="swCast" type="number" inputmode="numeric" min="1" value="${sug || ''}" placeholder="—"></label>
+        <label>Уже связано рядов <input id="swRows0" type="number" inputmode="numeric" min="0" value="0"></label>
+        <p class="note">${sug ? `Для образца ≈ 15 см нужно примерно ${sug} петель${rk === 'rib' ? ' (кратно 4)' : ''}. ` : ''}Лучше вязать по кругу, если и изделие вяжется по кругу. Если уже начала — впиши, сколько рядов связано, и продолжай считать.</p>
+        <button class="btn pri" type="submit">Считать ряды</button></form></section>`;
+      return;
+    }
+    const p = swProj(), roles = p ? rolesOf(p) : [], role = roles.find(r => r.k === sw.role);
+    const tgt = swTargetRows(p, sw.role), pct = tgt ? Math.min(1, sw.rows / tgt) : 0;
+    if (sw.measure) {
+      box.innerHTML = `<section class="card"><h2>Замер образца</h2>
+        <p class="note">Положи образец ровно, не растягивая. Мерь в центре, без кромочных петель и без края${sw.role === 'rib' ? '; резинку — в спокойном виде' : ''}. Не обязательно ровно 10 см — впиши, на скольких сантиметрах считала.</p>
+        <form class="set" id="swMeas">
+          <div class="opts row" id="swState"><button type="button" data-st="pre" aria-pressed="true">до ВТО</button><button type="button" data-st="post" aria-pressed="false">после ВТО</button></div>
+          <label>Петель насчитала <input id="mSts" inputmode="decimal" placeholder="—"></label>
+          <label>на ширине, см <input id="mW" inputmode="decimal" value="10"></label>
+          <label>Рядов насчитала <input id="mRows" inputmode="decimal" placeholder="—"></label>
+          <label>на высоте, см <input id="mH" inputmode="decimal" value="10"></label>
+          ${sw.role === 'rib' ? '<label>Те же петли, растянутые комфортно, см <input id="mS2" inputmode="decimal" placeholder="необязательно"></label>' : ''}
+          <details><summary>Вес образца — для расчёта пряжи</summary><div class="set">
+            <label>Вес образца, г <input id="mG" inputmode="decimal"></label>
+            <label>Ширина всего образца, см <input id="mFW" inputmode="decimal"></label>
+            <label>Высота всего образца, см <input id="mFH" inputmode="decimal"></label></div></details>
+          <p class="note" id="mPrev">Всего в образце: ${sw.cast} п. × ${sw.rows} р.</p>
+          <div class="row2"><button class="btn" type="button" data-swback>Назад к счёту</button><button class="btn pri" type="submit">Сохранить</button></div>
+        </form></section>`;
+      return;
+    }
+    box.innerHTML = `<p class="swmeta">${esc(p ? p.name : 'Без проекта')}${role && roles.length > 1 ? ' · ' + esc(role.n) : ''}${sw.needle ? ' · спицы ' + esc(sw.needle) : ''} · ${sw.cast ? sw.cast + ' п.' : ''}${sw.strands > 1 ? ' · ' + sw.strands + ' сл.' : ''}</p>
+      <div class="rownum">Ряд ${sw.rows + 1}<span class="ofg">${tgt ? ` · цель ≈ ${tgt}` : ''}</span></div>
+      <div class="tapwrap"><button class="tap" id="swTap" aria-label="Ряд образца провязан">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="ring" cx="50" cy="50" r="46" style="stroke-dashoffset:${C * (1 - pct)}"/></svg>
+        <span class="count"><b>${sw.rows}</b><small>${pl(sw.rows, ['ряд связан', 'ряда связано', 'рядов связано'])}</small></span></button></div>
+      <p class="help">Нажимай после каждого ряда образца</p>
+      <div class="acts"><button class="btn" type="button" data-swminus>− ряд</button><button class="btn pri" type="button" data-swmeasure>Закончить и измерить</button></div>
+      <p class="note" style="margin-top:14px">${tgt ? `По примерной плотности ${tgt} рядов ≈ 15 см. ` : ''}Счёт образца отдельный — проекты и их время не трогает.</p>
+      <details class="ab2" style="margin-top:10px"><summary>Ещё</summary>
+        <div class="set"><label>Исправить число рядов <input id="swFix" type="number" inputmode="numeric" min="0" value="${sw.rows}"></label>
+        <button class="btn" type="button" data-swfix>Исправить</button>
+        <button class="btn danger" type="button" data-swdrop>Удалить образец без сохранения</button></div></details>`;
+  }
+  $('vSwatch').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const sw = P.swatch, body = $('swBody');
+    if (b.id === 'swTap') { sw.rows++; sw.last = Date.now(); buzz(8); wake(); save(); renderSwatch(); const t = $('swTap'); if (t) t.focus(); return; }
+    if (b.closest('#swRole')) { body.dataset.role = b.dataset.r; renderSwatch(); return; }
+    if (b.closest('#swState')) { b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+    if (b.matches('[data-swminus]')) { if (sw.rows > 0) sw.rows--; save(); renderSwatch(); return; }
+    if (b.matches('[data-swmeasure]')) { sw.measure = true; save(); renderSwatch(); window.scrollTo(0, 0); return; }
+    if (b.matches('[data-swback]')) { sw.measure = false; save(); renderSwatch(); return; }
+    if (b.matches('[data-swfix]')) { const v = parseInt($('swFix').value, 10); if (v >= 0) { sw.rows = v; save(); renderSwatch(); } return; }
+    if (b.matches('[data-swdrop]')) {
+      if (b.dataset.sure) { P.swatch = null; save(); renderSwatch(); return; }
+      b.dataset.sure = '1'; b.textContent = 'Точно удалить? Нажми ещё раз'; return;
+    }
+    if (b.matches('[data-swagain]')) { swRes = null; renderSwatch(); return; }
+    if (b.dataset.swgo) {
+      const id = b.dataset.swgo; swRes = null;
+      activate(id); show('counter');
+      const d = document.querySelector('#calcWrap details[data-keep=gl]'); if (d) d.open = true;
+      $('calcWrap').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+  $('vSwatch').addEventListener('change', e => { if (e.target.id === 'swPid') { $('swBody').dataset.pid = e.target.value; $('swBody').dataset.role = ''; renderSwatch(); } });
+  $('vSwatch').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if (f.id === 'swStart') {
+      const pid = $('swPid').value, p = P.projects.find(x => x.id === pid);
+      const roles = p ? rolesOf(p) : [{k:'main'}], rb = f.querySelector('#swRole [aria-pressed=true]');
+      P.swatch = {pid, role:rb ? rb.dataset.r : roles[roles.length - 1].k, needle:$('swNeedle').value.trim(), strands:parseInt($('swStr').value, 10) || 1,
+        cast:parseInt($('swCast').value, 10) || 0, rows:Math.max(0, parseInt($('swRows0').value, 10) || 0), began:Date.now(), measure:false};
+      save(); renderSwatch(); window.scrollTo(0, 0); return;
+    }
+    if (f.id === 'swMeas') {
+      const sw = P.swatch, n = id => $(id) ? toNum($(id).value) : null;
+      const rec = {sts:n('mSts'), w:n('mW'), rows:n('mRows'), h:n('mH'), sw2:n('mS2'), g:n('mG'), fw:n('mFW'), fh:n('mFH')};
+      if (!(rec.sts > 0 && rec.w > 0) && !(rec.rows > 0 && rec.h > 0)) { $('mPrev').textContent = 'Впиши хотя бы петли и ширину или ряды и высоту.'; return; }
+      const state = (f.querySelector('#swState [aria-pressed=true]') || {dataset:{st:'pre'}}).dataset.st;
+      const p = swProj(), d = new Date();
+      const s = Object.assign({id:uid(), t:Date.now(), role:sw.role, state, needle:sw.needle, strands:sw.strands, cast:sw.cast, totalRows:sw.rows,
+        name:`Образец${sw.needle ? ' ' + sw.needle + ' мм' : ''} · ${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`}, rec);
+      const c = swCalc(s);
+      swRes = {pid:p ? p.id : null, st:c.st, r:c.r, state};
+      P.swatch = null;
+      if (p && p.id === S.id) {
+        save(); show('swatch');
+        commitCalc(T => { T.gauge.sw.push(s); T.gauge.use[s.role] = s.id; });
+        if (!$('gWarn').hidden) { swRes = null; show('counter'); $('gWarn').scrollIntoView({block:'center'}); }
+        else renderSwatch();
+      } else {
+        if (p) { const g = gOf(p); g.sw.push(s); g.use[s.role] = s.id; }
+        save(); renderSwatch();
+      }
+      window.scrollTo(0, 0);
+    }
+  });
 
 
   // ---------- фото выкроек (localStorage) ----------
@@ -2064,13 +2210,14 @@ details.more{margin:12px 0 0;text-align:left}
     $('vCounter').hidden = v !== 'counter';
     $('vProjects').hidden = v !== 'projects';
     $('vShop').hidden = v !== 'shop';
+    $('vSwatch').hidden = v !== 'swatch';
     $('vSettings').hidden = v !== 'settings';
     document.querySelectorAll('.tabs button').forEach(b => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     rerender();
     window.scrollTo(0, 0);
     save();
   }
-  function rerender() { if (P.view === 'projects') renderProjects(); else if (P.view === 'shop') renderShop(); else if (P.view === 'settings') renderSettings(); else render(); }
+  function rerender() { if (P.view === 'projects') renderProjects(); else if (P.view === 'shop') renderShop(); else if (P.view === 'swatch') renderSwatch(); else if (P.view === 'settings') renderSettings(); else render(); }
   function activate(id) {
     if (id === S.id) return;
     stop(S, Date.now());
@@ -2666,7 +2813,7 @@ details.more{margin:12px 0 0;text-align:left}
   save();
   applyTheme();
   try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) {}
-  show(['projects', 'shop'].includes(P.view) ? P.view : 'counter');
+  show(['projects', 'shop', 'swatch'].includes(P.view) ? P.view : 'counter');
   loadMine();
 }
 </script>

@@ -1,5 +1,5 @@
-// v13: «Проект завершён». Страница берётся из сети (если есть), иначе из кэша.
-const CACHE = 'kosynka-v13';
+// v14: вкладка «Образец». Страница берётся из сети (если есть), иначе из кэша.
+const CACHE = 'kosynka-v14';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
