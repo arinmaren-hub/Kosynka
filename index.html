@@ -223,6 +223,7 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 /* v14: вкладка «Образец» */
 .swmeta{color:var(--mute);font-size:14px;margin:0 0 4px;text-align:center}
 #vSwatch .rownum{text-align:center}
+#swRole:has(> :nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
 #vSwatch select{font:16px Manrope,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);max-width:62%}
 /* v13: завершение проекта */
 .donebox ul.calc{margin-top:4px}
@@ -495,7 +496,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 14 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 15 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -558,7 +559,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 14 · 19 декабря 2026</p>
+    <p class="mtxt">Версия 15 · 19 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -925,7 +926,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 14;
+  const PREFS = 'vyazanie-prefs', APPV = 15;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -1281,6 +1282,7 @@ details.more{margin:12px 0 0;text-align:left}
       <ul class="rem">${rows}</ul>
       <details class="ab2" data-keep="gl"><summary>Образцы (${g.sw.length}) · добавить и сравнить</summary>
         <ul class="rem">${list || '<li class="note">Пока нет образцов.</li>'}</ul>
+        ${lib().length ? `<h3 style="margin-top:14px">Мои образцы без проекта</h3><ul class="rem">${libHTML(p)}</ul>` : ''}
         <button class="btn pri" type="button" data-swcount style="width:100%;margin-top:10px">Вязать образец со счётчиком рядов</button>
         <button class="btn" type="button" data-swnew style="width:100%;margin-top:10px">+ Вписать готовый образец</button>
         <div data-swslot></div>
@@ -1405,6 +1407,11 @@ details.more{margin:12px 0 0;text-align:left}
   $('calcWrap').addEventListener('click', e => {
     const t = e.target, slot = $('calcWrap').querySelector('[data-swslot]');
     const b = t.closest('button'); if (!b) return;
+    if (b.dataset.libuse) {
+      const x = lib().find(y => y.id === b.dataset.libuse), r = b.dataset.r; if (!x) return;
+      commitCalc(T => { const id = uid(); T.gauge.sw.push(Object.assign({}, x, {id, role:r, fromLib:x.id, name:(x.forName ? x.forName + ' · ' : '') + x.name})); T.gauge.use[r] = id; });
+      return;
+    }
     if (b.matches('[data-swcount]')) { $('swBody').dataset.pid = S.id; $('swBody').dataset.role = ''; show('swatch'); return; }
     if (b.matches('[data-swnew]')) { slot.innerHTML = swForm(S, null); swEditing = null; slot.querySelector('input').focus(); return; }
     if (b.dataset.swedit) { swEditing = b.dataset.swedit; slot.innerHTML = swForm(S, gOf(S).sw.find(s => s.id === swEditing)); return; }
@@ -1496,6 +1503,21 @@ details.more{margin:12px 0 0;text-align:left}
 
   // ===================== Вкладка «Образец» — счётчик тестового квадратика =====================
   let swRes = null;
+  const LIBR = [{k:'st', n:'Гладь', needle:''}, {k:'rib', n:'Резинка', needle:''}, {k:'seed', n:'Жемчужный', needle:''}, {k:'main', n:'Другой', needle:''}];
+  const LIBN = {st:'Лицевая гладь', rib:'Резинка', seed:'Жемчужный узор', main:'Другой узор'};
+  const libName = k => LIBN[k] || LIBN.main;
+  const lib = () => (P.swLib = P.swLib || []);
+  function libHTML(where) {
+    const L = lib();
+    if (!L.length) return '';
+    const roles = where ? rolesOf(where) : null;
+    return L.slice().reverse().map(x => {
+      const c = swCalc(x);
+      const btns = roles ? roles.map(r => `<button class="btn sm" type="button" data-libuse="${esc(x.id)}" data-r="${r.k}">${roles.length > 1 ? 'Взять как «' + esc(r.n) + '»' : 'Взять в проект'}</button>`).join('')
+        : `<button class="btn sm" type="button" data-libdel="${esc(x.id)}" aria-label="Удалить">✕</button>`;
+      return `<li><span>${esc(x.forName || 'Без проекта')}<small>${esc(libName(x.role))}${x.needle ? ' · ' + esc(x.needle) + ' мм' : ''}${x.strands > 1 ? ' · ' + x.strands + ' сл.' : ''} · ${c.st ? fmtCm(c.st) : '—'} п. × ${c.r ? fmtCm(c.r) : '—'} р. · ${GST[x.state || 'pre']}</small></span><span class="swb">${btns}</span></li>`;
+    }).join('');
+  }
   const swProjects = () => P.projects.filter(p => p.status !== 'done');
   const swProj = () => P.swatch && P.projects.find(p => p.id === P.swatch.pid);
   function swSuggest(p, role) {
@@ -1515,26 +1537,30 @@ details.more{margin:12px 0 0;text-align:left}
       const p = P.projects.find(x => x.id === swRes.pid);
       box.innerHTML = `<section class="card"><h2>Образец сохранён</h2>
         <p class="big2" style="margin:6px 0 4px">${swRes.st ? fmtCm(swRes.st) : '—'} п. · ${swRes.r ? fmtCm(swRes.r) : '—'} р.</p>
-        <p class="note">на 10 см · ${esc(GST[swRes.state])}${p ? ` · в проекте «${esc(p.name)}»` : ''}. Расчёт проекта уже пересчитан по этому образцу.</p>
+        <p class="note">на 10 см · ${esc(GST[swRes.state])}${p ? ` · в проекте «${esc(p.name)}». Расчёт проекта уже пересчитан по этому образцу.` : ' · в «Мои образцы».'}</p>
+        ${p ? '' : `<p class="note">Когда заведёшь проект, открой в нём «Моя плотность вязания» → «Мои образцы без проекта» и нажми «Взять в проект».</p>
+        <button class="btn pri" type="button" data-swnewp style="width:100%;margin-top:10px">Завести проект сейчас</button>`}
         ${p ? `<button class="btn pri" type="button" data-swgo="${p.id}" style="width:100%;margin-top:10px">Открыть проект и расчёт</button>` : ''}
         <button class="btn" type="button" data-swagain style="width:100%;margin-top:10px">Вязать ещё образец</button></section>`;
       return;
     }
     if (!sw) {
-      const list = swProjects(), def = list.find(p => p.id === S.id) || list[0];
-      const pid = $('swBody').dataset.pid && list.some(p => p.id === $('swBody').dataset.pid) ? $('swBody').dataset.pid : def ? def.id : '';
-      const p = list.find(x => x.id === pid), roles = p ? rolesOf(p) : [{k:'main', n:'Основной узор', needle:''}];
-      const rk = roles.some(r => r.k === $('swBody').dataset.role) ? $('swBody').dataset.role : roles[roles.length - 1].k;
+      const list = swProjects(), def = list.find(p => p.id === S.id) || list[0], dp = $('swBody').dataset.pid;
+      const pid = dp === 'none' || (dp && list.some(p => p.id === dp)) ? dp : def ? def.id : 'none';
+      const p = list.find(x => x.id === pid), roles = p ? rolesOf(p) : LIBR;
+      const rk = roles.some(r => r.k === $('swBody').dataset.role) ? $('swBody').dataset.role : p ? roles[roles.length - 1].k : 'st';
       const role = roles.find(r => r.k === rk), sug = swSuggest(p, rk);
       box.innerHTML = `<section class="card"><form class="set" id="swStart">
-        <label>Для проекта <select id="swPid" class="wide">${[['active', 'Вяжу сейчас'], ['plan', 'В планах']].map(([k, t]) => { const xs = list.filter(x => (x.status || 'active') === k); return xs.length ? `<optgroup label="${t}">${xs.map(x => `<option value="${x.id}"${x.id === pid ? ' selected' : ''}>${esc(x.name || 'Проект')}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+        <label>Для проекта <select id="swPid" class="wide"><option value="none"${pid === 'none' ? ' selected' : ''}>Проекта ещё нет</option>${[['active', 'Вяжу сейчас'], ['plan', 'В планах']].map(([k, t]) => { const xs = list.filter(x => (x.status || 'active') === k); return xs.length ? `<optgroup label="${t}">${xs.map(x => `<option value="${x.id}"${x.id === pid ? ' selected' : ''}>${esc(x.name || 'Проект')}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+        ${p ? '' : `<label>Для чего <input id="swFor" class="wide" placeholder="например, свитер из мохера"></label>`}
         ${roles.length > 1 ? `<div class="opts row" id="swRole">${roles.map(r => `<button type="button" data-r="${r.k}" aria-pressed="${r.k === rk}">${esc(r.n)}</button>`).join('')}</div>` : ''}
         <label>Спицы, мм <input id="swNeedle" inputmode="decimal" value="${esc(role.needle || '')}"></label>
         <label>Сложений нити <input id="swStr" type="number" inputmode="numeric" min="1" value="${p && isBeanieP(p) ? 2 : 1}"></label>
         <label>Набрала петель <input id="swCast" type="number" inputmode="numeric" min="1" value="${sug || ''}" placeholder="—"></label>
         <label>Уже связано рядов <input id="swRows0" type="number" inputmode="numeric" min="0" value="0"></label>
         <p class="note">${sug ? `Для образца ≈ 15 см нужно примерно ${sug} петель${rk === 'rib' ? ' (кратно 4)' : ''}. ` : ''}Лучше вязать по кругу, если и изделие вяжется по кругу. Если уже начала — впиши, сколько рядов связано, и продолжай считать.</p>
-        <button class="btn pri" type="submit">Считать ряды</button></form></section>`;
+        <button class="btn pri" type="submit">Считать ряды</button></form></section>
+        ${lib().length ? `<section class="card"><h2>Мои образцы без проекта</h2><ul class="rem">${libHTML(null)}</ul><p class="note">Подключить образец к проекту: открой проект → «Моя плотность вязания» → «Мои образцы без проекта».</p></section>` : ''}`;
       return;
     }
     const p = swProj(), roles = p ? rolesOf(p) : [], role = roles.find(r => r.k === sw.role);
@@ -1558,7 +1584,7 @@ details.more{margin:12px 0 0;text-align:left}
         </form></section>`;
       return;
     }
-    box.innerHTML = `<p class="swmeta">${esc(p ? p.name : 'Без проекта')}${role && roles.length > 1 ? ' · ' + esc(role.n) : ''}${sw.needle ? ' · спицы ' + esc(sw.needle) : ''} · ${sw.cast ? sw.cast + ' п.' : ''}${sw.strands > 1 ? ' · ' + sw.strands + ' сл.' : ''}</p>
+    box.innerHTML = `<p class="swmeta">${esc(p ? p.name : (sw.forName || 'Без проекта'))}${role && roles.length > 1 ? ' · ' + esc(role.n) : !p ? ' · ' + esc(libName(sw.role)) : ''}${sw.needle ? ' · спицы ' + esc(sw.needle) : ''} · ${sw.cast ? sw.cast + ' п.' : ''}${sw.strands > 1 ? ' · ' + sw.strands + ' сл.' : ''}</p>
       <div class="rownum">Ряд ${sw.rows + 1}<span class="ofg">${tgt ? ` · цель ≈ ${tgt}` : ''}</span></div>
       <div class="tapwrap"><button class="tap" id="swTap" aria-label="Ряд образца провязан">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="ring" cx="50" cy="50" r="46" style="stroke-dashoffset:${C * (1 - pct)}"/></svg>
@@ -1586,6 +1612,11 @@ details.more{margin:12px 0 0;text-align:left}
       b.dataset.sure = '1'; b.textContent = 'Точно удалить? Нажми ещё раз'; return;
     }
     if (b.matches('[data-swagain]')) { swRes = null; renderSwatch(); return; }
+    if (b.matches('[data-swnewp]')) { swRes = null; show('projects'); if ($('addForm').hidden) $('addBtn').click(); $('addForm').scrollIntoView({block:'center'}); return; }
+    if (b.dataset.libdel) {
+      if (b.dataset.sure) { P.swLib = lib().filter(x => x.id !== b.dataset.libdel); save(); renderSwatch(); return; }
+      b.dataset.sure = '1'; b.textContent = 'Удалить?'; return;
+    }
     if (b.dataset.swgo) {
       const id = b.dataset.swgo; swRes = null;
       activate(id); show('counter');
@@ -1598,9 +1629,9 @@ details.more{margin:12px 0 0;text-align:left}
     e.preventDefault();
     const f = e.target;
     if (f.id === 'swStart') {
-      const pid = $('swPid').value, p = P.projects.find(x => x.id === pid);
-      const roles = p ? rolesOf(p) : [{k:'main'}], rb = f.querySelector('#swRole [aria-pressed=true]');
-      P.swatch = {pid, role:rb ? rb.dataset.r : roles[roles.length - 1].k, needle:$('swNeedle').value.trim(), strands:parseInt($('swStr').value, 10) || 1,
+      const pv = $('swPid').value, p = P.projects.find(x => x.id === pv), pid = p ? p.id : null;
+      const roles = p ? rolesOf(p) : LIBR, rb = f.querySelector('#swRole [aria-pressed=true]');
+      P.swatch = {pid, forName:p ? '' : ($('swFor').value.trim()), role:rb ? rb.dataset.r : p ? roles[roles.length - 1].k : 'st', needle:$('swNeedle').value.trim(), strands:parseInt($('swStr').value, 10) || 1,
         cast:parseInt($('swCast').value, 10) || 0, rows:Math.max(0, parseInt($('swRows0').value, 10) || 0), began:Date.now(), measure:false};
       save(); renderSwatch(); window.scrollTo(0, 0); return;
     }
@@ -1610,7 +1641,7 @@ details.more{margin:12px 0 0;text-align:left}
       if (!(rec.sts > 0 && rec.w > 0) && !(rec.rows > 0 && rec.h > 0)) { $('mPrev').textContent = 'Впиши хотя бы петли и ширину или ряды и высоту.'; return; }
       const state = (f.querySelector('#swState [aria-pressed=true]') || {dataset:{st:'pre'}}).dataset.st;
       const p = swProj(), d = new Date();
-      const s = Object.assign({id:uid(), t:Date.now(), role:sw.role, state, needle:sw.needle, strands:sw.strands, cast:sw.cast, totalRows:sw.rows,
+      const s = Object.assign({id:uid(), t:Date.now(), role:sw.role, state, needle:sw.needle, strands:sw.strands, cast:sw.cast, totalRows:sw.rows, forName:sw.forName || '',
         name:`Образец${sw.needle ? ' ' + sw.needle + ' мм' : ''} · ${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')}`}, rec);
       const c = swCalc(s);
       swRes = {pid:p ? p.id : null, st:c.st, r:c.r, state};
@@ -1621,7 +1652,7 @@ details.more{margin:12px 0 0;text-align:left}
         if (!$('gWarn').hidden) { swRes = null; show('counter'); $('gWarn').scrollIntoView({block:'center'}); }
         else renderSwatch();
       } else {
-        if (p) { const g = gOf(p); g.sw.push(s); g.use[s.role] = s.id; }
+        if (p) { const g = gOf(p); g.sw.push(s); g.use[s.role] = s.id; } else lib().push(s);
         save(); renderSwatch();
       }
       window.scrollTo(0, 0);
