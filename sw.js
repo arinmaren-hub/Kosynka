@@ -1,5 +1,5 @@
-// v16: исправлены кнопки настроек и нижний бар. Страница берётся из сети (если есть), иначе из кэша.
-const CACHE = 'kosynka-v16';
+// v17: болеро «Жемчужина» (Pingouin №25). Страница берётся из сети (если есть), иначе из кэша.
+const CACHE = 'kosynka-v17';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

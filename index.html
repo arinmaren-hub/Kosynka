@@ -220,6 +220,22 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 @media (max-width:360px){.about{grid-template-columns:110px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* v17: болеро «Жемчужина» */
+.borow{text-align:left;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin:12px 0 0}
+.bo-h{font-size:14px;color:var(--mute)}.bo-h b{color:var(--ink)}
+.bo-ph{font:600 16px Manrope,sans-serif;margin:4px 0 2px}
+.bo-warn{color:var(--warn);border:1px solid var(--warnb);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
+.bo-txt{font-size:16px;line-height:1.45;margin:6px 0}
+.bo-se{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bo-se span{border:1px solid var(--line2);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mute)}
+.bo-se b{display:block;font-size:17px;color:var(--ink)}
+.bo-meta{font-size:13px;color:var(--mute)}.bo-meta b{color:var(--ink)}
+.bo-chk{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);border:1px dashed var(--warnb);font-size:14px}
+.bo-chk .btn{margin-top:8px;width:100%;white-space:normal}
+.bo-chk .row2{margin-top:4px}
+ul.calc li span small{display:block;font-size:12px}
+ul.calc input.wt{font:16px Manrope,sans-serif;padding:8px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);width:6.5em;text-align:right;flex:none}
+#calcWrap select{font:16px Manrope,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);max-width:62%}
 /* v14: вкладка «Образец» */
 .swmeta{color:var(--mute);font-size:14px;margin:0 0 4px;text-align:center}
 #vSwatch .rownum{text-align:center}
@@ -312,6 +328,7 @@ details.more{margin:12px 0 0;text-align:left}
     <div class="rownum"><span id="rowLbl">Ряд</span> <span id="rowNum">20</span><span class="ofg" id="ofGoal"></span></div>
     <button class="badge" id="badge" type="button" aria-label="Поменять тип этого ряда">+2 прибавки</button>
     <p class="desc" id="desc" hidden></p>
+    <div class="borow" id="boRow" hidden></div>
     <details class="ab2 more" id="moreDet" hidden><summary>Как это делать</summary><div id="moreIn"></div></details>
   </section>
 
@@ -496,7 +513,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 16 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 17 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -559,7 +576,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 16 · 19 декабря 2026</p>
+    <p class="mtxt">Версия 17 · 19 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -886,7 +903,20 @@ details.more{margin:12px 0 0;text-align:left}
    stages:[
     {g:'Шапка', t:'Набор петель'}, {g:'Шапка', t:'Отворот: резинка 2×2'}, {g:'Шапка', t:'Переходный ряд'},
     {g:'Шапка', t:'Основная часть'}, {g:'Шапка', t:'Макушка'}, {g:'Шапка', t:'Закрытие макушки'}, {g:'Шапка', t:'ВТО: первая стирка'}
-   ]}
+   ]},
+
+  {key:'pingouin25', name:'Жемчужина', drops:'Pingouin №25 · 84.349', craft:'Спицы', calc:'bolero',
+   what:'Болеро на пуговицах из журнала Pingouin Spring Collection: модель №25 Buttoned Bolero in Mohair 50 & Corrida No. 4, стр. 55–56. Свободная посадка, спущенные плечи, глубокий V-вырез, широкие рукава, два кармана, две крупные пуговицы. Мелкий жемчужный узор. Все петли и ряды — по твоей плотности.',
+   yarn:[{n:'Винтажный французский Kid Mohair', c:'сливочно-бежевый · 80% kid mohair, 20% акрил · 110 м / 40 г · в одну нить', g:'280', ball:40}],
+   tools:['Спицы 4 мм — основные', 'Спицы 3,25 мм — резинка', 'Спицы для отделки — предварительно 3,25 мм'],
+   extra:['Две крупные пуговицы', 'Игла для сборки', 'Маркеры', 'Сантиметровая лента', 'Весы', 'Две булавки для петель карманов'],
+   gauge:'по твоему образцу — «Моя плотность вязания» (в журнале 18 п. и 34 р. на 10 см)', rp:23.3,
+   note:'Мерки: рост 165, грудь 82, талия 66, бёдра 97. Первый размер журнала (грудь 32–34″): длина ≈ 50 см, обхват ≈ 104 см. Контрастная отделка — решение отложено.',
+   stages:[
+    {g:'Образец', t:'Тестовый образец'}, {g:'Спинка', t:'Спинка'}, {g:'Подкладки карманов', t:'Подкладки карманов'}, {g:'Правая полочка', t:'Правая полочка'}, {g:'Левая полочка', t:'Левая полочка'},
+    {g:'Рукав 1', t:'Первый рукав'}, {g:'Рукав 2', t:'Второй рукав'}, {g:'Сборка и отделка', t:'Плечевые швы'}, {g:'Сборка и отделка', t:'Отделка горловины и полочек'}, {g:'Сборка и отделка', t:'Отделка карманов'},
+    {g:'Сборка и отделка', t:'Втачивание рукавов'}, {g:'Сборка и отделка', t:'Боковые швы и швы рукавов'}, {g:'Сборка и отделка', t:'Пришивание пуговиц'}, {g:'Сборка и отделка', t:'Финальная обработка'}
+   ]},
   ];
 
   const PAT = Object.fromEntries(PATTERNS.map(p => [p.key, p]));
@@ -926,7 +956,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 16;
+  const PREFS = 'vyazanie-prefs', APPV = 17;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -989,6 +1019,7 @@ details.more{margin:12px 0 0;text-align:left}
   const pat = (p = S) => {
     if (p.custom) return {custom:true, name:p.name, stages:p.custom.stages, rp:p.custom.rp || null, yarn:[], tools:[], extra:[]};
     if (p.pkey && PAT[p.pkey] && PAT[p.pkey].calc === 'beanie') return beaniePat(p);
+    if (p.pkey && PAT[p.pkey] && PAT[p.pkey].calc === 'bolero') return boleroPat(p);
     return p.pkey ? PAT[p.pkey] : null;
   };
   // {a|b|c} → значение для выбранного размера
@@ -1020,9 +1051,13 @@ details.more{margin:12px 0 0;text-align:left}
   const GRANK = {est:0, pre:1, post:2};
   const isBeanieP = p => !!(p && p.pkey && PAT[p.pkey] && PAT[p.pkey].calc === 'beanie');
   const isBeanie = () => isBeanieP(S);
+  const isBoleroP = p => !!(p && p.pkey && PAT[p.pkey] && PAT[p.pkey].calc === 'bolero');
   const gOf = p => (p.gauge = p.gauge || {sw:[], use:{}});
   const swCalc = s => ({st:s.sts > 0 && s.w > 0 ? s.sts / s.w * 10 : null, r:s.rows > 0 && s.h > 0 ? s.rows / s.h * 10 : null});
   function rolesOf(p) {
+    if (isBoleroP(p)) return [
+      {k:'main', n:'Жемчужный узор', needle:'4', how:'жемчужным узором на спицах 4 мм'},
+      {k:'trim', n:'Отделка (гладь)', needle:'3,25', how:'лицевой гладью отделочной пряжей'}];
     if (isBeanieP(p)) return [
       {k:'rib', n:'Резинка 2×2', needle:'2,5', how:'по кругу резинкой 2×2 на спицах 2,5 мм'},
       {k:'st', n:'Лицевая гладь', needle:'2,75', how:'по кругу лицевой гладью на спицах 2,75 мм'}];
@@ -1337,17 +1372,19 @@ details.more{margin:12px 0 0;text-align:left}
           <p class="note">Ширина ${dv(vt.bw, vt.aw)}, высота ${dv(vt.bh, vt.ah)}. Если изменилось больше чем на 3–5%, свяжи следующие вещи по плотности «после ВТО».</p></div></details>`;
   }
   function renderCalc() {
-    initBeanie(S);
+    initBeanie(S); initBolero(S);
     const wrap = $('calcWrap'), on = S.status !== 'done';
     wrap.hidden = !on; if (!on) return;
     const open = {}; wrap.querySelectorAll('details[data-keep]').forEach(d => { open[d.dataset.keep] = d.open; });
     $(S.status === 'plan' ? 'planCalc' : 'actCalc').appendChild(wrap);
-    const bc = !isBeanie() ? '' : S.status === 'plan' ? `<section class="card">${beanieCardHTML(S)}</section>`
+    const bc = isBolero() ? (S.status === 'plan' ? `<section class="card">${boCardHTML(S)}</section>`
+      : `<details class="ab2" data-keep="bc"><summary>Расчёт, схемы, отделка, пряжа</summary>${boCardHTML(S)}</details>`) : !isBeanie() ? '' : S.status === 'plan' ? `<section class="card">${beanieCardHTML(S)}</section>`
       : `<details class="ab2" data-keep="bc"><summary>Расчёт шапки, чертёж, сверка с планом</summary>${beanieCardHTML(S)}</details>`;
     wrap.innerHTML = `<section class="card">${gaugeHTML(S)}</section>${bc}<div class="confirm gwarn" id="gWarn" hidden></div>`;
     wrap.querySelectorAll('details[data-keep]').forEach(d => { if (open[d.dataset.keep]) d.open = true; });
   }
   function renderBn() {
+    if (isBolero()) { renderBo($('bnBox')); return; }
     const box = $('bnBox'), on = isBeanie() && S.status === 'active';
     box.hidden = !on; if (!on) return;
     const c = beanieCalc(S), done = bnRowsDone(S, c), T = c.totalRows, pct = Math.min(100, Math.round(done / T * 100));
@@ -1661,6 +1698,535 @@ details.more{margin:12px 0 0;text-align:left}
     }
   });
 
+  // ===================== «Жемчужина» · Pingouin №25 (болеро) =====================
+  // Первый размер журнала (грудь 32–34″). Все сантиметры — из выкройки, петли и ряды — по плотности пользователя.
+  const isBolero = () => isBoleroP(S);
+  const BO = {back:50.5, len:50, sh:15, front:27, pocketW:12.8, pocketSide:4.4, bhEdge:2.2, bh1:4, bh2:13, vStart:14, pocketAt:10, lining:8.2, neckDepth:2.06,
+    slBot:37, slTop:51.5, slLen:33, cuffH:3, cuffK:0.85, border:2.4, yarnG:280, yarnM:770};
+  const TRIMS = {'':'не выбрана', suedine:'Чёрная Pingouin Suédine', lanagatto:'Голубой меринос Lana Gatto', desiderio:'Серый мохер Adriafil Desiderio', main:'Основная бежевая пряжа', other:'Другая пряжа'};
+  // V-вырез журнала: [ряд от начала выреза, убавлено петель всего] при 34 р. и 18 п. на 10 см
+  const VCURVE = [[1, 3], [3, 6], [5, 8], [7, 10], [9, 12], [11, 13], [13, 14], [17, 15], [21, 16], [27, 17], [33, 18], [41, 19], [49, 20], [57, 21], [65, 22]].map(([r, s]) => [(r - 1) / 3.4, s / 22]);
+  const vFrac = h => {
+    if (h <= 0) return VCURVE[0][1];
+    for (let i = 1; i < VCURVE.length; i++) { const [h1, f1] = VCURVE[i]; if (h <= h1) { const [h0, f0] = VCURVE[i - 1]; return f0 + (f1 - f0) * (h - h0) / (h1 - h0); } }
+    return 1;
+  };
+  const oddN = x => { const f = Math.floor(x), a = f % 2 ? f : f - 1, b = a + 2; return Math.abs(x - a) <= Math.abs(b - x) ? a : b; };
+  const evenN = x => { const a = Math.floor(x / 2) * 2, b = a + 2; return x - a <= b - x ? a : b; };
+  const KPn = t => t === 'K' ? 'лицевой' : 'изнаночной';
+  const KPa = t => t === 'K' ? 'лицевая' : 'изнаночная';
+  const pN = n => n + ' ' + pl(n, ['петлю', 'петли', 'петель']);
+  const pN1 = n => n + ' ' + pl(n, ['петля', 'петли', 'петель']);
+  const f1 = x => fmtCm(Math.round(x * 10) / 10);
+  // жемчужный узор: вид петли с лицевой стороны чередуется и по горизонтали, и по вертикали
+  const seedW = (c, r) => { const a = (c + r) % 2 === 1; return (r % 2 === 1) === a ? 'K' : 'P'; };
+  // резинка 1×1: в лицевом ряду чётные столбики изнаночные (ряд начинается изнаночной)
+  const ribW = (c, r) => { const k = c % 2 === 1; return (r % 2 === 1) === k ? 'K' : 'P'; };
+
+  function pc(n, ctx) { return {L:0, R:n - 1, r:0, h:0, rows:[], ctx, seeded:false}; }
+  const cnt = s => s.R - s.L + 1;
+  function addRow(s, o) {
+    const row = Object.assign({n:s.rows.length + 1, side:s.r % 2 ? 'RS' : 'WS'}, o);
+    row.cm = Math.round(s.h * 10) / 10;
+    s.rows.push(row); return row;
+  }
+  function ribRow(s, m) {
+    s.r++; s.h += 10 / s.ctx.ribR;
+    const rs = s.r % 2 === 1, n = cnt(s), a = ribW(rs ? s.L : s.R, s.r), b = a === 'K' ? 'P' : 'K';
+    return addRow(s, Object.assign({kind:'rib', before:n, after:n, start:a, end:ribW(rs ? s.R : s.L, s.r), txt:`${cap(KPa(a))}, *${KPa(b)}, ${KPa(a)}* — до конца ряда. Это резинка, не жемчужный узор.`}, m));
+  }
+  function stRow(s, m, txt) {
+    s.r++; s.h += 10 / s.ctx.tr;
+    const n = cnt(s);
+    return addRow(s, Object.assign({kind:'st', before:n, after:n, txt:txt || (s.r % 2 ? 'Все петли лицевыми.' : 'Все петли изнаночными.')}, m));
+  }
+  function seedRow(s, m, o = {}) {
+    s.r++; s.h += 10 / s.ctx.R;
+    m = Object.assign({}, m);
+    if (!s.seeded) { s.seeded = true; m.warn = 'Смена спиц: перейди на 4 мм — дальше жемчужный узор.' + (m.warn ? ' ' + m.warn : ''); }
+    const rs = s.r % 2 === 1, d = rs ? 1 : -1, before = cnt(s), T = [];
+    let a = null;
+    if (o.inc) { s.L--; s.R++; T.push('Прибавь по 1 петле у обоих краёв: из первой и из последней петли провяжи по 2 петли так, чтобы чередование не сбилось.'); }
+    let first = rs ? s.L : s.R;
+    const last = rs ? s.R : s.L;
+    if (o.co) {
+      T.push(`Закрой ${pN(o.co)} по рисунку.`);
+      first += d * o.co; if (rs) s.L += o.co; else s.R -= o.co;
+      a = seedW(first, s.r);
+      T.push(`Петля, что осталась на правой спице, — ${KPa(a)}; дальше по рисунку.`);
+    } else if (o.dec) {
+      a = seedW(first + d, s.r);
+      T.push(`Первые 2 петли провяжи вместе ${KPn(a)} — убавка у края выреза.`);
+      if (rs) s.L++; else s.R--;
+    }
+    if (o.pocket) { const [x, y, w] = o.pocket; T.push(`${pN1(x)} по рисунку, следующие ${pN(y)} сними на булавку, вместо них провяжи по рисунку ${pN(y)} подкладки (подкладка лицевой стороной к себе), ${pN1(w)} по рисунку.`); }
+    if (o.bh) T.push(`${pN1(o.bh)} по рисунку, закрой 2 петли — это петля для пуговицы, дальше по рисунку до конца.`);
+    if (o.bhOn) T.push(`По рисунку до отверстия, над ним набери 2 петли, последние ${pN1(o.bhOn)} по рисунку.`);
+    if (o.split) { const [k, co] = o.split; T.push(`${pN1(k)} по рисунку — это правая сторона спинки, они ждут на спице. Закрой ${pN(co)}, дальше по рисунку до конца — это левая сторона (${k} п.).`); }
+    if (o.coAll) T.push(`Закрой все ${pN(before)} ${o.loose ? 'свободно ' : ''}по рисунку.`);
+    if (!T.length) T.push('По рисунку: над лицевой — изнаночная, над изнаночной — лицевая.');
+    if (a == null) a = seedW(first, s.r);
+    const after = o.coAll ? 0 : o.split ? before - o.split[1] : cnt(s);
+    return addRow(s, Object.assign({kind:'seed', before, after, start:a, end:seedW(last, s.r), txt:T.join(' ')}, m));
+  }
+  // отрезок «вязать до высоты»: план по плотности, факт — по кнопкам контроля высоты
+  function seg(s, flex, key, planned, par, meta, max) {
+    let n = flex[key] != null ? flex[key] : Math.max(0, planned);
+    if (flex[key] == null && par === 'even' && (s.r + n) % 2) n++;
+    if (max != null) n = Math.max(0, Math.min(n, max));
+    const r0 = s.r;
+    for (let i = 1; i <= n; i++) seedRow(s, Object.assign(meta(i), {seg:key, segI:i, segN:n, segPar:par, segR0:r0}));
+    return n;
+  }
+  const rowsTo = (s, cm) => Math.ceil((cm - s.h) * s.ctx.R / 10 - 0.3);
+
+  function buildBack(c, flex) {
+    const s = pc(c.back, c);
+    for (let i = 1; i <= 6; i++) ribRow(s, {ph:'Резинка 1×1', needle:'3,25', warn:i === 1 ? `Набери ${pN(c.back)} на спицы 3,25 мм одной нитью мохера.` : null});
+    const n = seg(s, flex, 'back:body', rowsTo(s, c.neckAt), 'even', () => ({ph:'Жемчужный узор, прямо', needle:'4', segCm:c.neckAt, what:'горловина'}));
+    const k = c.sh + c.side, center = c.back - 2 * k, st1 = Math.ceil(c.side / 2), st2 = c.side - st1;
+    seedRow(s, {ph:'Горловина', needle:'4', warn:`Горловина! Высота должна быть ≈ ${f1(c.neckAt)} см от наборного края — не по числу рядов, а по линейке.`, chk:'back:body', chkN:n, chkCm:c.neckAt, chkWhat:'горловину'}, {split:[k, center]});
+    const right = {L:s.L, R:s.L + k - 1}, r0 = s.r, h0 = s.h;
+    s.L = s.R - k + 1;
+    let done = 0;
+    for (let i = 1; i <= c.neckRows; i++) {
+      const rs = (s.r + 1) % 2 === 1, o = {};
+      if (rs && done < 2) { o.co = done ? st2 : st1; done++; }
+      seedRow(s, {ph:'Горловина · левая сторона', needle:'4', warn:i === 1 ? 'Дальше вяжешь только левую сторону — петли в конце спицы.' : null}, o);
+    }
+    seedRow(s, {ph:'Плечо · левая сторона', needle:'4', warn:`Закрытие плеча: должно быть ${pN1(c.sh)}.`}, {coAll:true});
+    s.L = right.L; s.R = right.R; s.r = r0; s.h = h0; done = 0;
+    for (let i = 1; i <= c.neckRows; i++) {
+      const rs = (s.r + 1) % 2 === 1, o = {};
+      if (!rs && done < 2) { o.co = done ? st2 : st1; done++; }
+      seedRow(s, {ph:'Горловина · правая сторона', needle:'4', warn:i === 1 ? 'Правая сторона: присоедини нить у края горловины с изнаночной стороны.' : null}, o);
+    }
+    seedRow(s, {ph:'Плечо · правая сторона', needle:'4', warn:`Закрытие плеча: должно быть ${pN1(c.sh)}.`}, {coAll:true});
+    s.top = r0 + c.neckRows; s.center = center; s.st1 = st1; s.st2 = st2;
+    return s;
+  }
+  function buildLin(c) {
+    const s = pc(c.pk, c); s.seeded = true;
+    for (let k = 1; k <= 2; k++) {
+      s.L = 0; s.R = c.pk - 1; s.r = 0; s.h = 0;
+      for (let i = 1; i <= c.LR; i++) seedRow(s, {ph:`Подкладка ${k}`, needle:'4', warn:i === 1 ? `Подкладка ${k}: набери ${pN(c.pk)} на спицы 4 мм.` : null});
+      s.rows[s.rows.length - 1].txt += ' Петли не закрывай — сними на булавку.';
+    }
+    return s;
+  }
+  function vPlan(dec, R) {
+    const out = []; let prev = 0, k = 0;
+    while (prev < dec && k < 300) { const h = 2 * k * 10 / R, t = Math.min(dec, Math.round(dec * vFrac(h))); out.push({d:t - prev, h}); prev = t; k++; }
+    const ph = out.filter(x => x.h < 3.6).length, head = out.slice(0, ph).map(x => x.d).sort((a, b) => b - a);
+    head.forEach((d, i) => { out[i].d = d; });
+    out.forEach((x, i) => { x.co = i < ph || x.d >= 2; });
+    return out;
+  }
+  function buildFront(c, flex, side) {
+    const key = side === 'R' ? 'rf' : 'lf', isR = side === 'R', s = pc(c.front, c), toP = 6 + c.LR;
+    for (let i = 1; i <= 6; i++) ribRow(s, {ph:'Резинка 1×1', needle:'3,25', warn:i === 1 ? `Набери ${pN(c.front)} на спицы 3,25 мм.` : null});
+    if (isR) {
+      const n = seg(s, flex, 'rf:bh1', rowsTo(s, BO.bh1), 'even', () => ({ph:'Жемчужный узор', needle:'4', segCm:BO.bh1, what:'петля для пуговицы'}), toP - 2 - s.r);
+      seedRow(s, {ph:'Петля для пуговицы', needle:'4', warn:`Петля для пуговицы: на этом ряду закрываешь 2 петли в ${pN1(c.bhA)} от края. Высота ≈ ${f1(BO.bh1)} см.`, chk:'rf:bh1', chkN:n, chkCm:BO.bh1, chkWhat:'первую петлю для пуговицы'}, {bh:c.bhA});
+      seedRow(s, {ph:'Петля для пуговицы', needle:'4'}, {bhOn:c.bhA});
+    }
+    while (s.r < toP) seedRow(s, {ph:'Жемчужный узор', needle:'4'});
+    seedRow(s, {ph:'Карман', needle:'4', warn:`Карман! Нужна готовая подкладка (${pN1(c.pk)} на булавке) и ещё одна булавка. Ряд кармана совпадает с высотой подкладки — его не сдвигаем.`},
+      {pocket:isR ? [c.pf, c.pk, c.ps] : [c.ps, c.pk, c.pf]});
+    const bh2 = BO.vStart - 4 * 10 / c.R, n2 = seg(s, flex, key + ':bh2', rowsTo(s, bh2), 'even', () => ({ph:'Жемчужный узор', needle:'4', segCm:bh2, what:isR ? 'вторая петля для пуговицы' : 'начало выреза'}));
+    if (isR) {
+      seedRow(s, {ph:'Петля для пуговицы', needle:'4', warn:`Вторая петля для пуговицы — за 4 ряда до начала выреза (≈ ${BO.vStart} см). Высота ≈ ${f1(bh2)} см.`, chk:'rf:bh2', chkN:n2, chkCm:bh2, chkWhat:'вторую петлю для пуговицы'}, {bh:c.bhA});
+      seedRow(s, {ph:'Петля для пуговицы', needle:'4'}, {bhOn:c.bhA});
+    } else {
+      seedRow(s, {ph:'Жемчужный узор', needle:'4', chk:'lf:bh2', chkN:n2, chkCm:bh2, chkWhat:'последние ряды перед вырезом'});
+      seedRow(s, {ph:'Жемчужный узор', needle:'4'});
+    }
+    seedRow(s, {ph:'Жемчужный узор', needle:'4'}); seedRow(s, {ph:'Жемчужный узор', needle:'4'});
+    s.vAt = s.h;
+    const plan = vPlan(c.front - c.sh, c.R), K = plan.length, total = isR ? 2 * K - 1 : 2 * K;
+    let k = 0;
+    for (let j = 1; j <= total; j++) {
+      const fe = isR ? j % 2 === 1 : j % 2 === 0, o = {};
+      if (fe) { const x = plan[k++]; if (x.d >= 2 || (x.d === 1 && x.co)) o.co = x.d; else if (x.d === 1) o.dec = true; }
+      seedRow(s, {ph:'V-образный вырез', needle:'4', warn:j === 1 ? `Начинается V-вырез: убавки у края полочки, всего ${c.front - c.sh} п. за ${total} ${pl(total, ['ряд', 'ряда', 'рядов'])}.` : null}, o);
+    }
+    const n3 = seg(s, flex, key + ':top', c.backTop - s.r, '', () => ({ph:'Прямо до плеча', needle:'4', segCm:BO.len, what:'закрытие плеча'}));
+    seedRow(s, {ph:'Плечо', needle:'4', warn:`Закрытие плеча: ${pN1(c.sh)} — столько же, сколько на плече спинки. Длина как у спинки до плеча.`, chk:key + ':top', chkN:n3, chkCm:BO.len, chkWhat:'закрытие плеча'}, {coAll:true});
+    s.plan = plan;
+    return s;
+  }
+  function buildSleeve(c, flex, key) {
+    const later = c.mode === 'later', s = pc(later ? c.slBot : c.cuff, c);
+    if (!later) {
+      for (let i = 1; i <= c.hemRows; i++) stRow(s, {ph:'Манжета (отделка)', needle:c.trimNeedle, warn:i === 1 ? `Набери ${pN(c.cuff)} отделочной пряжей на спицы ${c.trimNeedle} мм. Манжета — лицевой гладью, начни с лицевого ряда.` : null});
+      s.r++; s.h += 10 / c.R;
+      const before = cnt(s), diff = c.slBot - before;
+      s.L = 0; s.R = c.slBot - 1;
+      addRow(s, {ph:'Переход на основную пряжу', needle:'4', kind:'knit', before, after:c.slBot, warn:'Смена пряжи и спиц: основная пряжа, спицы 4 мм.',
+        txt:!diff ? 'Все петли лицевыми.' : diff > 0 ? `Все петли лицевыми, равномерно прибавляя ${pN(diff)}: ${spread(before, diff, '1 прибавка')}` : `Все петли лицевыми, равномерно убавляя ${pN(-diff)}: ${spread(before + 2 * diff, -diff, '2 петли вместе лицевой')}`});
+    } else {
+      s.h = c.hemCm; s.r++; s.h += 10 / c.R;
+      addRow(s, {ph:'Начало рукава', needle:'4', kind:'knit', before:c.slBot, after:c.slBot, warn:`Отделка ещё не выбрана, поэтому начинаем без манжеты: временным набором (на вспомогательную нить) набери ${pN(c.slBot)} основной пряжей на спицы 4 мм. Манжету довяжешь потом вниз — в этапе «Отделка карманов».`, txt:'Все петли лицевыми.'});
+    }
+    s.seeded = true;
+    c.ints.forEach((iv, q) => { for (let j = 1; j <= iv; j++) seedRow(s, {ph:'Рукав: жемчужный узор с прибавками', needle:'4', warn:q === 0 && j === 1 ? 'Дальше жемчужный узор. Прибавки — по 1 петле с обеих сторон, шахматку не сбивай.' : null}, j === iv ? {inc:true} : {}); });
+    const n = seg(s, flex, key + ':top', rowsTo(s, BO.slLen), '', () => ({ph:'Рукав: прямо', needle:'4', segCm:BO.slLen, what:'закрытие рукава'}));
+    seedRow(s, {ph:'Закрытие', needle:'4', warn:`Закрой все петли свободно — край вшивается в пройму. Длина ≈ ${f1(BO.slLen)} см${later ? ' вместе с будущей манжетой' : ''}.`, chk:key + ':top', chkN:n, chkCm:BO.slLen, chkWhat:'закрытие рукава'}, {coAll:true, loose:true});
+    return s;
+  }
+  function buildBorders(c) {
+    const s = pc(1, c), tn = c.trimNeedle, parts = [
+      ['Планка правой полочки', c.bS + c.bV, `Правая полочка, лицевая сторона к себе: подними и провяжи лицевыми ${pN(c.bS)} вдоль прямого края и ${pN(c.bV)} вдоль скоса до плеча — всего ${c.bS + c.bV}.`],
+      ['Планка левой полочки', c.bS + c.bV, `Левая полочка, лицевая сторона к себе, от плеча вниз: ${pN(c.bV)} вдоль скоса и ${pN(c.bS)} вдоль прямого края — всего ${c.bS + c.bV}.`],
+      ['Планка горловины спинки', c.bN, `Подними и провяжи лицевыми ${pN(c.bN)} по краю горловины спинки.`]];
+    parts.forEach(([ph, n, pick], q) => {
+      s.L = 0; s.R = n - 1; s.r = 1; s.h = 10 / c.tr;
+      addRow(s, {ph, needle:tn, kind:'pick', before:0, after:n, warn:q === 0 ? `Отделка: ${c.trimName}, спицы ${tn} мм. Набор петель по краю — примерно 1 петля на каждые 1–2 ряда; главное — чтобы край не стягивался и не волнился.` : null, txt:pick});
+      for (let i = 1; i <= c.bRows; i++) stRow(s, {ph, needle:tn});
+      s.r++; addRow(s, {ph, needle:tn, kind:'co', before:n, after:0, txt:'Закрой все петли свободно.'});
+    });
+    return s;
+  }
+  function buildPocketBorders(c) {
+    const s = pc(1, c), tn = c.trimNeedle;
+    for (let k = 1; k <= 2; k++) {
+      s.L = 0; s.R = c.pb - 1; s.r = 1; s.h = 10 / c.tr;
+      const diff = c.pb - c.pk, ph = `Планка кармана ${k}`;
+      addRow(s, {ph, needle:tn, kind:'knit', before:c.pk, after:c.pb, warn:k === 1 ? `Отделка: ${c.trimName}, спицы ${tn} мм.` : null,
+        txt:`Сними ${pN(c.pk)} кармана ${k === 1 ? 'правой' : 'левой'} полочки с булавки на спицу ${tn} мм лицевой стороной к себе, присоедини отделку. ` + (!diff ? 'Все петли лицевыми.' : diff > 0 ? `Провяжи лицевыми, равномерно прибавляя ${pN(diff)}: ${spread(c.pk, diff, '1 прибавка')}` : `Провяжи лицевыми, равномерно убавляя ${pN(-diff)}: ${spread(c.pk + 2 * diff, -diff, '2 петли вместе лицевой')}`)});
+      for (let i = 1; i <= c.bRows - 1; i++) stRow(s, {ph, needle:tn});
+      s.r++; addRow(s, {ph, needle:tn, kind:'co', before:c.pb, after:0, txt:'Закрой все петли свободно.'});
+    }
+    if (c.cuffsLater) for (let k = 1; k <= 2; k++) {
+      s.L = 0; s.R = c.cuff - 1; s.r = 1; s.h = 10 / c.tr;
+      const diff = c.cuff - c.slBot, ph = `Манжета рукава ${k}`;
+      addRow(s, {ph, needle:tn, kind:'knit', before:c.slBot, after:c.cuff, warn:k === 1 ? 'Манжеты: рукава начинались временным набором — теперь довязываем манжеты вниз.' : null,
+        txt:`Распусти вспомогательную нить временного набора рукава ${k}, сними ${pN(c.slBot)} на спицу ${tn} мм, присоедини отделку. ` + (!diff ? 'Все петли лицевыми.' : diff > 0 ? `Провяжи лицевыми, равномерно прибавляя ${pN(diff)}: ${spread(c.slBot, diff, '1 прибавка')}` : `Провяжи лицевыми, равномерно убавляя ${pN(-diff)}: ${spread(c.slBot + 2 * diff, -diff, '2 петли вместе лицевой')}`)});
+      for (let i = 1; i <= c.hemRows - 1; i++) stRow(s, {ph, needle:tn});
+      s.r++; addRow(s, {ph, needle:tn, kind:'co', before:c.cuff, after:0, txt:'Закрой все петли свободно.'});
+    }
+    return s;
+  }
+
+  function boDef() { return {trim:'', trimNeedle:'3,25', cuffLater:false}; }
+  const boCache = new Map();
+  function boCalc(p) {
+    const key = JSON.stringify([p.gauge, p.bp, p.fixed, p.flex]), hit = boCache.get(p.id);
+    if (hit && hit.key === key) return hit.c;
+    const c = boCalcRaw(p);
+    boCache.set(p.id, {key, c});
+    return c;
+  }
+  function boCalcRaw(p) {
+    const bp = Object.assign(boDef(), p.bp || {}), fx = p.fixed || {}, flex = p.flex || {};
+    const mg = roleGauge(p, 'main'), tg = roleGauge(p, 'trim');
+    const R = (mg && mg.r) || 23.3, stNow = (mg && mg.st) || 13.5;
+    const trimEst = !(tg && tg.st && tg.r);
+    const T = {st:trimEst ? (bp.trim === 'main' ? stNow * 1.12 : 22) : tg.st, r:trimEst ? (bp.trim === 'main' ? R * 1.15 : 30) : tg.r};
+    const stOf = i => (fx['bo' + i] && fx['bo' + i].st) || stNow;
+    const trimNeedle = bp.trimNeedle || '3,25', trimName = bp.trim ? TRIMS[bp.trim] : 'отделочная пряжа (ещё не выбрана)';
+    const base = {R, ribR:R * 1.15, tr:T.r, trimNeedle, trimName};
+    // спинка
+    const sB = stOf(1), back = oddN(BO.back * sB / 10), sh = Math.round(BO.sh * sB / 10), neck = back - 2 * sh;
+    const side = Math.max(2, Math.round(neck * 8 / 37)), neckRows = Math.max(4, Math.round(BO.neckDepth * R / 10));
+    const neckAt = BO.len - (neckRows + 1) * 10 / R;
+    const backP = buildBack(Object.assign({}, base, {back, sh, side, neckRows, neckAt}), flex);
+    // подкладки
+    const sL = stOf(2), pk = oddN(BO.pocketW * sL / 10), LR = Math.max(2, evenN((BO.pocketAt - 6 * 10 / (R * 1.15)) * R / 10));
+    const linP = buildLin(Object.assign({}, base, {pk, LR}));
+    // полочки
+    const fr = {};
+    const mkF = (i, side) => {
+      const sF = stOf(i), front = oddN(BO.front * sF / 10), ps = Math.round(BO.pocketSide * sF / 10), pf = front - pk - ps, bhA = Math.max(2, Math.round(BO.bhEdge * sF / 10));
+      fr[side] = {front, ps, pf, bhA, st:sF};
+      return buildFront(Object.assign({}, base, {front, sh, pk, ps, pf, bhA, LR, backTop:backP.top}), flex, side);
+    };
+    const rfP = mkF(3, 'R'), lfP = mkF(4, 'L');
+    // рукава
+    const hemRows = Math.max(6, evenN(BO.cuffH * T.r / 10)), hemCm = hemRows * 10 / T.r;
+    const sl = {};
+    const mkS = (i, key) => {
+      const sS = stOf(i), slBot = oddN(BO.slBot * sS / 10), K = Math.max(1, Math.round((BO.slTop * sS / 10 - slBot) / 2)), slTop = slBot + 2 * K;
+      const mainRows = (BO.slLen - hemCm) * R / 10, region = evenN(mainRows * 94 / 102), a = Math.max(2, Math.floor(region / K / 2) * 2);
+      const nBig = Math.min(K, Math.max(0, Math.round((region - a * K) / 2))), ints = [...Array(nBig).fill(a + 2), ...Array(K - nBig).fill(a)];
+      const mode = (fx['bo' + i] && fx['bo' + i].mode) || (bp.trim && !bp.cuffLater ? 'first' : 'later');
+      const cuff = Math.max(9, Math.round(BO.slBot * BO.cuffK * T.st / 10));
+      sl[key] = {slBot, slTop, K, ints, cuff, mode, st:sS};
+      return buildSleeve(Object.assign({}, base, {slBot, slTop, K, ints, cuff, hemRows, hemCm, mode}), flex, key);
+    };
+    const s1P = mkS(5, 's1'), s2P = mkS(6, 's2');
+    // отделка
+    const sF = fr.R.st, vAt = rfP.vAt, slopeLen = Math.hypot(BO.len - vAt, (fr.R.front - sh) / sF * 10) * 1.05;
+    const bS = Math.round(vAt * T.st / 10), bV = Math.round(slopeLen * T.st / 10), bN = Math.round(neck / sB * 10 * T.st / 10 * 0.95);
+    const bRows = Math.max(6, evenN(BO.border * T.r / 10)), pb = Math.max(pk, Math.round(pk / sL * 10 * T.st / 10));
+    const cuffsLater = sl.s1.mode === 'later' || sl.s2.mode === 'later';
+    const bordP = buildBorders(Object.assign({}, base, {bS, bV, bN, bRows}));
+    const pbP = buildPocketBorders(Object.assign({}, base, {pk, pb, bRows, cuffsLater, cuff:sl.s1.cuff, slBot:sl.s1.slBot, hemRows}));
+    // пряжа: граммы на петлю — по образцу
+    const sw = mg && mg.sw;
+    let gps = 4.8 / (23 * 21);
+    if (sw && sw.g > 0 && sw.cast > 0 && sw.totalRows > 0) gps = sw.g / (sw.cast * sw.totalRows);
+    else if (sw && sw.g > 0 && sw.fw > 0 && sw.fh > 0) gps = sw.g / (sw.fw * sw.fh) * 100 / (stNow * R);
+    const stsOf = (P, f) => P.rows.filter(f).reduce((a, x) => a + (x.kind === 'pick' ? x.after : x.before), 0);
+    const pieces = [null, backP, linP, rfP, lfP, s1P, s2P, null, bordP, pbP, null, null, null, null];
+    const gTrim = gps * (stNow * R) / (T.st * T.r), trimMain = bp.trim === 'main';
+    const plan = pieces.map((P, i) => !P ? 0 : Math.round((i >= 8 ? stsOf(P, () => true) * gTrim
+      : stsOf(P, x => x.kind !== 'st') * gps + (trimMain ? stsOf(P, x => x.kind === 'st') * gTrim : 0)) * 10) / 10);
+    const fronts = {R:fr.R, L:fr.L};
+    return {bp, R, st:stNow, stOf, mg, tg, T, trimEst, back, sh, neck, side, center:backP.center, st1:backP.st1, st2:backP.st2, neckRows, neckAt, pk, LR, fronts,
+      vAt, vPlanR:rfP.plan, sl, hemRows, hemCm, bS, bV, bN, bRows, pb, cuffsLater, pieces, gps, gTrim, plan, sampleG:(sw && sw.g) || 4.8};
+  }
+  const BO_ST = [['Образец', 'Тестовый образец'], ['Спинка', 'Спинка'], ['Подкладки карманов', 'Подкладки карманов'], ['Правая полочка', 'Правая полочка'], ['Левая полочка', 'Левая полочка'],
+    ['Рукав 1', 'Первый рукав'], ['Рукав 2', 'Второй рукав'], ['Сборка и отделка', 'Плечевые швы'], ['Сборка и отделка', 'Отделка горловины и полочек'], ['Сборка и отделка', 'Отделка карманов'],
+    ['Сборка и отделка', 'Втачивание рукавов'], ['Сборка и отделка', 'Боковые швы и швы рукавов'], ['Сборка и отделка', 'Пришивание пуговиц'], ['Сборка и отделка', 'Финальная обработка']];
+  function boDesc(c, i) {
+    const F = c.fronts.R, s1 = c.sl.s1, arm = s1.slTop / c.stOf(5) * 10 / 2;
+    const sw = c.mg && c.mg.sw;
+    return [
+      sw ? `Образец связан: ${sw.cast || '—'} п. × ${sw.totalRows || '—'} р. на спицах ${sw.needle || '4'} мм — ${f1(c.st)} п. × ${f1(c.R)} р. на 10 см, ${GST[c.mg.state]}. Повторный образец не нужен.` : 'Образец связан.',
+      `${c.back} п. (${f1(c.back / c.stOf(1) * 10)} см) на 3,25 мм, 6 рядов резинки 1×1, дальше жемчужный узор на 4 мм до ≈ ${f1(c.neckAt)} см. Горловина: закрыть ${c.center} п. в центре и по ${c.st1} + ${c.st2} с каждой стороны. Плечи по ${c.sh} п.`,
+      `Две подкладки: по ${c.pk} п. на 4 мм, ${c.LR} рядов жемчужным узором (≈ ${f1(c.LR / c.R * 10)} см). Петли оставить на булавке.`,
+      `${F.front} п. (${f1(F.front / F.st * 10)} см), резинка 6 рядов, жемчужный узор. Петли для пуговиц на ≈ ${BO.bh1} и ≈ ${f1(BO.vStart - 4 * 10 / c.R)} см, карман ${c.pk} п., V-вырез от ≈ ${f1(c.vAt)} см до ${c.sh} п. на плече.`,
+      `Зеркально правой, без петель для пуговиц: ${c.fronts.L.front} п., карман ${c.pk} п., V-вырез у левого края.`,
+      `${s1.mode === 'first' ? `Манжета отделкой ${s1.cuff} п., затем` : 'Временный набор,'} ${s1.slBot} п. основной пряжей, ${s1.K} прибавок с каждой стороны до ${s1.slTop} п. Длина ${BO.slLen} см.`,
+      'Как первый рукав.',
+      `Сшей плечевые швы: ${c.sh} п. плеча спинки с ${c.sh} п. плеча полочки, лицевыми сторонами внутрь или матрасным швом. Нить — гладкая, того же цвета.`,
+      `Три планки лицевой гладью отделкой: полочки по ${c.bS + c.bV} п., горловина спинки ${c.bN} п., по ${c.bRows} рядов + закрытие.`,
+      `Две планки карманов по ${c.pb} п.${c.cuffsLater ? ' и две манжеты, если рукава начинались временным набором' : ''}.`,
+      `На боковых краях спинки и полочек отметь маркерами ≈ ${f1(arm)} см вниз от плечевого шва (половина верха рукава). Середину закрытого края рукава совмести с плечевым швом и пришей рукав между маркерами.`,
+      'Сшей боковые швы и швы рукавов. Подогни манжеты пополам на изнанку и пришей потайными стежками.',
+      `Пришей две крупные пуговицы на левую полочку напротив петель (≈ ${BO.bh1} и ≈ ${f1(BO.vStart - 4 * 10 / c.R)} см от низа, в ${c.fronts.R.bhA} п. от края).`,
+      'Подогни планки полочек и горловины пополам на изнанку и пришей закрытый край свободными потайными стежками. Так же — планки карманов; подкладки пришей с изнанки. Спрячь нити. ВТО — после неё впиши новую плотность в «Моя плотность вязания».'][i];
+  }
+  function boleroPat(p) {
+    const base = PAT[p.pkey], c = boCalc(p);
+    const stages = BO_ST.map(([g, t], i) => {
+      const P = c.pieces[i], o = {g, t, d:boDesc(c, i)};
+      if (P) o.rows = String(P.rows.length);
+      return o;
+    });
+    return Object.assign({}, base, {stages, rp:c.R, svg:null,
+      measures:`Длина ≈ ${BO.len} см · ширина спинки ${f1(c.back / c.stOf(1) * 10)} см · обхват ≈ ${f1((c.back / c.stOf(1) + 2 * c.fronts.R.front / c.fronts.R.st) * 10)} см · рукав ${BO.slLen} см`});
+  }
+  function initBolero(p) {
+    if (!isBoleroP(p) || p.boInit) return;
+    p.boInit = true;
+    p.bp = Object.assign(boDef(), p.bp || {});
+    p.fixed = p.fixed || {}; p.flex = p.flex || {}; p.flexOk = p.flexOk || {}; p.wt = p.wt || {};
+    p.sdone = p.sdone || []; p.sdone[0] = true;
+    if (!p.st) p.st = 1;
+    const g = gOf(p);
+    if (!g.sw.some(x => x.role === 'main')) {
+      g.sw.push({id:'bo-sample', name:'Образец · жемчужный · 4 мм', role:'main', state:'pre', needle:'4', strands:1, sts:23, w:17, rows:21, h:9, g:4.8, fw:17, fh:9, cast:23, totalRows:21, t:Date.now()});
+      g.use.main = 'bo-sample';
+    }
+  }
+  function boFreeze(p) {
+    const c = boCalc(p);
+    let ch = false;
+    [1, 2, 3, 4, 5, 6].forEach(i => {
+      const k = 'bo' + i, started = (p.srows[i] || 0) > 0 || p.sdone[i];
+      if (started && !p.fixed[k]) { p.fixed[k] = {st:c.stOf(i)}; if (i >= 5) p.fixed[k].mode = c.sl[i === 5 ? 's1' : 's2'].mode; ch = true; }
+      else if (!started && p.fixed[k]) { delete p.fixed[k]; ch = true; }
+    });
+    if (ch) save();
+  }
+  const BO_HELP = {
+    seed:'<p><b>Жемчужный узор.</b> При нечётном числе петель каждый ряд: 1 лицевая, *1 изнаночная, 1 лицевая*. Над лицевой петлёй вяжи изнаночную, над изнаночной — лицевую: так шахматка не сбивается после убавок и прибавок. Подсказка «Начать / Закончить» на каждом ряду уже это учитывает.</p>',
+    rib:'<p><b>Резинка 1×1:</b> нечётные ряды начинаются изнаночной, чётные — лицевой. В резинке петли повторяют вид предыдущего ряда — это не жемчужный узор.</p>',
+    shape:'<p><b>Закрыть петли по рисунку:</b> провяжи 2 петли по рисунку, перекинь первую через вторую; повтори. <b>2 вместе:</b> введи спицу сразу в две петли и провяжи их как одну — лицевой или изнаночной, как подсказано.</p>',
+    bh:'<p><b>Петля для пуговицы:</b> на лицевом ряду закрой 2 петли, на следующем над закрытыми набери 2 петли (воздушными петлями на спицу).</p>',
+    pocket:'<p><b>Карман:</b> петли полочки над карманом снимаешь на булавку (потом из них вяжется планка), а на их место провязываешь петли подкладки. Подкладка остаётся с изнанки.</p>',
+    pick:'<p><b>Подъём петель по краю:</b> лицевой стороной к себе вводи спицу между кромкой и соседней петлёй, захватывай нить и вытягивай петлю. На вертикальном крае — примерно 3 петли на 4 ряда; проверь, что край не стянут и не волнится.</p>',
+    sew:'<p><b>Шов мохера:</b> шей гладкой нитью того же цвета или тонкой ниткой мохера, без натяжения. Матрасный шов — по кромке, лицевой стороной к себе.</p>'};
+  const boHelpKeys = [[], ['rib', 'seed', 'shape'], ['seed'], ['rib', 'seed', 'bh', 'pocket', 'shape'], ['rib', 'seed', 'pocket', 'shape'], ['seed', 'shape'], ['seed', 'shape'], ['sew'], ['pick'], ['pick'], ['sew'], ['sew'], ['sew'], ['sew']];
+
+  function boStageExtras(sg, rows, allDone) {
+    const box = $('boRow'), md = $('moreDet'), c = boCalc(S), i = S.st, P = c.pieces[i];
+    boFreeze(S);
+    const hk = 'bo' + i;
+    md.hidden = !boHelpKeys[i].length;
+    if (md.dataset.key !== hk) { $('moreIn').innerHTML = boHelpKeys[i].map(k => BO_HELP[k]).join(''); md.dataset.key = hk; }
+    if (!P || allDone || S.sdone[i]) { box.hidden = true; return; }
+    const list = P.rows, row = list[rows];
+    box.hidden = false;
+    if (!row) { box.innerHTML = '<p class="bo-txt">Все ряды детали провязаны — нажми «Этап готов ✓».</p>'; return; }
+    $('desc').hidden = true;
+    const wkey = i + ':' + rows;
+    if (row.warn && S.boWarn !== wkey) { S.boWarn = wkey; save(); setTimeout(() => flash(row.warn.length > 60 ? row.ph : row.warn, 2600, true), 50); }
+    let chk = '';
+    const ok = S.flexOk || {};
+    if (row.seg && !ok[row.seg] && row.segN - row.segI <= 2) {
+      chk = `<div class="bo-chk"><b>Скоро ${esc(row.what)}.</b> Измерь линейкой от наборного края: нужно ≈ ${f1(row.segCm)} см. По плотности сейчас ≈ ${f1(row.cm)} см.
+        <button class="btn sm" type="button" data-boflex="reach" data-k="${row.seg}" data-i="${row.segI}" data-r0="${row.segR0}" data-par="${row.segPar}">Уже ${f1(row.segCm)} см — дальше по выкройке</button></div>`;
+    } else if (row.chk && !ok[row.chk]) {
+      chk = `<div class="bo-chk"><b>Проверь высоту:</b> перед этим рядом должно быть ≈ ${f1(row.chkCm)} см от наборного края.
+        <span class="row2"><button class="btn sm" type="button" data-boflex="ok" data-k="${row.chk}">Да, ${f1(row.chkCm)} см</button><button class="btn sm" type="button" data-boflex="more" data-k="${row.chk}" data-n="${row.chkN}">Нет — ещё 2 ряда</button></span></div>`;
+    }
+    const nx = list[rows + 1];
+    box.innerHTML = `<div class="bo-h"><b>Ряд ${row.n} из ${list.length}</b> · ${row.side === 'RS' ? 'лицевая сторона' : 'изнаночная сторона'} · спицы ${esc(row.needle)} мм</div>
+      <div class="bo-ph">${esc(row.ph)}</div>
+      ${row.warn ? `<p class="bo-warn">${esc(row.warn)}</p>` : ''}
+      <p class="bo-txt">${esc(row.txt)}</p>
+      ${row.start ? `<div class="bo-se"><span>Начать<b>${KPn(row.start)}</b></span><span>Закончить<b>${KPn(row.end)}</b></span></div>` : ''}
+      <div class="bo-meta">Петель: <b>${row.before}</b>${row.after !== row.before ? ` → <b>${row.after}</b>` : ''} · ≈ ${f1(row.cm)} см от края${row.segCm ? ` · цель ${f1(row.segCm)} см` : ''}</div>
+      ${chk}`;
+    if (nx) $('next').innerHTML = `<small>Следующий ряд ${nx.n}</small>${esc(nx.ph)} · ${nx.before}${nx.after !== nx.before ? ' → ' + nx.after : ''} п.${nx.warn ? ' · ⚠ ' + esc(nx.warn.split('.')[0]) : ''}`;
+  }
+  $('boRow').addEventListener('click', e => {
+    const b = e.target.closest('button[data-boflex]'); if (!b) return;
+    S.flex = S.flex || {}; S.flexOk = S.flexOk || {};
+    const k = b.dataset.k;
+    if (b.dataset.boflex === 'reach') {
+      let n = +b.dataset.i - 1;
+      if (b.dataset.par === 'even' && (+b.dataset.r0 + n) % 2) { n++; flash('Довяжи этот ряд — потом дальше по выкройке', 2400, true); }
+      S.flex[k] = n; S.flexOk[k] = true;
+    } else if (b.dataset.boflex === 'ok') S.flexOk[k] = true;
+    else { S.flex[k] = +b.dataset.n + 2; delete S.flexOk[k]; }
+    save(); render();
+  });
+
+  // ---------- карточка проекта: схемы, расчёт, отделка, пряжа ----------
+  function boSvg(c) {
+    const F = c.fronts.R, s1 = c.sl.s1, sb = c.stOf(1), cmB = c.back / sb * 10, cmF = F.front / F.st * 10, cmT = s1.slTop / s1.st * 10, cmBo = s1.slBot / s1.st * 10;
+    const neckCm = c.neck / sb * 10, shCm = c.sh / sb * 10;
+    return `<svg viewBox="0 0 360 250" role="img" aria-label="Схемы деталей болеро">
+      <text class="hs-t" x="6" y="12">Спинка</text>
+      <path class="hs-b" d="M8,40 L8,200 L120,200 L120,40 L${8 + 112 * (shCm + neckCm) / cmB},40 Q64,52 ${8 + 112 * shCm / cmB},40 Z"/>
+      <rect class="hs-c" x="8" y="194" width="112" height="6"/>
+      <text class="hs-l" x="64" y="216" text-anchor="middle">${f1(cmB)} см · ${c.back} п.</text>
+      <text class="hs-l" x="64" y="30" text-anchor="middle">${f1(neckCm)} · плечи ${f1(shCm)}</text>
+      <text class="hs-l" x="64" y="124" text-anchor="middle">${BO.len} см</text>
+      <text class="hs-l" x="64" y="138" text-anchor="middle">горл. ≈ ${f1(c.neckAt)}</text>
+      <text class="hs-t" x="140" y="12">Полочка</text>
+      <path class="hs-b" d="M140,200 L202,200 L202,40 L${202 - 62 * (c.sh / F.st) / (F.front / F.st)},40 Q${202 - 62 * (c.sh / F.st) / (F.front / F.st)},${200 - 160 * c.vAt / BO.len} 140,${200 - 160 * c.vAt / BO.len} Z"/>
+      <rect class="hs-c" x="140" y="194" width="62" height="6"/>
+      <line class="hs-d" x1="${140 + 62 * F.pf / F.front}" y1="${200 - 160 * (6 / c.R * 10 / 1.15 + c.LR / c.R * 10) / BO.len}" x2="${140 + 62 * (F.pf + c.pk) / F.front}" y2="${200 - 160 * (6 / c.R * 10 / 1.15 + c.LR / c.R * 10) / BO.len}"/>
+      <text class="hs-l" x="171" y="216" text-anchor="middle">${f1(cmF)} см · ${F.front} п.</text>
+      <text class="hs-l" x="171" y="30" text-anchor="middle">плечо ${c.sh} п.</text>
+      <text class="hs-l" x="171" y="230" text-anchor="middle">вырез от ${f1(c.vAt)} см</text>
+      <text class="hs-t" x="270" y="12">Рукав</text>
+      <path class="hs-b" d="M222,60 L356,60 L${289 + 67 * cmBo / cmT},190 L${289 - 67 * cmBo / cmT},190 Z"/>
+      <rect class="hs-c" x="${289 - 67 * cmBo / cmT}" y="184" width="${134 * cmBo / cmT}" height="6"/>
+      <text class="hs-l" x="289" y="52" text-anchor="middle">${f1(cmT)} см · ${s1.slTop} п.</text>
+      <text class="hs-l" x="289" y="206" text-anchor="middle">${f1(cmBo)} см · ${s1.slBot} п.</text>
+      <text class="hs-l" x="289" y="128" text-anchor="middle">${BO.slLen} см</text>
+      <text class="hs-t" x="289" y="222" text-anchor="middle">в развёрнутом виде</text>
+    </svg>`;
+  }
+  function boYarn(p, c) {
+    const wt = p.wt || {}, names = {1:'Спинка', 2:'Подкладки карманов', 3:'Правая полочка', 4:'Левая полочка', 5:'Рукав 1', 6:'Рукав 2'};
+    const trimMain = c.bp.trim === 'main';
+    const keys = [1, 2, 3, 4, 5, 6].concat(trimMain ? [8, 9] : []);
+    let planDone = 0, factDone = 0;
+    keys.forEach(i => { if (wt[i] > 0) { planDone += c.plan[i]; factDone += wt[i]; } });
+    const k = planDone > 0 ? factDone / planDone : 1;
+    const restPlan = keys.filter(i => !(wt[i] > 0)).reduce((a, i) => a + c.plan[i], 0) * k;
+    const left = BO.yarnG - c.sampleG - factDone - restPlan, mpg = BO.yarnM / BO.yarnG;
+    let warn = '';
+    if (left < 0) {
+      const perCm = (c.plan[1] + c.plan[3] + c.plan[4]) * k / BO.len;
+      warn = `<p class="warn">Пряжи может не хватить примерно на ${f1(-left)} г. Плотность и спицы не меняю. Варианты: укоротить спинку и полочки на ≈ ${f1(-left / perCm)} см; связать подкладки карманов (≈ ${f1(c.plan[2])} г) другой пряжей; отделку — другой пряжей.</p>`;
+    } else if (left < 15) warn = `<p class="warn">Запас небольшой — ≈ ${f1(left)} г. Взвешивай детали после каждой: прогноз уточнится.</p>`;
+    return `<h2 style="margin-top:16px">Пряжа</h2>
+      <ul class="calc">${keys.map(i => `<li><span>${i >= 8 ? BO_ST[i][1] : names[i]}<small>план ≈ ${f1(c.plan[i])} г${p.sdone[i] && !(wt[i] > 0) ? ' · деталь готова — взвесь' : ''}</small></span><input class="wt" data-wt="${i}" inputmode="decimal" placeholder="факт, г" value="${wt[i] > 0 ? fmtCm(wt[i]) : ''}"></li>`).join('')}</ul>
+      <p class="note">Было ${BO.yarnG} г (${BO.yarnM} м) · образец ${fmtCm(c.sampleG)} г · связано по факту ${f1(factDone)} г · на оставшиеся детали ≈ ${f1(restPlan)} г${planDone > 0 ? ` (с поправкой ×${String(Math.round(k * 100) / 100).replace('.', ',')} по факту)` : ''}.</p>
+      <p class="big2" style="font-size:18px">Останется ≈ ${f1(left)} г · ${Math.round(left * mpg)} м</p>
+      <p class="note">Это оценка, не гарантия. ${trimMain ? 'Отделка основной пряжей учтена.' : 'Отделка другой пряжей и нить для шитья не учтены.'}</p>${warn}`;
+  }
+  function boCardHTML(p) {
+    const c = boCalc(p), F = c.fronts.R, L = c.fronts.L, s1 = c.sl.s1, sb = c.stOf(1), bp = c.bp;
+    const tr = (a, b) => `<li><span>${a}</span><b>${b}</b></li>`;
+    const vTxt = c.vPlanR.filter(x => x.d).map(x => x.co ? `закрыть ${x.d}` : '2 вместе').join(', ');
+    const state = c.mg ? GST[c.mg.state] : 'предполагаемая';
+    return `<p class="banner2 g${c.mg && c.mg.state === 'post' ? 2 : 1}">Расчёт по твоей плотности ${f1(c.st)} п. × ${f1(c.R)} р. на 10 см (${state}), а не по журналу (18 × 34). После ВТО впиши новую плотность — пересчитаются только ещё не начатые детали и ряды; связанное останется.</p>
+      <div class="schema">${boSvg(c)}</div>
+      <h2 style="margin-top:14px">Расчёт деталей</h2>
+      <ul class="calc">
+        ${tr('Спинка', `${c.back} п. = ${f1(c.back / sb * 10)} см (журнал 50,5)`)}
+        ${tr('Начало горловины', `≈ ${f1(c.neckAt)} см от края`)}
+        ${tr('Горловина спинки', `${c.center} п. в центре + по ${c.st1}+${c.st2} с каждой стороны`)}
+        ${tr('Плечи', `по ${c.sh} п. = ${f1(c.sh / sb * 10)} см`)}
+        ${tr('Полочки', `по ${F.front} п. = ${f1(F.front / F.st * 10)} см (журнал 27)`)}
+        ${tr('Карман', `${c.pk} п. = ${f1(c.pk / c.stOf(2) * 10)} см · подкладка ${c.LR} р.`)}
+        ${tr('Расстановка на ряду кармана', `правая: ${F.pf} + ${c.pk} + ${F.ps} · левая: ${L.ps} + ${c.pk} + ${L.pf}`)}
+        ${tr('Петли для пуговиц', `в ${F.bhA} п. от края, ≈ ${BO.bh1} и ≈ ${f1(BO.vStart - 4 * 10 / c.R)} см`)}
+        ${tr('V-вырез', `${F.front - c.sh} убавок от ≈ ${f1(c.vAt)} см: ${vTxt}`)}
+        ${tr('Рукав', `${s1.slBot} → ${s1.slTop} п. (${f1(s1.slBot / s1.st * 10)} → ${f1(s1.slTop / s1.st * 10)} см)`)}
+        ${tr('Прибавки рукава', s1.ints.map(x => x).join(', ') + ' ряд')}
+        ${tr('Пройма (маркер от плеча)', `≈ ${f1(s1.slTop / s1.st * 10 / 2)} см`)}
+      </ul>
+      <h2 style="margin-top:16px">Отделка</h2>
+      <div class="set">
+        <label>Пряжа для отделки <select data-bo="trim" class="wide">${Object.entries(TRIMS).map(([k, v]) => `<option value="${k}"${bp.trim === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+        <label>Спицы для отделки, мм <input data-bo="trimNeedle" inputmode="decimal" value="${esc(bp.trimNeedle || '3,25')}"></label>
+        ${bp.trim ? `<label class="chk"><input type="checkbox" data-bo="cuffLater"${bp.cuffLater ? ' checked' : ''}><span>Манжеты связать потом<small>рукав начнётся временным набором, манжета — в этапе «Отделка карманов»</small></span></label>` : ''}
+      </div>
+      <p class="note">${bp.trim ? '' : 'Решение можно принять после основных деталей. Пока отделка не выбрана, рукава начинаются временным набором. '}${c.trimEst ? `Плотность отделки пока предварительная (${f1(c.T.st)} п. × ${f1(c.T.r)} р.) — свяжи образец гладью и впиши его в «Моя плотность вязания» как «Отделка (гладь)».` : `Плотность отделки: ${f1(c.T.st)} п. × ${f1(c.T.r)} р. на 10 см.`}</p>
+      <ul class="calc">
+        ${tr('Планки полочек', `${c.bS} + ${c.bV} = ${c.bS + c.bV} п.`)}
+        ${tr('Планка горловины спинки', `${c.bN} п.`)}
+        ${tr('Планки карманов', `${c.pb} п.`)}
+        ${tr('Манжета', `${s1.cuff} п. · ${c.hemRows} рядов гладью`)}
+        ${tr('Высота планок', `${c.bRows} рядов гладью, сложить пополам`)}
+      </ul>
+      ${boYarn(p, c)}
+      <details class="ab2" data-keep="bochg"><summary>Что изменено относительно журнала</summary>
+        <ul class="steps">
+          <li>Все петли и ряды пересчитаны по твоей плотности; сантиметры — из выкройки первого размера.</li>
+          <li>V-вырез: «закрыть 3 петли в начале следующих 2 рядов» в журнале неоднозначно — закрывать можно только у одного края, поэтому читаю как «в 2 рядах со стороны выреза, через ряд». Форма выреза перенесена по сантиметрам.</li>
+          <li>Горловина спинки сделана симметричной; в журнале левая и правая стороны сдвинуты на 1 ряд.</li>
+          <li>Ряд кармана не сдвигается по линейке: он совпадает с числом рядов подкладки (${c.LR}), как в журнале (там 28 и 28). Подкладка подобрана так, чтобы карман был на ≈ ${BO.pocketAt} см от низа, как на схеме.</li>
+          <li>Вторая петля для пуговицы — за 4 ряда до выреза, как в журнале; вырез начинается на ≈ ${BO.vStart} см по схеме. Из-за более редких рядов петля выходит на ≈ ${f1(BO.vStart - 4 * 10 / c.R)} см, а не на 13.</li>
+          <li>Манжеты в журнале вяжутся отделкой в начале рукава. Пока отделка не выбрана, рукав начинается временным набором, а манжета довязывается потом вниз.</li>
+          <li>Манжета и планки считаются по плотности отделки, а не основной пряжи; в журнале манжета той же ширины в петлях (67).</li>
+        </ul></details>
+      <p class="note">Фото журнала: «Добавить фото» в «О проекте»; фото процесса и страниц инструкции — в «Мои фото». Фото хранятся только на телефоне.</p>`;
+  }
+  function renderBo(box) {
+    const on = S.status === 'active';
+    box.hidden = !on; if (!on) return;
+    const c = boCalc(S), i = S.st, P = c.pieces[i];
+    const knit = [1, 2, 3, 4, 5, 6, 8, 9];
+    const tot = knit.reduce((a, j) => a + c.pieces[j].rows.length, 0);
+    const done = knit.reduce((a, j) => a + (S.sdone[j] ? c.pieces[j].rows.length : Math.min(S.srows[j] || 0, c.pieces[j].rows.length)), 0);
+    const counted = knit.reduce((a, j) => a + (S.srows[j] || 0), 0), ms = active(S, Date.now());
+    const pct = Math.min(100, Math.round(done / tot * 100));
+    const fc = counted >= 10 && ms > 5 * 60000 ? `≈ ${fmtDur(ms / counted * Math.max(0, tot - done))} вязания до конца по твоей скорости` : 'Прогноз времени появится после 10 рядов со счётчиком.';
+    const row = P ? P.rows[S.srows[i] || 0] : null;
+    box.innerHTML = `<div class="mrow"><div><div class="lbl">${esc(BO_ST[i][1])}</div><div class="big2">${P ? `${Math.min(S.srows[i] || 0, P.rows.length)} <span class="ofg">из ${P.rows.length} р.</span>` : '—'}</div></div>
+        <div style="text-align:right"><div class="lbl">Петель на спицах</div><div class="big2">${row ? row.before : '—'}</div></div></div>
+      <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div><p class="note">Весь проект: ${pct}% рядов · ${fc}</p>
+      ${P ? `<details class="ab2"><summary>Исправить вручную</summary><div class="set">
+        <label>Я сейчас вяжу ряд № <input data-bofix="row" type="number" inputmode="numeric" min="1" max="${P.rows.length}" value="${(S.srows[i] || 0) + 1}"></label>
+        <button class="btn" type="button" data-bofix="rowgo">Перейти к этому ряду</button>
+        <label>Петель на спицах сейчас <input data-bofix="sts" type="number" inputmode="numeric" placeholder="${row ? row.before : ''}"></label>
+        <button class="btn" type="button" data-bofix="stsgo">Сверить</button><p class="note" data-bofix="out"></p></div></details>` : ''}`;
+  }
+  $('bnBox').addEventListener('click', e => {
+    const b = e.target.closest('button[data-bofix]'); if (!b || !isBolero()) return;
+    const c = boCalc(S), P = c.pieces[S.st]; if (!P) return;
+    if (b.dataset.bofix === 'rowgo') {
+      const n = parseInt($('bnBox').querySelector('[data-bofix=row]').value, 10);
+      if (n >= 1 && n <= P.rows.length) { S.srows[S.st] = n - 1; save(); render(); flash(`Ряд ${n}`); }
+    } else if (b.dataset.bofix === 'stsgo') {
+      const v = parseInt($('bnBox').querySelector('[data-bofix=sts]').value, 10), row = P.rows[S.srows[S.st] || 0], out = $('bnBox').querySelector('[data-bofix=out]');
+      if (!row || !(v > 0)) return;
+      const d = v - row.before;
+      out.textContent = !d ? 'Совпадает с планом ✓' : `По плану ${row.before}, у тебя ${v} (${d > 0 ? '+' : ''}${d}). ${row.kind === 'seed' ? 'Пересчитай петли и проверь последние убавки или прибавки. Если лишняя — убавь у края на ближайшем ряду, если не хватает — прибавь у края, следя за шахматкой.' : 'Проверь набор.'} Связанное не меняется.`;
+    }
+  });
+  $('calcWrap').addEventListener('change', e => {
+    if (!isBolero()) return;
+    const el = e.target;
+    S.bp = Object.assign(boDef(), S.bp || {});
+    if (el.dataset.bo === 'trim') { S.bp.trim = el.value; save(); render(); flash(el.value ? 'Отделка выбрана — планки и манжеты пересчитаны' : 'Отделка не выбрана'); }
+    else if (el.dataset.bo === 'trimNeedle') { S.bp.trimNeedle = el.value.trim() || '3,25'; save(); render(); }
+    else if (el.dataset.bo === 'cuffLater') { S.bp.cuffLater = el.checked; save(); render(); }
+    else if (el.dataset.wt) { S.wt = S.wt || {}; const v = toNum(el.value); if (v > 0) S.wt[el.dataset.wt] = v; else delete S.wt[el.dataset.wt]; save(); render(); }
+  });
+  P.projects.forEach(initBolero);
+
 
   // ---------- фото выкроек (localStorage) ----------
   const phKey = p => PH + (p.pkey || p.id);
@@ -1954,6 +2520,8 @@ details.more{margin:12px 0 0;text-align:left}
     bnStageExtras(sg, rows, allDone);
   }
   function bnStageExtras(sg, rows, allDone) {
+    if (isBolero()) { boStageExtras(sg, rows, allDone); return; }
+    $('boRow').hidden = true;
     const md = $('moreDet'), on = isBeanie() && !!sg.more;
     md.hidden = !on;
     if (!on) { $('moreIn').innerHTML = ''; return; }
@@ -2079,7 +2647,7 @@ details.more{margin:12px 0 0;text-align:left}
       $('planAbout').innerHTML = aboutHTML(S);
       $('planStages').innerHTML = sgT ? stagesHTML(S, false) : '';
       const need = pt && pt.sizes && S.size == null;
-      const parts = sgT ? groupsOf(pt.stages) : [];
+      const allG = sgT ? groupsOf(pt.stages) : [], openG = allG.filter(x => groupLeft(S, pt.stages, x) > 0), parts = openG.length ? openG : allG;
       $('startBtn').hidden = parts.length > 1; $('startParts').hidden = parts.length <= 1;
       $('startChips').innerHTML = parts.map((x, k) => `<button type="button" data-start-group="${esc(x)}"${k === 0 ? ' class="pri"' : ''}${need ? ' disabled' : ''}>${esc(x)}</button>`).join('');
       $('startBtn').disabled = !!need; $('startNote').hidden = !need;
