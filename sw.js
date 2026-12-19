@@ -1,5 +1,5 @@
-// v15: образцы без проекта. Страница берётся из сети (если есть), иначе из кэша.
-const CACHE = 'kosynka-v15';
+// v16: исправлены кнопки настроек и нижний бар. Страница берётся из сети (если есть), иначе из кэша.
+const CACHE = 'kosynka-v16';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

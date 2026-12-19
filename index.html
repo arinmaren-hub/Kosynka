@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Косынка</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -223,7 +223,9 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 /* v14: вкладка «Образец» */
 .swmeta{color:var(--mute);font-size:14px;margin:0 0 4px;text-align:center}
 #vSwatch .rownum{text-align:center}
-#swRole:has(> :nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+#swRole:has(> :nth-child(4)),#swMode{grid-template-columns:1fr 1fr}
+#swMode button{min-height:48px}
+.opts.row button{align-content:center}
 #vSwatch select{font:16px Manrope,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);max-width:62%}
 /* v13: завершение проекта */
 .donebox ul.calc{margin-top:4px}
@@ -265,8 +267,6 @@ ol.steps{padding-left:20px;font-size:14px}ol.steps li{margin:6px 0}
 .ok{display:block;color:var(--none)}.warnt{display:block;color:var(--warn);margin-top:4px}
 .big2{font:700 24px/1.15 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
 .big2 .ofg{font-size:14px}
-.opts.row{grid-auto-flow:column;grid-auto-columns:1fr}
-.opts.row button{text-align:center;justify-content:center;min-height:44px;padding:8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .swf{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .gwarn{margin:0 0 18px;flex-direction:column;align-items:stretch}
@@ -496,7 +496,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 15 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 16 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -559,7 +559,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 15 · 19 декабря 2026</p>
+    <p class="mtxt">Версия 16 · 19 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -926,7 +926,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 15;
+  const PREFS = 'vyazanie-prefs', APPV = 16;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -1546,12 +1546,13 @@ details.more{margin:12px 0 0;text-align:left}
     }
     if (!sw) {
       const list = swProjects(), def = list.find(p => p.id === S.id) || list[0], dp = $('swBody').dataset.pid;
-      const pid = dp === 'none' || (dp && list.some(p => p.id === dp)) ? dp : def ? def.id : 'none';
+      const pid = !list.length || dp === 'none' ? 'none' : dp && list.some(p => p.id === dp) ? dp : def.id;
       const p = list.find(x => x.id === pid), roles = p ? rolesOf(p) : LIBR;
       const rk = roles.some(r => r.k === $('swBody').dataset.role) ? $('swBody').dataset.role : p ? roles[roles.length - 1].k : 'st';
       const role = roles.find(r => r.k === rk), sug = swSuggest(p, rk);
       box.innerHTML = `<section class="card"><form class="set" id="swStart">
-        <label>Для проекта <select id="swPid" class="wide"><option value="none"${pid === 'none' ? ' selected' : ''}>Проекта ещё нет</option>${[['active', 'Вяжу сейчас'], ['plan', 'В планах']].map(([k, t]) => { const xs = list.filter(x => (x.status || 'active') === k); return xs.length ? `<optgroup label="${t}">${xs.map(x => `<option value="${x.id}"${x.id === pid ? ' selected' : ''}>${esc(x.name || 'Проект')}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+        <div class="opts row" id="swMode"><button type="button" data-m="proj" aria-pressed="${pid !== 'none'}">Для проекта</button><button type="button" data-m="none" aria-pressed="${pid === 'none'}">Проекта ещё нет</button></div>
+        ${pid === 'none' ? '' : `<label>Проект <select id="swPid" class="wide">${[['active', 'Вяжу сейчас'], ['plan', 'В планах']].map(([k, t]) => { const xs = list.filter(x => (x.status || 'active') === k); return xs.length ? `<optgroup label="${t}">${xs.map(x => `<option value="${x.id}"${x.id === pid ? ' selected' : ''}>${esc(x.name || 'Проект')}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>`}
         ${p ? '' : `<label>Для чего <input id="swFor" class="wide" placeholder="например, свитер из мохера"></label>`}
         ${roles.length > 1 ? `<div class="opts row" id="swRole">${roles.map(r => `<button type="button" data-r="${r.k}" aria-pressed="${r.k === rk}">${esc(r.n)}</button>`).join('')}</div>` : ''}
         <label>Спицы, мм <input id="swNeedle" inputmode="decimal" value="${esc(role.needle || '')}"></label>
@@ -1602,6 +1603,7 @@ details.more{margin:12px 0 0;text-align:left}
     const sw = P.swatch, body = $('swBody');
     if (b.id === 'swTap') { sw.rows++; sw.last = Date.now(); buzz(8); wake(); save(); renderSwatch(); const t = $('swTap'); if (t) t.focus(); return; }
     if (b.closest('#swRole')) { body.dataset.role = b.dataset.r; renderSwatch(); return; }
+    if (b.closest('#swMode')) { body.dataset.pid = b.dataset.m === 'none' ? 'none' : ''; body.dataset.role = ''; renderSwatch(); return; }
     if (b.closest('#swState')) { b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
     if (b.matches('[data-swminus]')) { if (sw.rows > 0) sw.rows--; save(); renderSwatch(); return; }
     if (b.matches('[data-swmeasure]')) { sw.measure = true; save(); renderSwatch(); window.scrollTo(0, 0); return; }
@@ -1629,7 +1631,7 @@ details.more{margin:12px 0 0;text-align:left}
     e.preventDefault();
     const f = e.target;
     if (f.id === 'swStart') {
-      const pv = $('swPid').value, p = P.projects.find(x => x.id === pv), pid = p ? p.id : null;
+      const pv = $('swPid') ? $('swPid').value : 'none', p = P.projects.find(x => x.id === pv), pid = p ? p.id : null;
       const roles = p ? rolesOf(p) : LIBR, rb = f.querySelector('#swRole [aria-pressed=true]');
       P.swatch = {pid, forName:p ? '' : ($('swFor').value.trim()), role:rb ? rb.dataset.r : p ? roles[roles.length - 1].k : 'st', needle:$('swNeedle').value.trim(), strands:parseInt($('swStr').value, 10) || 1,
         cast:parseInt($('swCast').value, 10) || 0, rows:Math.max(0, parseInt($('swRows0').value, 10) || 0), began:Date.now(), measure:false};
