@@ -223,6 +223,12 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 @media (max-width:360px){.about{grid-template-columns:110px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* v20: пауза и «наверх» в проектах */
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:stretch}
+.pmenu{border-radius:16px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:700 20px/1 Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+.pacts{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap}
+.pacts .btn{flex:1;white-space:normal}
+.pcard em.p{background:var(--chip);color:var(--ink)}
 /* v19: схема в «О проекте» */
 .schema:has(.schema-calc){background:var(--panel)}
 /* v18: два нажатия на ряд */
@@ -492,6 +498,8 @@ details.more{margin:12px 0 0;text-align:left}
   <div class="banner" id="bkBanner" hidden><span>Давно не сохраняла резервную копию.</span><button class="btn sm" id="bkBannerBtn">Сохранить</button></div>
   <h2>Вяжу сейчас</h2>
   <ol class="plist" id="plist"></ol>
+  <h2 id="pauseH">На паузе</h2>
+  <ol class="plist" id="pauseList"></ol>
   <h2 id="planH">В планах</h2>
   <ol class="plist" id="planList"></ol>
   <h2 id="doneH">Завершённые</h2>
@@ -522,7 +530,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 19 · 22 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 20 · 22 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -586,7 +594,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 19 · 22 декабря 2026</p>
+    <p class="mtxt">Версия 20 · 22 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -903,7 +911,7 @@ details.more{margin:12px 0 0;text-align:left}
     {t:'Пояс', d:'Описание пояса не попало в PDF.'}
    ]},
 
-  {key:'beanie', name:'Midnight Cashmere Beanie', drops:'Своя модель', craft:'Спицы', calc:'beanie',
+  {key:'beanie', name:'Midnight Cashmere Beanie', drops:'Мужская шапка · своя модель', craft:'Спицы', calc:'beanie',
    what:'Мужская бесшовная шапка из кашемира: двойной отворот резинкой 2×2, гладь, округлая макушка. Полуприлегающая, без помпона. Все числа считаются по твоей плотности.',
    yarn:[{n:'Loro Piana Cash, 100% кашемир', c:'тёмно-синий / деним, 800 м / 100 г', g:'110', ball:50}],
    tools:['Круговые спицы 2,5 мм, 40 см — отворот', 'Круговые спицы 2,75 мм, 100 см — основная часть и макушка (Magic Loop)'],
@@ -966,7 +974,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 19;
+  const PREFS = 'vyazanie-prefs', APPV = 20;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -2713,12 +2721,22 @@ details.more{margin:12px 0 0;text-align:left}
       else line = `Ряд ${lastRowOf(p) + 1} · ${st(prevOf(p))} на спицах`;
       if (p.id === S.id) tag = '<em>сейчас</em>';
     }
-    return `<li><button class="pcard${ph ? ' th' : ''}${p.id === S.id && p.status === 'active' ? ' on' : ''}" data-id="${p.id}">${ph ? `<img src="${ph}" alt="">` : ''}<div>${tag}<b>${esc(p.name || 'Проект')}</b><span>${esc(line)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div></button></li>`;
+    if (p.status === 'active' && p.paused) tag = '<em class="p">на паузе</em>';
+    if (p.status === 'plan' && p.pin) tag = '<em class="p">наверху</em>';
+    const acts = p.status === 'done' ? '' : p.status === 'plan'
+      ? `<button class="btn sm" type="button" data-pact="pin" data-pid="${p.id}">${p.pin ? 'Убрать из верха' : 'Поднять наверх'}</button>`
+      : p.paused ? `<button class="btn sm" type="button" data-pact="resume" data-pid="${p.id}">Вернуть в «Вяжу сейчас»</button>`
+      : `<button class="btn sm" type="button" data-pact="pause" data-pid="${p.id}">На паузу — сейчас не вяжу</button>`;
+    return `<li class="prow"><button class="pcard${ph ? ' th' : ''}${p.id === S.id && p.status === 'active' && !p.paused ? ' on' : ''}" data-id="${p.id}">${ph ? `<img src="${ph}" alt="">` : ''}<div>${tag}<b>${esc(p.name || 'Проект')}</b><span>${esc(line)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div></button>${acts ? `<button class="pmenu" type="button" data-pmenu="${p.id}" aria-label="Переместить «${esc(p.name || 'Проект')}»" aria-expanded="false">⋯</button><div class="pacts" hidden>${acts}</div>` : ''}</li>`;
   }
   function renderProjects() {
     const now = Date.now(), by = s => P.projects.filter(p => p.status === s);
-    $('plist').innerHTML = by('active').map(p => cardHTML(p, now)).join('') || '<li class="note">Пока ничего — начни проект из планов.</li>';
-    $('planList').innerHTML = by('plan').map(p => cardHTML(p, now)).join('');
+    const act = by('active').filter(p => !p.paused), pau = by('active').filter(p => p.paused);
+    const plans = by('plan').map((p, i) => [p, i]).sort((a, b) => (b[0].pin || 0) - (a[0].pin || 0) || a[1] - b[1]).map(x => x[0]);
+    $('plist').innerHTML = act.map(p => cardHTML(p, now)).join('') || '<li class="note">Пока ничего — начни проект из планов или верни с паузы.</li>';
+    $('pauseList').innerHTML = pau.map(p => cardHTML(p, now)).join('');
+    $('pauseH').hidden = !pau.length;
+    $('planList').innerHTML = plans.map(p => cardHTML(p, now)).join('');
     $('doneList').innerHTML = by('done').map(p => cardHTML(p, now)).join('');
     $('planH').hidden = !by('plan').length; $('doneH').hidden = !by('done').length;
     $('bkBanner').hidden = now - (P.lastExport || P.firstRun) < WEEK;
@@ -2935,6 +2953,7 @@ details.more{margin:12px 0 0;text-align:left}
   $('tap').addEventListener('click', () => {
     if (isSt() && !stages().length) return;
     const now = Date.now(), before = workRow(); touch(now); wake();
+    if (S.paused) S.paused = false;
     if (isM()) {
       const pt = part();
       S.rnd[pt.key] = (S.rnd[pt.key] || 0) + 1;
@@ -3114,7 +3133,18 @@ details.more{margin:12px 0 0;text-align:left}
   $('projBtn').addEventListener('click', () => show('projects'));
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
   const openCard = e => { const b = e.target.closest('.pcard'); if (!b) return; activate(b.dataset.id); show('counter'); };
-  ['plist', 'planList', 'doneList'].forEach(id => $(id).addEventListener('click', openCard));
+  ['plist', 'pauseList', 'planList', 'doneList'].forEach(id => $(id).addEventListener('click', openCard));
+  $('vProjects').addEventListener('click', e => {
+    const m = e.target.closest('button[data-pmenu]');
+    if (m) { const a = m.nextElementSibling, open = a.hidden; a.hidden = !open; m.setAttribute('aria-expanded', open); return; }
+    const b = e.target.closest('button[data-pact]'); if (!b) return;
+    const p = P.projects.find(x => x.id === b.dataset.pid); if (!p) return;
+    const k = b.dataset.pact;
+    if (k === 'pause') { if (p.id === S.id) stop(S, Date.now()); p.paused = true; flash(`«${p.name}» на паузе`); }
+    else if (k === 'resume') { p.paused = false; flash(`«${p.name}» снова в работе`); }
+    else if (k === 'pin') { p.pin = p.pin ? 0 : Date.now(); }
+    save(); renderProjects();
+  });
 
   // новый проект
   const num = (id, min) => { const v = parseInt($(id).value, 10); return Number.isFinite(v) && v >= min ? v : null; };
