@@ -14,9 +14,12 @@
 <link rel="icon" href="icon-192.png">
 
 <script>try{var q=JSON.parse(localStorage.getItem('vyazanie-prefs')||'{}'),t=q.theme||'dark';if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/manrope-cyrillic-wght-normal.woff2) format('woff2-variations'),url(fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/manrope-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/unbounded-cyrillic-wght-normal.woff2) format('woff2-variations'),url(fonts/unbounded-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/unbounded-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 /* VOICE: тихий ночной инструмент для вязания, ничего лишнего
    IDEA: корзинка с проектами: что вяжу, что в планах, что связано; у каждого — фото, пряжа, этапы, замеры и свой счётчик
@@ -220,6 +223,8 @@ summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-item
 @media (max-width:360px){.about{grid-template-columns:110px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* v19: схема в «О проекте» */
+.schema:has(.schema-calc){background:var(--panel)}
 /* v18: два нажатия на ряд */
 .tap.half .track{stroke:var(--inc);stroke-opacity:.4}
 .tap.half .count small{color:var(--inc);font-weight:600}
@@ -517,7 +522,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 18 · 19 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 19 · 22 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -581,7 +586,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 18 · 19 декабря 2026</p>
+    <p class="mtxt">Версия 19 · 22 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -961,7 +966,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 18;
+  const PREFS = 'vyazanie-prefs', APPV = 19;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -1179,7 +1184,7 @@ details.more{margin:12px 0 0;text-align:left}
   }
   function beaniePat(p) {
     const base = PAT[p.pkey], c = beanieCalc(p);
-    return Object.assign({}, base, {stages:beanieStages(p, c), rp:c.stR, svg:null,
+    return Object.assign({}, base, {stages:beanieStages(p, c), rp:c.stR, svg:'<div class="schema-calc">' + hatSvg(c) + '</div>',
       measures:`Обхват головы ${fmtCm(c.bp.head)} см · отворот ${fmtCm(c.cuffCirc)} см · основная часть ${fmtCm(c.bodyCirc)} см (в разложенном виде ${fmtCm(c.flatW)} см) · высота с отворотом ${fmtCm(c.bp.hatH)} см`});
   }
   // общий счёт рядов от наборного края
@@ -1338,7 +1343,7 @@ details.more{margin:12px 0 0;text-align:left}
     const stretchTxt = c.stretch ? `Отворот растянется до ≈ ${fmtCm(c.stretch)} см при обхвате головы ${fmtCm(bp.head)} — ${c.stretch >= bp.head * 1.03 ? 'хватит ✓' : 'будет тесно: увеличь обхват отворота'}` : `Отворот ${fmtCm(c.cuffCirc)} см тянется до головы ${fmtCm(bp.head)} см: +${Math.round((bp.head / c.cuffCirc - 1) * 100)}%. Проверь на образце: впиши ширину растянутой резинки.`;
     return `<p class="banner2 g${c.worst}">${c.status}</p>
       ${c.warn.map(w => `<p class="warn">${esc(w)}</p>`).join('')}
-      <div class="schema">${hatSvg(c)}</div>
+      ${p.status === 'plan' ? '' : `<div class="schema">${hatSvg(c)}</div>`}
       <h2 style="margin-top:14px">Расчёт</h2>
       <ul class="calc">
         ${tr('Набор (отворот), кратно 4', `${c.castOn} п. → ${fmtCm(c.cuffCirc)} см`)}
@@ -1384,7 +1389,7 @@ details.more{margin:12px 0 0;text-align:left}
     $(S.status === 'plan' ? 'planCalc' : 'actCalc').appendChild(wrap);
     const bc = isBolero() ? (S.status === 'plan' ? `<section class="card">${boCardHTML(S)}</section>`
       : `<details class="ab2" data-keep="bc"><summary>Расчёт, схемы, отделка, пряжа</summary>${boCardHTML(S)}</details>`) : !isBeanie() ? '' : S.status === 'plan' ? `<section class="card">${beanieCardHTML(S)}</section>`
-      : `<details class="ab2" data-keep="bc"><summary>Расчёт шапки, чертёж, сверка с планом</summary>${beanieCardHTML(S)}</details>`;
+      : `<details class="ab2" data-keep="bc"><summary>Схема и расчёт шапки, сверка с планом</summary>${beanieCardHTML(S)}</details>`;
     wrap.innerHTML = `<section class="card">${gaugeHTML(S)}</section>${bc}<div class="confirm gwarn" id="gWarn" hidden></div>`;
     wrap.querySelectorAll('details[data-keep]').forEach(d => { if (open[d.dataset.keep]) d.open = true; });
   }
@@ -2010,7 +2015,7 @@ details.more{margin:12px 0 0;text-align:left}
       if (P) o.rows = String(P.rows.length);
       return o;
     });
-    return Object.assign({}, base, {stages, rp:c.R, svg:null,
+    return Object.assign({}, base, {stages, rp:c.R, svg:'<div class="schema-calc">' + boSvg(c) + '</div>',
       measures:`Длина ≈ ${BO.len} см · ширина спинки ${f1(c.back / c.stOf(1) * 10)} см · обхват ≈ ${f1((c.back / c.stOf(1) + 2 * c.fronts.R.front / c.fronts.R.st) * 10)} см · рукав ${BO.slLen} см`});
   }
   function initBolero(p) {
@@ -2145,7 +2150,7 @@ details.more{margin:12px 0 0;text-align:left}
     const vTxt = c.vPlanR.filter(x => x.d).map(x => x.co ? `закрыть ${x.d}` : '2 вместе').join(', ');
     const state = c.mg ? GST[c.mg.state] : 'предполагаемая';
     return `<p class="banner2 g${c.mg && c.mg.state === 'post' ? 2 : 1}">Расчёт по твоей плотности ${f1(c.st)} п. × ${f1(c.R)} р. на 10 см (${state}), а не по журналу (18 × 34). После ВТО впиши новую плотность — пересчитаются только ещё не начатые детали и ряды; связанное останется.</p>
-      <div class="schema">${boSvg(c)}</div>
+      ${p.status === 'plan' ? '' : `<div class="schema">${boSvg(c)}</div>`}
       <h2 style="margin-top:14px">Расчёт деталей</h2>
       <ul class="calc">
         ${tr('Спинка', `${c.back} п. = ${f1(c.back / sb * 10)} см (журнал 50,5)`)}
@@ -2681,6 +2686,7 @@ details.more{margin:12px 0 0;text-align:left}
     $('motifProg').hidden = !m; $('stageProg').hidden = !sgT;
     $('aboutDet').hidden = !pt || pt.custom;
     if (pt && !pt.custom) $('aboutIn').innerHTML = aboutHTML(S);
+    $('aboutDet').querySelector('summary').textContent = pt && pt.svg ? 'Схема, пряжа, инструменты, размер' : 'О проекте: пряжа, инструменты, размер';
     if (m) renderMotif(); else if (sgT) renderStages(); else renderRows();
     renderRem(); renderMeas(); renderStatsHist();
   }
@@ -3412,6 +3418,10 @@ details.more{margin:12px 0 0;text-align:left}
   });
   $('doUpd').addEventListener('click', async () => {
     snapshot('update', P);
+    try {
+      const r = await fetch('./index.html?check=' + Date.now(), {cache:'no-store'});
+      if (r.ok && /Версия приложения \d+/.test(await r.clone().text())) for (const k of await caches.keys()) if (k.startsWith('kosynka-')) await (await caches.open(k)).put('./index.html', r.clone());
+    } catch (e) {}
     try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
     location.reload();
   });
