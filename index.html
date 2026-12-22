@@ -530,7 +530,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 20 · 22 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 21 · 22 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -566,6 +566,7 @@ details.more{margin:12px 0 0;text-align:left}
     <summary>Резервная копия и перенос на iPad</summary>
     <div class="bk">
       <p class="note">Прогресс хранится в приложении на этом устройстве. Обновление файлов на GitHub его не трогает. Всё сотрётся, только если удалить иконку с экрана «Домой» — на этот случай сохрани копию.</p>
+      <label class="chk"><input type="checkbox" id="optBk"><span>Напоминать о копии<small>раз в месяц в «Проектах»; выключено — сохраняешь сама, когда захочешь</small></span></label>
       <label class="chk"><input type="checkbox" id="bkPh" checked><span>Вместе с фото<small>файл будет больше, зато перенесутся и фото выкроек, и твои</small></span></label>
       <button class="btn pri" id="bkSave" type="button">Сохранить копию</button>
       <p class="note">Откроется меню «Поделиться»: выбери «Сохранить в Файлы» (лучше в iCloud Drive) или AirDrop на iPad.</p>
@@ -594,7 +595,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 20 · 22 декабря 2026</p>
+    <p class="mtxt">Версия 21 · 22 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -974,8 +975,8 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 20;
-  const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true}, readJSON(PREFS) || {});
+  const PREFS = 'vyazanie-prefs', APPV = 21;
+  const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true, bkRemind:false}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
   const autoList = () => { const a = readJSON(AUTO); return Array.isArray(a) ? a.filter(x => x && valid(x.data)) : []; };
@@ -2739,7 +2740,7 @@ details.more{margin:12px 0 0;text-align:left}
     $('planList').innerHTML = plans.map(p => cardHTML(p, now)).join('');
     $('doneList').innerHTML = by('done').map(p => cardHTML(p, now)).join('');
     $('planH').hidden = !by('plan').length; $('doneH').hidden = !by('done').length;
-    $('bkBanner').hidden = now - (P.lastExport || P.firstRun) < WEEK;
+    $('bkBanner').hidden = !prefs.bkRemind || now - (P.lastExport || P.firstRun) < 4 * WEEK;
   }
 
   // ---------- покупки и запас ----------
@@ -3417,7 +3418,7 @@ details.more{margin:12px 0 0;text-align:left}
   function renderSettings() {
     $('optTheme').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeOpt === prefs.theme));
     $('optIdle').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.idle === +prefs.idle));
-    $('optWake').checked = !!prefs.wake; $('optHelp').checked = !!prefs.help; $('optHalf').checked = !!prefs.half;
+    $('optWake').checked = !!prefs.wake; $('optHelp').checked = !!prefs.help; $('optHalf').checked = !!prefs.half; $('optBk').checked = !!prefs.bkRemind;
     renderTrash(); storeInfo();
     if ($('backup').open) renderAuto();
     const sw = 'serviceWorker' in navigator && navigator.serviceWorker.controller;
@@ -3431,6 +3432,7 @@ details.more{margin:12px 0 0;text-align:left}
   $('optIdle').addEventListener('click', e => { const b = e.target.closest('button[data-idle]'); if (!b) return; prefs.idle = +b.dataset.idle; savePrefs(); renderSettings(); });
   $('optWake').addEventListener('change', e => { prefs.wake = e.target.checked; savePrefs(); if (!prefs.wake && wl) { try { wl.release(); } catch (err) {} wl = null; } });
   $('optHelp').addEventListener('change', e => { prefs.help = e.target.checked; savePrefs(); });
+  $('optBk').addEventListener('change', e => { prefs.bkRemind = e.target.checked; savePrefs(); renderProjects(); });
   $('optHalf').addEventListener('change', e => { prefs.half = e.target.checked; savePrefs(); P.projects.forEach(p => { if (!prefs.half && !p.mlHalf) p.half = false; }); save(); });
   $('trashList').addEventListener('click', e => {
     const b = e.target.closest('button[data-untrash]'); if (!b) return;
