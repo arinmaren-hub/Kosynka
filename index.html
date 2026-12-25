@@ -530,7 +530,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 23 · 25 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 24 · 25 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -595,7 +595,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 23 · 25 декабря 2026</p>
+    <p class="mtxt">Версия 24 · 25 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -975,7 +975,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 23;
+  const PREFS = 'vyazanie-prefs', APPV = 24;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true, bkRemind:false}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -1832,7 +1832,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   function buildBack(c, flex) {
     const s = pc(c.back, c);
-    for (let i = 1; i <= 6; i++) ribRow(s, {ph:'Резинка 1×1', needle:'3,25', warn:i === 1 ? `Набери ${pN(c.back)} на спицы 3,25 мм одной нитью мохера.` : null});
+    for (let i = 1; i <= 6; i++) ribRow(s, {ph:'Резинка 1×1', needle:'3,25', cast:i === 1 ? c.back : 0, warn:i === 1 ? `Набери ${pN(c.back)} на спицы 3,25 мм одной нитью мохера.` : null});
     const n = seg(s, flex, 'back:body', rowsTo(s, c.neckAt), 'even', () => ({ph:'Жемчужный узор, прямо', needle:'4', segCm:c.neckAt, what:'горловина'}));
     const k = c.sh + c.side, center = c.back - 2 * k, st1 = Math.ceil(c.side / 2), st2 = c.side - st1;
     seedRow(s, {ph:'Горловина', needle:'4', warn:`Горловина! Высота должна быть ≈ ${f1(c.neckAt)} см от наборного края — не по числу рядов, а по линейке.`, chk:'back:body', chkN:n, chkCm:c.neckAt, chkWhat:'горловину'}, {split:[k, center]});
@@ -1859,7 +1859,7 @@ details.more{margin:12px 0 0;text-align:left}
     const s = pc(c.pk, c); s.seeded = true;
     for (let k = 1; k <= 2; k++) {
       s.L = 0; s.R = c.pk - 1; s.r = 0; s.h = 0;
-      for (let i = 1; i <= c.LR; i++) seedRow(s, {ph:`Подкладка ${k}`, needle:'4', warn:i === 1 ? `Подкладка ${k}: набери ${pN(c.pk)} на спицы 4 мм.` : null});
+      for (let i = 1; i <= c.LR; i++) seedRow(s, {ph:`Подкладка ${k}`, needle:'4', cast:i === 1 ? c.pk : 0, warn:i === 1 ? `Подкладка ${k}: набери ${pN(c.pk)} на спицы 4 мм.` : null});
       s.rows[s.rows.length - 1].txt += ' Петли не закрывай — сними на булавку.';
     }
     return s;
@@ -1874,7 +1874,7 @@ details.more{margin:12px 0 0;text-align:left}
   }
   function buildFront(c, flex, side) {
     const key = side === 'R' ? 'rf' : 'lf', isR = side === 'R', s = pc(c.front, c), toP = 6 + c.LR;
-    for (let i = 1; i <= 6; i++) ribRow(s, {ph:'Резинка 1×1', needle:'3,25', warn:i === 1 ? `Набери ${pN(c.front)} на спицы 3,25 мм.` : null});
+    for (let i = 1; i <= 6; i++) ribRow(s, {ph:'Резинка 1×1', needle:'3,25', cast:i === 1 ? c.front : 0, warn:i === 1 ? `Набери ${pN(c.front)} на спицы 3,25 мм.` : null});
     if (isR) {
       const n = seg(s, flex, 'rf:bh1', rowsTo(s, BO.bh1), 'even', () => ({ph:'Жемчужный узор', needle:'4', segCm:BO.bh1, what:'петля для пуговицы'}), toP - 2 - s.r);
       seedRow(s, {ph:'Петля для пуговицы', needle:'4', warn:`Петля для пуговицы: на этом ряду закрываешь 2 петли в ${pN1(c.bhA)} от края. Высота ≈ ${f1(BO.bh1)} см.`, chk:'rf:bh1', chkN:n, chkCm:BO.bh1, chkWhat:'первую петлю для пуговицы'}, {bh:c.bhA});
@@ -1908,7 +1908,7 @@ details.more{margin:12px 0 0;text-align:left}
   function buildSleeve(c, flex, key) {
     const later = c.mode === 'later', s = pc(later ? c.slBot : c.cuff, c);
     if (!later) {
-      for (let i = 1; i <= c.hemRows; i++) stRow(s, {ph:'Манжета (отделка)', needle:c.trimNeedle, warn:i === 1 ? `Набери ${pN(c.cuff)} отделочной пряжей на спицы ${c.trimNeedle} мм. Манжета — лицевой гладью, начни с лицевого ряда.` : null});
+      for (let i = 1; i <= c.hemRows; i++) stRow(s, {ph:'Манжета (отделка)', needle:c.trimNeedle, cast:i === 1 ? c.cuff : 0, warn:i === 1 ? `Набери ${pN(c.cuff)} отделочной пряжей на спицы ${c.trimNeedle} мм. Манжета — лицевой гладью, начни с лицевого ряда.` : null});
       s.r++; s.h += 10 / c.R;
       const before = cnt(s), diff = c.slBot - before;
       s.L = 0; s.R = c.slBot - 1;
@@ -1916,7 +1916,7 @@ details.more{margin:12px 0 0;text-align:left}
         txt:!diff ? 'Все петли лицевыми.' : diff > 0 ? `Все петли лицевыми, равномерно прибавляя ${pN(diff)}: ${spread(before, diff, '1 прибавка')}` : `Все петли лицевыми, равномерно убавляя ${pN(-diff)}: ${spread(before + 2 * diff, -diff, '2 петли вместе лицевой')}`});
     } else {
       s.h = c.hemCm; s.r++; s.h += 10 / c.R;
-      addRow(s, {ph:'Начало рукава', needle:'4', kind:'knit', before:c.slBot, after:c.slBot, warn:`Отделка ещё не выбрана, поэтому начинаем без манжеты: временным набором (на вспомогательную нить) набери ${pN(c.slBot)} основной пряжей на спицы 4 мм. Манжету довяжешь потом вниз — в этапе «Отделка карманов».`, txt:'Все петли лицевыми.'});
+      addRow(s, {ph:'Начало рукава', needle:'4', kind:'knit', cast:c.slBot, before:c.slBot, after:c.slBot, warn:`Отделка ещё не выбрана, поэтому начинаем без манжеты: временным набором (на вспомогательную нить) набери ${pN(c.slBot)} основной пряжей на спицы 4 мм. Манжету довяжешь потом вниз — в этапе «Отделка карманов».`, txt:'Все петли лицевыми.'});
     }
     s.seeded = true;
     c.ints.forEach((iv, q) => { for (let j = 1; j <= iv; j++) seedRow(s, {ph:'Рукав: жемчужный узор с прибавками', needle:'4', warn:q === 0 && j === 1 ? 'Дальше жемчужный узор. Прибавки — по 1 петле с обеих сторон, шахматку не сбивай.' : null}, j === iv ? {inc:true} : {}); });
@@ -1931,7 +1931,7 @@ details.more{margin:12px 0 0;text-align:left}
       ['Планка горловины спинки', c.bN, `Подними и провяжи лицевыми ${pN(c.bN)} по краю горловины спинки.`]];
     parts.forEach(([ph, n, pick], q) => {
       s.L = 0; s.R = n - 1; s.r = 1; s.h = 10 / c.tr;
-      addRow(s, {ph, needle:tn, kind:'pick', before:0, after:n, warn:q === 0 ? `Отделка: ${c.trimName}, спицы ${tn} мм. Набор петель по краю — примерно 1 петля на каждые 1–2 ряда; главное — чтобы край не стягивался и не волнился.` : null, txt:pick});
+      addRow(s, {ph, needle:tn, kind:'pick', cast:n, before:0, after:n, warn:q === 0 ? `Отделка: ${c.trimName}, спицы ${tn} мм. Набор петель по краю — примерно 1 петля на каждые 1–2 ряда; главное — чтобы край не стягивался и не волнился.` : null, txt:pick});
       for (let i = 1; i <= c.bRows; i++) stRow(s, {ph, needle:tn});
       s.r++; addRow(s, {ph, needle:tn, kind:'co', before:n, after:0, txt:'Закрой все петли свободно.'});
     });
@@ -2576,7 +2576,58 @@ details.more{margin:12px 0 0;text-align:left}
     $('undo').disabled = !rows && !S.done.length && !S.half;
     $('stl').innerHTML = stagesHTML(S, true);
     bnStageExtras(sg, rows, allDone);
+    const ci = castInfo();
+    if (ci) castPaint(ci);
   }
+  // Счёт набора петель: тап = +1 петля. Этап «Набор …» в начале выкройки или ряд, перед которым нужно набрать/поднять петли.
+  function castInfo() {
+    if (!isSt() || S.status !== 'active' || S.half) return null;
+    const list = stages(), i = S.st, sg = list[i];
+    if (!sg || S.sdone[i]) return null;
+    const done = S.coDone || {};
+    if (isBolero()) {
+      const P = boCalc(S).pieces[i]; if (!P) return null;
+      const ri = S.srows[i] || 0, row = P.rows[ri];
+      if (!row || !(row.cast > 0)) return null;
+      const key = 'b' + i + ':' + ri;
+      return done[key] ? null : {key, N:row.cast, txt:row.warn || '', pick:row.kind === 'pick', needle:row.needle, auto:false};
+    }
+    if ((S.srows[i] || 0) > 0) return null;
+    const d = Rz(sg.d || ''), m = d.match(/^\s*(?:Набор|Набери)\s+(\d{2,4})\s*(?:пет|п(?![а-яё]))/i);
+    if (!m) return null;
+    const key = 's' + i;
+    return done[key] ? null : {key, N:+m[1], txt:d, pick:false, auto:!sg.rows && /^Набор/.test(sg.t)};
+  }
+  const coN = ci => (S.co && S.co.k === ci.key ? S.co.n : 0);
+  function castPaint(ci) {
+    const n = coN(ci), w = ci.pick ? 'Подними' : 'Набери';
+    $('cur').textContent = n;
+    $('curSub').textContent = `из ${ci.N} ${pl(ci.N, ['петли', 'петель', 'петель'])} · ${ci.pick ? 'подъём' : 'набор'}`;
+    $('help').textContent = `Нажимай на каждую ${ci.pick ? 'поднятую' : 'набранную'} петлю`;
+    $('undo').textContent = '−1 петля'; $('undo').disabled = !n && !S.done.length;
+    $('tap').classList.remove('half');
+    $('ring').style.strokeDashoffset = C * (1 - Math.min(n / ci.N, 1));
+    const box = $('boRow');
+    box.hidden = false;
+    box.innerHTML = `<div class="bo-h"><b>${ci.pick ? 'Подъём петель' : 'Набор петель'}</b>${ci.needle ? ' · спицы ' + esc(ci.needle) + ' мм' : ''}</div>
+      <p class="bo-txt">${esc(ci.txt)}</p>
+      <div class="bo-meta">${ci.pick ? 'Поднято' : 'Набрано'} <b>${n}</b> из <b>${ci.N}</b> · осталось ${Math.max(ci.N - n, 0)}</div>
+      <div class="bo-chk"><label style="display:flex;gap:8px;align-items:center;justify-content:space-between">Набрано на самом деле <input data-co="n" type="number" inputmode="numeric" min="0" max="${ci.N}" value="${n}" style="width:5.5em;font:16px Manrope,sans-serif;padding:8px;border-radius:10px;border:1px solid var(--line3);background:var(--field);color:var(--ink);text-align:right"></label>
+        <span class="row2"><button class="btn sm" type="button" data-co="fix">Исправить</button><button class="btn sm" type="button" data-co="skip">Уже ${ci.pick ? 'подняла' : 'набрала'} все — дальше</button></span></div>`;
+    if (!isBolero()) $('desc').hidden = true;
+  }
+  function castDone(ci, now) {
+    S.coDone = S.coDone || {}; S.coDone[ci.key] = true; S.co = null;
+    flash(`${ci.pick ? 'Поднято' : 'Набрано'} ${ci.N} ${pl(ci.N, ['петля', 'петли', 'петель'])} ✓`, 1800); buzz([30, 50, 30]);
+    if (ci.auto) completeStage(now);
+  }
+  $('boRow').addEventListener('click', e => {
+    const b = e.target.closest('button[data-co]'); if (!b) return;
+    const ci = castInfo(); if (!ci) return;
+    if (b.dataset.co === 'skip') castDone(ci, Date.now());
+    else { const v = parseInt($('boRow').querySelector('[data-co=n]').value, 10); if (v >= 0) { if (v >= ci.N) castDone(ci, Date.now()); else S.co = {k:ci.key, n:v}; } }
+    save(); render();
+  });
   function bnStageExtras(sg, rows, allDone) {
     if (isBolero()) { boStageExtras(sg, rows, allDone); return; }
     $('boRow').hidden = true;
@@ -3014,6 +3065,10 @@ details.more{margin:12px 0 0;text-align:left}
       S.rnd[pt.key] = (S.rnd[pt.key] || 0) + 1;
       if (S.rnd[pt.key] >= pt.rounds.length) completeMotif(now);
       else { flash(`${pt.rounds[S.rnd[pt.key] - 1].n} готов`); buzz(15); }
+    } else if (isSt() && castInfo()) {
+      const ci = castInfo();
+      S.co = {k:ci.key, n:coN(ci) + 1};
+      if (S.co.n >= ci.N) castDone(ci, now); else buzz(6);
     } else if (isSt()) {
       const sg = stages()[S.st], target = sg.rows ? num1(sg.rows) : null;
       const ml = isBeanie() && S.mlHalf && S.st >= 2 && S.st <= 4;
@@ -3047,6 +3102,8 @@ details.more{margin:12px 0 0;text-align:left}
         if (idx >= 0) { const d = S.done.splice(idx, 1)[0]; if (idx === S.done.length) S.rowStart = Math.max(S.rowStart - (d.ms || 0), 0); }
         S.made[k]--; S.rnd[k] = pt.rounds.length - 1;
       }
+    } else if (isSt() && castInfo() && coN(castInfo()) > 0) {
+      S.co.n--;
     } else if (isSt()) {
       if (S.half) S.half = false;
       else if ((S.srows[S.st] || 0) > 0) S.srows[S.st]--;
