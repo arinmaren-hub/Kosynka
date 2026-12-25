@@ -530,7 +530,7 @@ details.more{margin:12px 0 0;text-align:left}
     </div>
     <div class="row2"><button class="btn" type="button" id="addCancel">Отмена</button><button class="btn" type="submit" style="border-color:var(--inc)">Создать</button></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 22 · 22 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
+  <p class="note" style="text-align:center;margin-top:22px">Версия приложения 23 · 25 декабря 2026 · <button class="btn sm" type="button" data-open-settings style="min-height:36px">Настройки</button></p>
  </section>
 
  <section id="vSettings" hidden>
@@ -595,7 +595,7 @@ details.more{margin:12px 0 0;text-align:left}
 
   <section class="card">
     <h2>О приложении</h2>
-    <p class="mtxt">Версия 22 · 22 декабря 2026</p>
+    <p class="mtxt">Версия 23 · 25 декабря 2026</p>
     <p class="note" id="swInfo"></p>
     <button class="btn" type="button" id="checkUpd" style="width:100%">Проверить обновления</button>
     <p class="note" id="updMsg" role="status"></p>
@@ -975,7 +975,7 @@ details.more{margin:12px 0 0;text-align:left}
   const VER = 7, AUTO = 'vyazanie-auto', SNAP_EVERY = 4 * 3600 * 1000;
   const readJSON = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
   const valid = d => !!(d && Array.isArray(d.projects) && d.projects.length);
-  const PREFS = 'vyazanie-prefs', APPV = 22;
+  const PREFS = 'vyazanie-prefs', APPV = 23;
   const prefs = Object.assign({theme:'dark', wake:true, help:true, idle:30, half:true, bkRemind:false}, readJSON(PREFS) || {});
   const savePrefs = () => { try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch (e) {} };
   const idleMs = () => prefs.idle > 0 ? prefs.idle * 60000 : Infinity;
@@ -1020,6 +1020,25 @@ details.more{margin:12px 0 0;text-align:left}
     }
     if (!hb.name || hb.name === 'Midnight Cashmere Beanie') hb.name = 'Шапка Midnight Cashmere';
     if (hb.status === 'plan' && !hb.pin) hb.pin = Date.now();
+  }
+  // образец шапки после стирки (25.12): резинка 44 п. на 15 см и 20 р. на 5,5 см; гладь 44 п. на 16,5 см и 25 р. на 7 см
+  if (!P.hatGauge1225) {
+    P.hatGauge1225 = true;
+    const hb = P.projects.find(p => p.pkey === 'beanie');
+    if (hb) {
+      const g = hb.gauge = hb.gauge || {sw:[], use:{}};
+      g.sw = (g.sw || []).filter(s => !/^ex-/.test(s.id)); g.use = g.use || {};
+      const put = (role, o) => {
+        let s = g.sw.find(x => x.role === role && +x.sts === o.sts && +x.w === o.w && +x.rows === o.rows && +x.h === o.h);
+        if (!s) { s = Object.assign({id:role + '-1225', role, state:'post', strands:2, cast:44, totalRows:45, t:Date.now()}, o); g.sw.push(s); }
+        s.state = 'post'; g.use[role] = s.id;
+      };
+      put('rib', {name:'Образец 25.12 · резинка 2×2', needle:'2,5', sts:44, w:15, rows:20, h:5.5});
+      put('st', {name:'Образец 25.12 · лицевая гладь', needle:'2,75', sts:44, w:16.5, rows:25, h:7});
+      hb.bp = Object.assign({}, hb.bp || {}, {keepSts:true});
+      if (P.swatch && P.swatch.pid === hb.id) P.swatch = null;
+      P.toast = 'Образец шапки внесён: набор 152 петли, плотность после стирки';
+    }
   }
   P.projects = P.projects.map(p => {
     const q = Object.assign(BASE(), p);
@@ -3510,6 +3529,7 @@ details.more{margin:12px 0 0;text-align:left}
   applyTheme();
   try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) {}
   show(['projects', 'shop', 'swatch'].includes(P.view) ? P.view : 'counter');
+  if (P.toast) { const t = P.toast; delete P.toast; save(); setTimeout(() => flash(t, 3600, true), 700); }
   loadMine();
 }
 </script>
